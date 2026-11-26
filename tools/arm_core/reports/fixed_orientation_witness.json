@@ -1,0 +1,660 @@
+{
+  "scope": "offline diagnostic, original position witness +all1280 roadmap seeds, 1000 iterations/seed, same C LM and geometry constraints",
+  "global_unreachability_proven": false,
+  "cases": [
+    {
+      "case": "fixed_000",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 58836,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_003",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 21802,
+      "mathematical_solutions": 771,
+      "constraint_rejections": {
+        "COLLISION": 771
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_004",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 40133,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_005",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43864,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_006",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 48825,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_010",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 19362,
+      "mathematical_solutions": 982,
+      "constraint_rejections": {
+        "COLLISION": 982
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_012",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 46752,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_018",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 55849,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_019",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 55669,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_021",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43256,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_023",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 12645,
+      "mathematical_solutions": 1117,
+      "constraint_rejections": {
+        "COLLISION": 1117
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_026",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 54299,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_027",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 36000,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_028",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 21920,
+      "mathematical_solutions": 985,
+      "constraint_rejections": {
+        "COLLISION": 985
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_029",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 24626,
+      "mathematical_solutions": 591,
+      "constraint_rejections": {
+        "COLLISION": 591
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_032",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 46891,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_033",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 17234,
+      "mathematical_solutions": 1003,
+      "constraint_rejections": {
+        "COLLISION": 1003
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_035",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 38590,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_039",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 21364,
+      "mathematical_solutions": 947,
+      "constraint_rejections": {
+        "COLLISION": 947
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_041",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43909,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_042",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 46002,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_048",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 46633,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_049",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 40088,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_050",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 39736,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_051",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 41301,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_052",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 17944,
+      "mathematical_solutions": 961,
+      "constraint_rejections": {
+        "COLLISION": 961
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_053",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 54979,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_058",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43055,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_059",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 95119,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_060",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 29960,
+      "mathematical_solutions": 791,
+      "constraint_rejections": {
+        "COLLISION": 791
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_061",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 51572,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_063",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 60176,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_065",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 17152,
+      "mathematical_solutions": 1050,
+      "constraint_rejections": {
+        "COLLISION": 1050
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_067",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 27165,
+      "mathematical_solutions": 685,
+      "constraint_rejections": {
+        "COLLISION": 685
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_069",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 45084,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_075",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43241,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_076",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 20991,
+      "mathematical_solutions": 908,
+      "constraint_rejections": {
+        "COLLISION": 908
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_077",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 51206,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_079",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 47859,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_082",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43220,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_083",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 12971,
+      "mathematical_solutions": 1122,
+      "constraint_rejections": {
+        "COLLISION": 1122
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_084",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 16923,
+      "mathematical_solutions": 1092,
+      "constraint_rejections": {
+        "COLLISION": 1092
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_087",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 45916,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_088",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 43569,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_092",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 18173,
+      "mathematical_solutions": 996,
+      "constraint_rejections": {
+        "COLLISION": 996
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_093",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 45552,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_094",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 45844,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_096",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 53124,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_097",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 23001,
+      "mathematical_solutions": 760,
+      "constraint_rejections": {
+        "COLLISION": 760
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_098",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 13337,
+      "mathematical_solutions": 1099,
+      "constraint_rejections": {
+        "COLLISION": 1099
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_100",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 50299,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_101",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 47019,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_103",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 41316,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_104",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 26984,
+      "mathematical_solutions": 775,
+      "constraint_rejections": {
+        "COLLISION": 775
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_105",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 47880,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_107",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 40989,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_108",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 16040,
+      "mathematical_solutions": 1044,
+      "constraint_rejections": {
+        "COLLISION": 1044
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_109",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 81311,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_110",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 41773,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_111",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 25779,
+      "mathematical_solutions": 672,
+      "constraint_rejections": {
+        "COLLISION": 672
+      },
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_114",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 49637,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_119",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 42371,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_121",
+      "status": "reachable_witness_found",
+      "attempts": 2,
+      "iterations": 15,
+      "q": [
+        -1.4800000190734863,
+        -0.45326969027519226,
+        0.9507563710212708,
+        -1.3433927297592163,
+        -0.009117547422647476,
+        1.1570768356323242,
+        -0.46214690804481506
+      ],
+      "position_error_m": 1.8245180399389938e-05,
+      "orientation_error_rad": 7.474164885934442e-05
+    },
+    {
+      "case": "fixed_125",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 50783,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    },
+    {
+      "case": "fixed_126",
+      "status": "reachable_witness_found",
+      "attempts": 1,
+      "iterations": 43,
+      "q": [
+        0.564793050289154,
+        -0.7263527512550354,
+        1.1800000667572021,
+        0.5783474445343018,
+        -0.4984685480594635,
+        -0.582952618598938,
+        -0.19556565582752228
+      ],
+      "position_error_m": 2.8495587685029022e-05,
+      "orientation_error_rad": 3.9435395592590794e-05
+    },
+    {
+      "case": "fixed_127",
+      "status": "no_witness_within_offline_budget",
+      "attempts": 1281,
+      "iterations": 55360,
+      "mathematical_solutions": 0,
+      "constraint_rejections": {},
+      "interpretation": "Not a global infeasibility proof; may reflect joint bounds, pose reachability, collision, or local solver failure."
+    }
+  ],
+  "counts": {
+    "no_witness_within_offline_budget": 64,
+    "reachable_witness_found": 2
+  }
+}

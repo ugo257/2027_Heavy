@@ -37,9 +37,9 @@ static float segment_box(const float a[3],const float b[3],const ArmBox*box){
     for(int k=0;k<3;k++)p[k]=a[k]+.5f*(lo+hi)*r[k];
     return fmaxf(0,sqrtf(fminf(point_box(p,box),fminf(point_box(a,box),point_box(b,box))))-sqrtf(dot3(r,r))*(hi-lo));
 }
-ArmResult arm_collision(const ArmModel*m,const float q[6],float margin,ArmWorkspace*w){
+ArmResult arm_collision(const ArmModel*m,const float q[ARM_N],float margin,ArmWorkspace*w){
     if(!m||margin<0||!isfinite(margin)||m->capsule_count>ARM_MAX_CAPSULES||m->pair_count>ARM_MAX_PAIRS||m->obstacle_count>ARM_MAX_OBSTACLES||!arm_kin(m,q,w))return ARM_BAD_INPUT;
-    for(int i=0;i<m->capsule_count;i++)if(m->capsules[i].link>6||m->capsules[i].radius<=0)return ARM_BAD_INPUT;
+    for(int i=0;i<m->capsule_count;i++)if(m->capsules[i].link>ARM_N||m->capsules[i].radius<=0)return ARM_BAD_INPUT;
     for(int i=0;i<m->pair_count;i++){
         int ia=m->pairs[i][0],ib=m->pairs[i][1];if(ia>=m->capsule_count||ib>=m->capsule_count)return ARM_BAD_INPUT;
         const ArmCapsule*a=&m->capsules[ia],*b=&m->capsules[ib];float p[3],q0[3],r[3],s[3];cap_world(a,w,p,q0);cap_world(b,w,r,s);
@@ -48,7 +48,7 @@ ArmResult arm_collision(const ArmModel*m,const float q[6],float margin,ArmWorksp
     for(int i=0;i<m->capsule_count;i++){float a[3],b[3];cap_world(&m->capsules[i],w,a,b);
         for(int j=0;j<m->obstacle_count;j++)if(segment_box(a,b,&m->obstacles[j])<m->capsules[i].radius+margin)return ARM_COLLISION;}
     if(m->obb_count>ARM_MAX_OBBS||m->obb_pair_count>ARM_MAX_OBB_PAIRS)return ARM_BAD_INPUT;
-    for(int i=0;i<m->obb_count;i++)if(m->obbs[i].link>6)return ARM_BAD_INPUT;
+    for(int i=0;i<m->obb_count;i++)if(m->obbs[i].link>ARM_N)return ARM_BAD_INPUT;
     for(int i=0;i<m->obb_pair_count;i++){
         int a=m->obb_pairs[i][0],b=m->obb_pairs[i][1];if(a>=m->obb_count||b>=m->obb_count)return ARM_BAD_INPUT;
         ArmOBB A,B;obb_world(&m->obbs[a],w,&A);obb_world(&m->obbs[b],w,&B);if(overlap(&A,&B,margin))return ARM_COLLISION;

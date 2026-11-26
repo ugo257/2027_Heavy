@@ -10,14 +10,14 @@ def main():
     a=Arm();pm=pin.buildModelFromUrdf(str(ROOT.parent/'arm_description/heavy_arm.urdf'));pd=pm.createData();fid=pm.getFrameId('tcp')
     cfg=json.loads((ROOT/'config/model.json').read_text(encoding='utf-8'));X=pin.SE3.Identity()
     rng=np.random.default_rng(20261113);errors={k:0 for k in ['fk_position','fk_rotation','jacobian','mass','gravity','rnea','com','sigma']};ik_ok=0;bench=[]
-    assert a.call('arm_collision',arr(np.zeros(6)),0)==0,'zero pose collides'
+    assert a.call('arm_collision',arr(np.zeros(N)),0)==0,'zero pose collides'
     for k in range(300):
-        q=rng.uniform(-.7,.7,6);v=rng.uniform(-1,1,6);acc=rng.uniform(-2,2,6);qp=pin.integrate(pm,pin.neutral(pm),q)
+        q=rng.uniform(-.7,.7,N);v=rng.uniform(-1,1,N);acc=rng.uniform(-2,2,N);qp=pin.integrate(pm,pin.neutral(pm),q)
         pin.forwardKinematics(pm,pd,qp);pin.updateFramePlacements(pm,pd);expected=pd.oMf[fid]*X
         p=a.fk(q);R=Rotation.from_quat(np.roll(np.array(p.quat),-1)).as_matrix()
         errors['fk_position']=max(errors['fk_position'],float(np.max(np.abs(np.array(p.p)-expected.translation))))
         errors['fk_rotation']=max(errors['fk_rotation'],float(np.max(np.abs(R-expected.rotation))))
-        J=a.vector('arm_jacobian',q,n=36).reshape(6,6)
+        J=a.vector('arm_jacobian',q,n=6*N).reshape(6,N)
         Jf=pin.computeFrameJacobian(pm,pd,qp,fid,pin.ReferenceFrame.LOCAL_WORLD_ALIGNED);r=pd.oMf[fid].rotation@X.translation
         JP=Jf.copy();JP[:3]+=np.cross(Jf[3:].T,r).T
         errors['jacobian']=max(errors['jacobian'],float(np.max(np.abs(J-JP))))
@@ -28,7 +28,7 @@ def main():
         errors['com']=max(errors['com'],float(np.max(np.abs(view(co)-expected_com))))
         sig=F();a.call('arm_singularity',arr(q),C.byref(sig));Jscaled=J.copy();Jscaled[3:]*=a.model.orientation_scale
         errors['sigma']=max(errors['sigma'],float(abs(sig.value-np.linalg.svd(Jscaled,compute_uv=False)[-1])))
-        target=a.fk(q);out=V6();info=IKInfo();seed=q+rng.normal(0,.04,6)
+        target=a.fk(q);out=VN();info=IKInfo();seed=q+rng.normal(0,.04,N)
         code=a.call('arm_ik',target,arr(seed),out,info)
         if code==0:ik_ok+=1
         else:raise AssertionError(('IK',k,code,info.position_error,info.orientation_error))

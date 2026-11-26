@@ -4,5 +4,8 @@
   "driver_overlay_tests": "PASS",
   "application_workflow_tests": "PASS",
   "application_startup_timeout_test": "PASS",
+  "can_mailbox_backpressure_test": "PASS",
+  "can_filter_overlay_test": "PASS",
+  "NaN_plan_rejected": "PASS",
   "hardware_tested": false
 }

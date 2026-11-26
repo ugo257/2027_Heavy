@@ -1,120 +1,82 @@
-# 重装机械臂 URDF / MuJoCo / Pinocchio
+# 11.25 重装机械臂模型（七轴）
 
-2026-11-15 更新：依据原生SW配合修正25个零件实例的随动归属，重新聚合惯量；TCP和地面以 `model_definition.json` 为统一来源。365项可解析配合在76组姿态的几何代入检查中通过，复杂配合及内部转动近似仍明确保留。对应C工具包与工作空间结果见 `../arm_core/README.md`。运行实际C控制器请用 `../arm_core/查看C核心仿真.bat`。
+源装配：`D:\2027_Heavy\27sw_11.25\27重装机械臂11.25\11.25-整车-27重装-机械臂.SLDASM`。
+本版为 v0.3-7R-20261125。原 SW 只读检查，未保存或修改。
 
-已从 `D:\2027_Heavy\27sw\27重装11.3\27重装-机械臂-11.3.SLDASM` 导出，原始 CAD 未修改。当前版本为**固定底座、6 个转动关节、夹爪保持保存的开度**，保留机械臂、电机、夹爪和调试支架外形。第七个电机是夹爪开合驱动，本版未加入其齿轮齿条联动。
+模型为固定车体基座、**7 个位姿转动关节 j0…j6，另有第 8 台独立夹爪电机**。夹爪开度固定在保存姿态。大 yaw 电机未装入 CAD，输出轴可由轴承、内圈夹持件及从动链轮配合确定；没有补造缺失电机的质量或惯量。
 
-## 直接使用
+## 查看和开发入口
 
-- **Windows 看模型：** 双击 `查看机械臂.bat`。默认只预览模型，鼠标可旋转、缩放。
-- **Pinocchio 示例：** 双击 `运行Pinocchio示例.bat`。在 WSL2 中打印末端位姿、雅可比、质量矩阵和重力关节力矩。
+- 双击 `查看机械臂.bat`：Windows MuJoCo 静态预览，可旋转和缩放。
+- 双击 `运行Pinocchio示例.bat`：打印 TCP 位姿、6×7 雅可比、7×7 质量矩阵和七维重力力矩。
+- 当前理想运动学播放：双击 `../arm_core/查看理想运动学.bat`，关节直接执行同一C核心的参考轨迹。
+- 原力矩闭环入口：`../arm_core/查看C核心仿真.bat`，留作后续控制开发。
+- 算法和当前结论见 `../arm_core/README.md`、`../arm_core/reports/理想运动学检查.md`；v0.4闭环报告保留历史。
 
-也可以在 Windows 本目录中运行：
+当前解释器：Windows `C:\Users\zhou_\miniconda3\python.exe`；WSL Ubuntu-24.04 `/home/ugo/.venvs/heavy-arm/bin/python`。已验证 MuJoCo 3.7.0、Pinocchio 4.1.0。
 
-```powershell
-python -B demo_mujoco.py
-python -B demo_mujoco.py --simulate
-```
+## 文件用途
 
-`--simulate` 采用当前仿真模型的重力补偿与 PD 保持参考姿态，便于确认动力学接口可运行；这不是实际电机控制器或实物控制参数。
-
-本机已经验证的解释器：
-
-- Windows：`C:\Users\zhou_\miniconda3\python.exe`，MuJoCo 3.7.0。
-- Ubuntu-24.04 WSL2：`/home/ugo/.venvs/heavy-arm/bin/python`，Pinocchio 4.1.0、MuJoCo 3.7.0。该环境与已有 `mujoco-work/.venv` 分开；补充了系统运行库 `libgomp1`。
-
-WSL2 中：
-
-```bash
-cd /mnt/d/2027_Heavy/2027_Heavy/tools/arm_description
-~/.venvs/heavy-arm/bin/python -B demo_pinocchio.py
-~/.venvs/heavy-arm/bin/python -B tools/validate_model.py
-```
-
-## 文件
-
-| 文件 | 用途 |
+| 文件 | 内容 |
 |---|---|
-| `heavy_arm.urdf` | 两套软件共用的机器人结构、惯量和几何定义 |
-| `meshes/` | 7 个刚体的显示网格，必须与模型一并保留 |
-| `heavy_arm.xml` | MuJoCo 场景，附有 6 个力矩执行器 |
-| `demo_mujoco.py` | MuJoCo 预览与重力补偿运行示例 |
-| `demo_pinocchio.py` | Pinocchio 正运动学、雅可比、质量矩阵和重力项示例 |
-| `model_config.json` | 坐标、轴线、惯量、待确认项及 CAD 零件归属 |
-| `components.csv` | CAD 零件到运动刚体的对应表，供机械核查 |
-| `validation_both.json` | 两套引擎的一致性验证结果 |
-| `tools/` | 重新导出、转换和验证工具及 CAD 质量属性快照 |
+| `heavy_arm.urdf` | 七轴结构、完整惯性张量、TCP 与显示网格引用 |
+| `heavy_arm.xml` | 七个 gear=1 力矩执行器的基础 MJCF |
+| `meshes/` | 固定基座加七个运动刚体，共八个 STL |
+| `model_definition.json` | 零件归属、轴证据、TCP、地面和明确模型近似 |
+| `model_config.json` | 导出的轴、连杆惯量、零件属性和质量核对结果 |
+| `components.csv` | 143 个有效 CAD 组件到刚体的对应表 |
+| `tools/cad_reference/assembly_mates.json` | 新 SW 原生配合与当前重算质量属性快照 |
+| `tools/cad_reference/source_manifest.json` | 此次 CAD 输入的 SHA256 |
+| `validation_both.json` | MuJoCo/Pinocchio 一致性检查 |
+| `validation_sw_mates.json` | 配合几何代入检查，保留未检查项 |
 
-复制到其他位置时，保留该目录结构即可，网格均使用相对路径。批处理中的解释器及项目路径是本机入口，移动后需相应调整。
+移动目录时保持网格相对路径。旧 v0.1/v0.2 归档对应旧装配，不可混用。
 
-## 坐标、零位与控制输入
+## 坐标、关节和接口
 
-长度为 m，角度为 rad，质量为 kg，惯量为 kg·m²，关节输出力矩为 N·m。
+长度 m、角度 rad、速度 rad/s、质量 kg、惯量 kg·m²、关节输出力矩 N·m。`base_link` 是 11.25 CAD 主装配坐标系，+Z 向上。**q=0 是新 CAD 保存姿态，与旧版本不相同，也不是实物编码器零位。**
 
-`base_link` 与原 CAD 主装配体坐标系一致，CAD +Z 为上方。`q=0` 为模型保存的装配姿态。关节轴与此前 DH 建模中选择的轴线、正方向一致；URDF 直接记录轴线和相邻坐标变换，不要求使用 DH 坐标系。
+| 数组索引 / 关节 | 运动 | 电机型号（用户选型） |
+|---|---|---|
+| 0 / joint_0 | 大 yaw | DM4340，CAD 缺失 |
+| 1 / joint_1 | 大 pitch | DM6248P |
+| 2 / joint_2 | 中 pitch | DM4340 |
+| 3 / joint_3 | 大 roll | DM4310 |
+| 4 / joint_4 | 小 pitch | DM4310 |
+| 5 / joint_5 | 小 yaw | DM6220 |
+| 6 / joint_6 | 小 roll | DM3507 |
+| 独立 | 夹爪开合 | DM3507，本模型锁定开度 |
 
-| 顺序 | 关节名 | 运动 | 电机 |
-|---|---|---|---|
-| 1 | `joint_1` | 肩部俯仰 | DM6248 |
-| 2 | `joint_2` | 肘部俯仰 | DM4340 |
-| 3 | `joint_3` | 小臂自转 | DM-J4310-2EC-V1.1 |
-| 4 | `joint_4` | 腕部俯仰 | DM-J4310-2EC-V1.1 |
-| 5 | `joint_5` | 腕部偏转 | DM6220 |
-| 6 | `joint_6` | 末端自转 | DM3507 |
+大 yaw 是通过 `[0.05,-0.05,-0.0105] m`、方向 `[0,0,1]` 的**从动链轮轴**。证据为同心274…277。缺失电机轴不一定与其同轴；主动齿数、方向和传动比仍需填入 C 包的电机映射 A。
 
-`tool_mount` 是 `27重装-j6-安装轴-11.3.SLDASM.SLDPRT` 第1实例的局部坐标系；其子坐标系 `tcp` 为两侧主夹持面面积中心的中点，相对安装轴沿+Z平移86.526865671642mm，并绕+Z旋转90°。该固定变换已写入URDF，Pinocchio可直接按 `tcp` 获取末端位姿，无需外部再补一次变换。实物TCP校准仍待完成。
+`tcp` 是两相向主夹持面的面积中心中点。11.25 网格复核每侧约 402 mm²；相对 `tool_mount` 沿 +Z 平移 86.526865671642 mm，绕 +Z 转 90°。固定变换已写入 URDF，不能重复补偿。实物工具中心仍需校准。
 
-MuJoCo 中 `data.qpos` 和 `data.ctrl` 均按上表顺序排列：
+MuJoCo `qpos/qvel/ctrl` 均为上表七维；`ctrl` 直接是关节输出端力矩。Pinocchio 的 URDF continuous 关节采用 cos/sin 配置，因此 **nq=14、nv=7**。`demo_pinocchio.configuration()` 或 `pin.integrate(model,pin.neutral(model),angles)` 将七个角转换为配置。URDF continuous 仅表示限位待确认，不表示实机可无限旋转。
 
-```python
-data.ctrl[:] = tau_joint  # 六个关节输出端力矩，N·m
+## CAD 质量与验证边界
+
+145 个顶层组件中 143 个有效，旧调试架两组件被抑制。当前 SW 重算质量 **4.742232181462895 kg**；导出组件和为 4.742232181462896 kg。总质心误差约 2.25e-16 m。组件聚合惯量与 SW 整装张量最大差 **1.19848e-6 kg·m²**，两组数据及残差均保留，没有强行缩放匹配。
+
+显示网格每刚体最多约 10 万三角面，以满足 MuJoCo STL 加载限制；质量/惯量始终来自 SW 属性，不由简化网格体积计算。
+
+375 项可解析配合在 78 组姿态的几何代入检查通过；这不等于 SW 原生求解器多姿态验收。50 组轴线/URDF/MJCF 位姿、雅可比、质量矩阵、重力项对照及 1000 步重力补偿检查通过。
+
+电机内部转子、轴承内外圈、远置同步带轮自转及反射惯量没有独立建模；yaw 轴承整体归固定侧。材料/质量覆盖与实物的一致性待核实。缺失 yaw 电机、主动链轮/链条的碰撞和动力学贡献未包含。额外抓取负载未包含。
+
+基础 MJCF 关闭碰撞，供模型对照。`arm_core/sim/scene.xml` 才启用共用的 21 个主要结构 OBB、181 对自碰撞代理及地面，3 对参考姿态支承包络重叠明确排除。它不覆盖完整零件、线缆或夹持接触。
+
+## 重建
+
+CAD 默认目录为 `<workspace>/27sw_11.25/27重装机械臂11.25`，也可设置 `HEAVY_ARM_CAD_DIR`。仅运行已有模型不需要 CAD。
+
+同一 CAD 版本的生成顺序：
+
+```text
+arm_description/tools/export_arm.py
+arm_description/tools/make_mujoco.py
+arm_description/tools/validate_sw_mates.py
+arm_core/tools/generate_model.py
+arm_core/tools/build_host.py
 ```
 
-这里的 gear=1 表示输入已经是关节输出端力矩。尚未加入电机转子、减速器、同步带的独立动态，也没有自动把它换成电机电流或达妙 MIT 报文；接实物时仍需核对传动关系、编码器零位和正方向。
-
-由于机械限位尚未确认，URDF 暂用 `continuous` 表示转动关节未设置角度限制，**不代表实物可以无限旋转**。这使 Pinocchio 使用 `nq=12, nv=6`：每个连续转动关节的配置是 `(cos q, sin q)`，速度和力矩仍各有 6 个量。示例中的 `configuration(model, angles)` 已封装六个弧度角到 Pinocchio 配置的转换。不要直接把六个角度当作 Pinocchio 的完整 q。
-
-```python
-import numpy as np
-import pinocchio as pin
-from demo_pinocchio import ROOT, configuration
-
-model = pin.buildModelFromUrdf(str(ROOT / 'heavy_arm.urdf'))
-q_pin = configuration(model, np.zeros(6))
-visual = pin.buildGeomFromUrdf(
-    model, str(ROOT / 'heavy_arm.urdf'), pin.GeometryType.VISUAL,
-    package_dirs=[str(ROOT)],
-)
-```
-
-## 质量、惯量及适用范围
-
-质量与惯量来自 SolidWorks 只读重算，包含电机子装配的质量覆盖。整个模型含固定底座和调试支架的 CAD 总质量约 **5.15819 kg**。旧文件保存的总质量缓存为 4.90694 kg，导出采用当前重算值；没有为匹配旧缓存而人为缩放质量。各刚体质心和完整惯量张量已按坐标旋转、平行轴定理合并，惯性积符号也已转换。
-
-当前参考姿态下，导出模型的总质量、总质心、总惯量与 SolidWorks 当前完整装配计算结果一致。但 CAD 材料、质量覆盖值与实际装配是否一致仍需机械核实。
-
-零件随动归属见 `components.csv`，本轮修正及其原生配合证据见 `model_definition.json`。电机整机质量归入安装支撑侧，轴承归入一侧，内部转子、齿轮及轴承内外圈尚未分离。配合几何一致性与SW求解器多姿态验收是不同验证，后者尚未完成。
-
-**尚未完成：** 实物角度/速度/力矩限位、传动映射、摩擦与转子惯量、夹爪开合、实物TCP校准、额外负载和精细接触模型。本目录URDF粗包围盒及基础MuJoCo预览场景不是碰撞验收模型；`arm_core/sim/scene.xml` 已启用20个组件代理体的164对自碰撞接触及统一地面。完整零件/线缆/夹持接触仍未覆盖。
-
-## 已完成验证
-
-使用 MuJoCo 3.7.0 与 Pinocchio 4.1.0：
-
-- URDF、7 个显示网格和 MuJoCo 场景均成功加载。
-- CAD 总质量、质心、惯量在导出前后守恒。
-- 对 50 组关节角比较 CAD 轴线计算、MuJoCo、Pinocchio 的末端位姿。
-- 比较两套引擎的雅可比、质量矩阵与重力项，全部通过。
-- MuJoCo 重力补偿运行 1000 步，无数值异常。
-
-这验证了文件可用性和模型实现的一致性，不等同于实物动力学或接触精度验证。
-
-## 重新导出
-
-保持源 CAD 版本不变时，可使用 `tools/export_arm.py` 重建 URDF，再用 `tools/make_mujoco.py` 重建 MJCF。导出工具额外依赖 NumPy、SciPy、Trimesh、fast-simplification；运行示例只需相应引擎和 NumPy。
-
-`tools/cad_reference/` 保存的是本次源装配版本的 SolidWorks 重算质量属性。若修改了 CAD，需要重新读取这些属性及关节轴线，再重新分配零件、生成模型和验证；不能把旧属性直接套到新版本。
-
-接口参考：[MuJoCo URDF 导入说明](https://mujoco.readthedocs.io/en/stable/modeling.html#urdf-extensions)、[Pinocchio 模型加载](https://docs.ros.org/en/rolling/p/pinocchio/doc/b-examples/a-model.html)。
-
-当前目录布局：固件目录下的 `tools/` 同时包含 `arm_core/` 与 `arm_description/`。CAD 默认从固件目录的上一级 `27sw/27重装11.3/` 读取；位置不同时，设置环境变量 `HEAVY_ARM_CAD_DIR` 为包含装配及零件的目录。运行现有模型仿真无需读取 CAD；重新导出或生成碰撞模型需要 CAD。
+导出依赖见 `requirements.txt`。若再次更换 CAD，先运行 Windows `tools/capture_sw_mates.py` 重新读取属性，并复核 `model_definition.json` 的轴、归属和 source_sha256，再更新源文件 manifest、生成和验证。不能把本次质量快照套到下一版 CAD。

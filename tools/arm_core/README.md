@@ -1,159 +1,132 @@
-# 机械臂 C11 函数包 v0.2
+# 七轴机械臂 C11 函数包 v0.5
 
-目标：**同一份 C 核心在 MuJoCo 与 DJI C 板复用**。Pinocchio 只作为电脑端数值参考，运行期核心不依赖 Python、Pinocchio、MuJoCo、HAL 或 RTOS。六轴位姿控制，夹爪开合暂不参与。
+当前重点为**理想运动学、目标位置/姿态到位和路径完整性**：假定关节精确执行C核心的q(t)，MuJoCo只用mj_forward显示和独立核对FK，不调用mj_step或电机控制器。控制参数本轮冻结。同一份可移植C核心继续用于MuJoCo与DJI C板；Pinocchio只作电脑端数值参考。
 
-本版是已通过数值测试、闭环用例和 ARM 编译的**仿真开发版本**。硬件配置默认未标定，Infantry 适配入口会拒绝直接使能；不能把仿真暂定限位、力矩范围和增益当成实物额定值。
+800例固定取点检查中，零位出发512/512、跨区域128/128、原固定目标32/32通过IK、路径、时间参数化和理想到位；固定CAD朝向组64/128通过，另64例局部IK失败，不代表已证明全局不可达。详见 `reports/理想运动学检查.md`。这些是当前模型和有限样本的结果，不是实际电机控制验收。
 
-2026-11-15 更新：根据原生 SW 配合修正25个零件实例的归属，重新生成质量/惯量和网格；URDF、MJCF、Pinocchio、C统一使用 `tcp`。当前固件参考目录为 `D:\2027_Heavy\2027_Heavy`，该目录的application未接入本包，完整固件尚未验收。工作空间测试含真实DM驱动编解码，结果和失败用例见 `reports/workspace.json`；存在未通过的扰动/边界用例时，不得将其概括为全空间通过。
+机械臂为j0…j6七个位姿关节＋独立夹爪电机，夹爪开度固定，车体基座固定。关节顺序 `[大yaw,大pitch,中pitch,大roll,小pitch,小yaw,小roll]`。参考零位是11.25 CAD保存姿态，不是编码器零位。
 
-## 立即查看结果
+## 当前入口
 
-双击 `查看C核心仿真.bat`，观察真正调用本包 C 控制器的 MuJoCo 运动。批处理按自身目录启动；其中 WSL 发行版和 Python 环境名称仍是本机配置。
-
-文件入口：
-
-| 路径 | 内容 |
+| 入口 | 用途 |
 |---|---|
-| `include/arm_core.h` | 数学、规划、控制的公共接口 |
-| `include/arm_io.h` | 电机反馈和关节状态、力矩之间的转换 |
-| `src/` | 纯 C11、单精度、无堆分配的算法源码 |
-| `config/model.json` | 模型参数、TCP、暂定运动约束、碰撞体和排除表、待标定项目 |
-| `../arm_description/model_definition.json` | SW配合证据支持的零件归属修正、唯一TCP与地面定义、明确列出的模型近似 |
-| `config/control_profile.json` | 运动约束与PD增益的编辑入口；重新生成C参数时保留此文件的设置 |
-| `config/hardware_calibration.template.json` | 装配后填写的电机/传动标定记录模板；当前不自动加载到C板 |
-| `config/standard_dh.csv`、`dh_reference.json` | 标准 DH 对照表及配套变换；核心以统一刚体模型计算 |
-| `sim/scene.xml` | 具有同一 TCP 和力矩约束的 MJCF |
-| `python/arm.py` | 仅负责调用已编译 C 库的电脑适配，不重写算法 |
-| `integration/infantry/` | application 适配、驱动修复版本与补丁，原 Infantry 未修改 |
-| `build/cortex_m4/libarm_core.a` | Cortex-M4、单精度 hard-float 编译的静态库 |
-| `reports/` | 数值、闭环、编译和离线驱动验证结果及曲线数据 |
+| `include/arm_core.h`、`src/` | 正逆运动学、6×7雅可比、7×7质量矩阵、动力学、轨迹与控制 |
+| `include/arm_planner.h` | 增量有界IK、多解、路网搜索、时间参数化与统计 |
+| `include/arm_io.h` | 电机/关节映射、协议量程、停止与轨迹电机侧检查 |
+| `src/arm_roadmap.c` | 1280节点/9546条边的只读C路网，固件运行无需外部文件 |
+| `config/control_profile.json` | 暂定限位、力矩和PD参数；非实物额定参数 |
+| `config/hardware_calibration.template.json` | 待填A、编码器零位、回绕、实际P/V/T和建议CAN分配 |
+| `config/standard_dh.csv`、`dh_reference.json` | 七轴标准DH和基座/TCP变换 |
+| `integration/infantry/` | 增量application适配、DM/BSP overlay和可选补丁 |
+| `tests/data/acceptance_v03.json` | 固定22个已知有解目标、32个分散目标及15个旧控制失败用例 |
+| `sim/ideal.py`、`查看理想运动学.bat` | 同一C代码的理想q(t)播放、目标TCP与路径显示 |
+| `reports/ideal_kinematics.json`、`理想运动学检查.md` | 当前800例理想分层验收、全部路径/误差/失败 |
+| `reports/ideal_kinematics_cases.csv`、`ideal_workspace.png` | 逐例索引和覆盖图 |
+| `reports/planner_only.json` | 当前22例已知有解IK与32例带暂定电机映射的规划回归 |
+| `reports/planner_acceptance.json`、`controller_regression.json` | v0.4闭环历史，保留失败证据；本轮未重调控制 |
+| `reports/workspace.json` | v0.3历史132例基线，非本轮最终结果 |
+| `build/cortex_m4/libarm_core.a` | Cortex-M4 hard-float库；移植优先源码重编译并链接-lm |
 
-移植优先使用 `include/`＋`src/`，随目标工程重新编译，链接标准数学库 `-lm`。不要把 Linux 的 `libarm_core.so` 放到单片机上。
+当前归档为 `../arm_core_v0.5_ideal_kinematics.zip`。旧版归档保留历史；C结构ABI已变化，旧.so/.a与新头文件或ctypes不得混用。
 
-当前归档是 `../arm_core_v0.2.zip`；旧 `arm_core_v0.1.zip` 保留作历史版本，不包含本轮修正。源码重新构建DM仿真桥使用 `arm_core` 上两级固件目录中的 motor_def.h 和 daemon.h；归档不包含整套固件或原CAD。模型重新导出所需Python依赖列在 `../arm_description/requirements.txt`。
+## 使用和查看
 
-## 公共约定
+双击 `查看理想运动学.bat` 查看理想运动。蓝线是参考TCP路径，橙色球及RGB坐标轴是目标位置和朝向，绿色球是当前TCP；运动结束后保持最终构型。WSL heavy-arm环境中：
 
-- 基座系沿用 CAD，固定底座，+Z 向上；q=0 是 CAD 保存装配姿态。
-- 六个关节按肩俯仰、肘俯仰、小臂自转、腕俯仰、腕偏转、末端自转排序。
-- 单位：m、rad、rad/s、s、kg、kg·m²、N·m。
-- 姿态四元数为 **w,x,y,z**，目标 TCP 位姿相对于基座。
-- 雅可比行序为 **vx,vy,vz,wx,wy,wz**，速度在基座方向表达，原点在 TCP。角速度不是欧拉角变化率。
-- 公共接口始终是六个关节角，不暴露 Pinocchio 的 12 维连续关节配置。
-- 所有模型参数在运行期间保持不变；需要修改时停止控制、验证模型并重新初始化。
-
-TCP 定义为两个相向 T 形主夹持面的面积质心中点，每侧面积402 mm²，相对旧 `tool_mount` 沿 +Z 为86.526865671642 mm。TCP +X 沿夹指开合方向、+Z 朝夹爪前方；变换见配置文件。它是几何工作中心，实际夹持工具偏差可在装配后标定。
-
-## 已实现函数
-
-- `arm_fk`：正运动学。
-- `arm_jacobian`、`arm_velocity`：雅可比和速度运动学。
-- `arm_com`：含固定底座/调试架的总质心与总质量；动力学只计算六个运动刚体。
-- `arm_rnea`、`arm_gravity`、`arm_bias`、`arm_mass_matrix`：逆动力学、重力、科氏/离心加重力项、质量矩阵。满足 `tau=M*qdd+bias`，速度相关项可用 `bias-gravity` 得到。
-- `arm_singularity`：最小奇异值，角速度行按0.15 m特征长度缩放；阈值随模型配置。
-- `arm_ik`：当前关节解作种子，阻尼最小二乘、有界步长和线搜索，默认最多120次迭代。失败表示本次有界搜索未得到解，**不是全局不可达证明**；不自动切到远处肘形。
-- `arm_plan_joint`：先求目标位姿的近解，再生成关节点到点运动。
-- `arm_plan_line`：TCP位置直线、姿态最短四元数插值，33个IK节点；关节五次 Hermite 插值与整体五次时间律，起止速度、加速度为零。
-- 两种规划均检查暂定关节范围、速度、加速度、奇异性、碰撞代理和逆动力学预测力矩，按约束延长时长，预留15%力矩余量。默认从1秒尝试，不是最短时间优化器。
-- `arm_step`：关节PD＋模型重力补偿，输出纯关节力矩，附限幅、力矩斜率限制和到位判定。
-- `arm_control_stop`：匹配当前参考位置、速度、加速度后减速停稳，再保持；检查限位、碰撞、奇异性、速度/加速度和预测关节力矩。若停止路径不满足约束，返回失败，调用者按故障策略处理。
-- 输入、模型检查及错误状态明确返回，反馈丢失、急停等故障锁存，必须显式复位。
-
-到位基线：位置≤5 mm、姿态≤2°、关节速度≤0.03 rad/s，连续0.5 s。没有额外挂载物体，夹爪自身计入模型。
-
-## 最小调用顺序
-
-下面对象都应使用静态存储，不放进4KB任务栈：
-
-```c
-#include "arm_core.h"
-static ArmModel model;
-static ArmWorkspace work;
-static ArmController controller;
-static ArmPlan plan;
-
-// 初始化，在已取得有效关节反馈后：
-arm_model_default(&model);
-arm_control_init(&model, &controller, &state, &work);
-
-// 低频规划任务：target 是 TCP 相对基座的目标位姿。
-ArmResult r = arm_plan_joint(&model, state.q, &target, &plan, &work);
-if (r == ARM_OK)
-    arm_control_start(&model, &controller, &state, &plan);
-
-// 周期控制任务：state 来自反馈快照，dt 为真实周期秒数。
-ArmOutput out;
-arm_step(&model, &controller, &state, dt, &out, &work);
-// out.enable==1: out.tau 进入电机适配层；否则执行失能/故障处理。
+```bash
+cd /mnt/d/2027_Heavy/2027_Heavy/tools/arm_core
+~/.venvs/heavy-arm/bin/python -B sim/ideal.py --case 2
+~/.venvs/heavy-arm/bin/python -B sim/ideal.py --broad-id zero_222
+~/.venvs/heavy-arm/bin/python -B sim/ideal.py --target X Y Z QW QX QY QZ
 ```
 
-上述是串行示例。实际多任务必须为规划和控制分别使用工作区，活动 `ArmPlan` 必须在整个执行期间保持不变；提供的 Infantry 示例使用双计划缓冲。
+`--case`对应固定32目标的零起始编号0…31，默认2。自定义目标相对基座，位置m、四元数wxyz。`--speed 2`只加速播放；`--headless`做无窗口检查；`--line`指定TCP直线，不会静默改成绕障路径。`python/`只负责ctypes调用C，没有另写规划算法。旧`sim/viewer.py`与`查看C核心仿真.bat`仍为力矩闭环入口，留作后续控制工作。
 
-运行中更新目标的入口保留，但第一版明确采用“受控停止后重新规划”：移动中 `arm_control_start` 返回 `ARM_BUSY`，不能直接跳到新参考。新目标失败时不覆盖活动计划。
+## 实时集成
 
-## 仿真与硬件接口对齐
+所有对象静态存储。规划和控制各用工作区，活动Plan整个执行期不可修改，规划用另一缓冲区。固定模型、映射和路网在一个请求内不可变。
 
-仿真：`data.qpos/qvel → 模拟电机轴量 → DM反馈编码/实际驱动解码 → arm_motor_state → arm_step → arm_motor_torque → 实际MIT编码/解码 → data.ctrl`。MuJoCo执行器 gear=1，输入为关节输出端力矩。仿真A默认单位阵，P=12.5、V=30、T为暂定约束；这些仅为仿真假设，没有替代实物标定。CAN调度、真实电流环和机械摩擦没有被完整模拟。
+```c
+// 初始化取得合法七轴反馈后：
+arm_model_default(&model);
+arm_control_init(&model, &controller, &state, &control_work);
+arm_motor_control_options(&model, &mapping, &options);
+arm_control_configure(&controller, &options);
 
-实车：`DM反馈 → arm_motor_state → ArmState → arm_step → arm_motor_torque → DMMotorSetTorque → MIT报文`。MIT报文中的 Kp、Kd 为0，PD在本包中计算。
+// 低优先级任务：发起TCP目标，返回ARM_IN_PROGRESS。
+arm_planner_begin(&model, arm_roadmap_default(), &mapping,
+                  state.q, &target, 500000, &staging_plan, &planner);
+// 每个低优先级调度片：
+r = arm_planner_step(&model, &planner, 8, &planning_work);
+// r==ARM_IN_PROGRESS：让出；r==ARM_OK：复核最新起点后提交。
+// 指定七关节构型用arm_planner_configuration_begin；直线用arm_planner_line_begin。
 
-传动采用通用线性映射：
+// 高优先级实时任务始终运行，实际dt以秒计：
+arm_step(&model, &controller, &state, dt, &out, &control_work);
+```
+
+`ArmPlanner`含固定大小数组，M4上20720字节，编译期限制≤32KB；路网112652字节，限制≤128KB。工作区、模型、控制器、双计划和任务栈另计。`step`预算是有界运算单元数，不能当微秒；一轮LM最多64轮坐标更新，路网扫描最多1280节点。默认总预算500000单元，可配置。没有板端DWT/WCET测量。
+
+配套适配入口：`ArmApplication_Target`、`ArmApplication_Configuration`发起请求；低优先级任务调用`ArmApplication_PlanStep`；控制任务持续调用`ArmApplication_Update`。`ArmApplication_Stop`在低优先级任务构建并检查停止路径，再核对当前参考漂移后提交；若返回BUSY需重试，不能当作已经停止。单个规划拥有者负责这些请求，禁止并发调用。
+
+运动中拒绝新目标，先受控停止再规划。正常停止继续保持力矩；急停/故障输出失能不提供重力保持。启动时标定标志为false会拒绝使能。未接入当前application，未烧录、未整固件链接。
+
+## 算法与边界
+
+- 保留原已验证FK/J/逆动力学/重力/质心数学，精度对照不推倒重写。
+- 有界LM子问题内部同时处理关节边界、规划余量和信赖域；末端误差下降才接受。精度3e-5m、3e-4rad不变。单种子`arm_ik`保留，增量`arm_ik_begin/step`可直接调用。
+- 多初值由当前构型、128个最近任务位姿和最多128个分散库节点组织，不依赖随机重试。最多8个合格不同解；位姿精度是硬条件，关节距离/限位余量只对合格解排序。
+- 直接连接优先；失败后在半径2.5rad内分别选起点/各目标的64个最近路网节点。连接边在每个请求内检查并缓存；Dijkstra联合目标解和路径选择。有限候选、接入半径和路网覆盖都可能造成搜索失败，不是全局不可达证明。
+- 不可变离线路网按每轴最大0.005rad检查，在线连接边同样检查；搜索时复用离线边，选中整条路径再按每轴最大0.001rad复核。候选失败后换合格逆解或屏蔽该边重搜，不把一次候选失败当作整个请求不可达。路网每条边独立五次时间律，途经节点速度/加速度为0，C2连接并保留原几何边；没有未经检查的空间圆滑或时间最优保证。
+- 时间参数化每段至少128个分区，并按五次时间律导数上界加密到单步关节变化约≤0.001rad；检查速度、加速度、逆动力学力矩及传入映射时的电机P/V/T，整体延时。保留15%预测力矩余量。本次理想800例未传电机映射，另有planner_only.json保留32例暂定映射回归。
+- 理想验收独立用每轴最大0.0005rad、每段至少1024分区检查全部几何路径，每段257个非均匀时间点检查C/MuJoCo FK和参考运动学。碰撞/动力学检查仍是有限采样，不是连续安全证明。旧同步`arm_plan_joint`等兼容入口保留原检查策略；新任务使用增量`arm_planner_*`入口。
+- TCP直线为33个近种子IK节点，仍检查插值后的TCP误差、碰撞和动态约束。复杂直线失败不会返回一条非直线绕障轨迹。
+- `arm_step`为PD＋重力＋可选受限保持积分，附力矩和斜率限制。量化位置死区来自P协议分辨率经A传播；速度反馈不放宽0.03rad/s阈值。积分只在HOLD/SETTLED、误差/速度较小时更新，最大20%暂定关节力矩并带饱和防积累；设置积分增益为0可关闭。参数均需实机重验证。
+- NaN/Inf轨迹在采样、启动和执行期拒绝，故障锁存、输出失能。预算耗尽、局部IK失败、路网不连接、碰撞、限位、容量与模型指纹错误分开返回。
+
+公共单位m、rad、rad/s、s、kg、kg·m²、N·m；目标相对基座、四元数wxyz。雅可比行序vx,vy,vz,wx,wy,wz，按基座方向表达，原点在TCP。Pinocchio的nq=14仅在电脑端转换，C始终七个角度。
+
+## 电机和CAN
 
 ```text
 q = A * (phi - phi0)
 qd = A * phi_dot
-tau_DM = A^T * tau_joint
+tau_DM = transpose(A) * tau_joint
 ```
 
-`phi`、`tau_DM` 已是达妙减速电机输出轴量，不能再重复除以内部减速比。A 可以表达反向、外部减速比及耦合。转换后超出电机协议力矩范围会返回错误，不悄悄逐电机截断而改变关节力矩关系。
+phi与tau_DM为达妙减速电机输出轴量，不重复除内部减速比。MIT报文Kp=Kd=0，由C板控制器输出力矩。P/V/T逐电机配置并与固件实际协议量程一致；规划、停止和实时力矩转换都需检查。夹爪不进入七维算法循环。
 
-P/V/T 协议映射范围与关节物理约束分别配置。角度回绕周期显式配置，0表示不展开；不把 PMAX 当作机械一圈。首帧只建立展开位置，实车重启后还需要零位/回零策略，不能仅靠累计值恢复多圈绝对位置。
+旧力矩仿真使用同一C算法、映射和DM实际编解码，500Hz反馈/输出、2ms反馈延迟、1kHz控制；仿真A=I与P=12.5、V=30、暂定T是明确假设。当前理想入口不运行此反馈/控制流程。CAN排队仅由独立mock验证，未加入物理总线仿真。
 
-规划后调用 `arm_motor_plan_validate`，检查映射后的电机位置、速度及预测力矩；现有application适配与仿真均调用该入口。电机侧不可执行的计划会在启动前拒绝。它仍是采样检查，实物持续/峰值能力应同时落实为校准约束。
+配套driver包含DMmotor.c/h与bsp_can.c。`CANTransmitTry`区分1已进邮箱、2忙需重试、0硬错误；DM轮转重试最新报文，成功后才更新时间戳，持续忙3ms或硬错误锁存故障。应由单个CAN发送任务持续服务（目标1kHz或更快），500Hz电机周期。进入邮箱不等于总线ACK，失能报文也不能保证在总线故障时到达。
 
-## Infantry 接入
+BSP所有CAN过滤器字段先清零，16位列表四槽都填预期标准ID。CAN1/CAN2各四电机、三邮箱、延迟重试、超时、硬错误和过滤器配置均有mock。当前固件DM/BSP未覆盖。`tools/prepare_infantry_patch.py`只从评审的overlay生成补丁，不再重写overlay；`git apply --check`可查可应用性，实际接入时统一使用配套版本。
 
-原项目保持不变。`integration/infantry/dm_driver.patch` 与 `driver/DMmotor.c,h` 是基于当前源文件准备的最小适配版本，修改包括：容量8、越界防护、初始失能、显式使能、故障锁存、10ms命令超时、反馈时间戳、短帧防护、首帧及显式周期角度展开、NaN拒绝、非阻塞发送失败锁存。
+## 机构确认
 
-修改失能语义会影响原云台代码，**不要未经评审把补丁用于仍运行原云台任务的固件**。机械臂 application 适配依赖这份补丁，不能配原驱动直接使用。当前补丁以新固件目录为基线生成，尚未应用；运行中电机意外从state=1变为state=0会锁存故障，不再自动重使能。
+平行4、平行13为启用的CAD锁姿配合，分别跨j3、j4。旋转相应关节10°会破坏其平行约束，不能只凭文件证明它们应被排除。本轮按用户明确的七个物理自由度开发，保持该差异公开，见`reports/mechanism_audit.json`。j4/j6轴线相距100.5mm，未采用球形手腕解析假设。
 
-接入示例见 `integration/infantry/arm_application.h,c`：
+缺失yaw电机、主动链轮传动比/方向、编码器零位、DM实际P/V/T、真实限位、转子/反射惯量、材料质量和实物TCP仍待标定。没有填造这些数据。
 
-1. 把本包核心作为模块加入构建，application 包含适配接口。
-2. 分配两路 CAN、各电机 CAN ID / Master ID 和逐实例 P/V/T；六个位姿轴建议分3+3，两路仅供机械臂时500Hz发送/反馈负载更有余量。夹爪第七台仅预留容量，不会被本版自动控制。
-3. 填入 A、phi0、回绕规则、物理约束，复核后设置模型和映射的 calibrated 标志。
-4. `ArmApplication_Init` 注册但不使能；等待失能查询反馈，再由控制任务处理明确的复位请求 `ArmApplication_Reset`。随后等待六台电机均回报运行状态，100ms内未完成则故障失能；等待期间不接受运动目标。
-5. 控制任务以1kHz目标持续调用 `ArmApplication_Update`，使用实际dt。规划调用 **必须放在较低优先级任务**，控制任务不能为逆解/规划停住，否则命令看门狗会触发。目标/状态通过框架消息中心交互。
-6. 控制任务保存反馈快照并提交全部六轴力矩，规划使用快照和独立工作区；规划完成后检查起点漂移再提交。一个低优先级规划任务拥有计划缓冲，禁止并发规划。
+## 复现
 
-故障锁存后，`out.enable=0`，适配层停止力矩提交并发协议失能。失能不提供重力保持；实车需验证支撑、急停和断电行为。正常受控停止仍保持力矩输出。
-
-## 验证与复现
-
-本机 WSL2 环境 `/home/ugo/.venvs/heavy-arm/bin/python` 已有 Pinocchio、MuJoCo、NumPy、SciPy；本轮补充了 WSL host GCC。
+WSL heavy-arm解释器：
 
 ```bash
-cd /mnt/d/2027_Heavy/2027_Heavy/tools/arm_core
-~/.venvs/heavy-arm/bin/python -B tools/build_host.py
-~/.venvs/heavy-arm/bin/python -B tools/run_native.py
-~/.venvs/heavy-arm/bin/python -B tests/numerical.py
-~/.venvs/heavy-arm/bin/python -B tests/closed_loop.py
-~/.venvs/heavy-arm/bin/python -B tests/workspace.py --cases 96
-~/.venvs/heavy-arm/bin/python -B sim/viewer.py --line
+python -B tools/build_host.py
+python -B tools/run_native.py
+python -B tests/numerical.py
+python -B tests/dh_check.py
+python -B tests/component_dynamics.py
+python -B tests/seven_axis.py
+python -B tests/planner_acceptance.py
+python -B tests/ideal_kinematics.py --workers 3
+python -B tests/ideal_kinematics.py --regression-only
+python -B tools/ideal_report.py
 ```
 
-Windows 用 `python -B tools/build_arm.py` 重建 ARM 静态库，用 `tools/check_infantry_arm.py` 对真实 Infantry 头文件检查适配代码与驱动编译。
+路网再生成：模型参数改变后，先build_host，再`tools/generate_roadmap.py`，再build_host；路网带模型指纹。生成路网时不读取验收目标。CAD模型生成顺序见`../arm_description/README.md`。
 
-已完成：300组随机状态的 FK/J/M/g/RNEA/质心/奇异值对照，300次近种子逆解、100组DH对照；10个附近目标的C闭环运动，包含500Hz反馈、2ms延迟、12位力矩量化，部分用例增加10%质量/惯量和额外阻尼；ASan/UBSan native测试、驱动报文及application启动/急停/复位/故障mock测试；Cortex-M4单精度核心和真实Infantry头文件的编译检查。
+Windows运行`tools/build_arm.py`和`tools/check_infantry_arm.py`检查M4库和overlay。`tools/summarize.py`更新当前理想报告、摘要和源码清单，`tools/optimization_report.py`为兼容报告入口，已有理想结果时同样生成理想报告；`tools/package_release.py`更新v0.5归档。host耗时不代表M4耗时，静态单函数栈不代表RTOS峰值。
 
-验证是指定用例，不代表整个工作空间都已验收。没有做实物测试、整套固件链接、C板DWT耗时或栈高水位测量；host耗时不能当成M4耗时。ARM各函数静态栈估计见报告，函数调用链、libm和中断栈仍需上板检查。
-
-## 模型修正与当前限制
-
-本轮根据原生SW的406个配合记录修正底座铝柱、肩肘限位/支承、小臂输出轴、腕部涨紧和末端支承等25个实例。365项可直接解析的配合在76组姿态的几何代入检查中通过；这不是SW原生多姿态求解器验收。复杂配合、装配上下文引用、两项锁姿平行配合和滑环内部转子近似在报告中明确列出。肩端远置带轮内部自转、反射惯量仍未建模，1:1配合不能单独确定实物电机映射A。
-
-碰撞使用20个主要结构组件OBB、164个自碰撞代理对，3对零位支承包络重叠被明确排除；不再整批排除所有相邻连杆对。MuJoCo启用了相同代理对及地面接触，地面统一为z=-0.027m。小零件、电机内部、完整线缆和夹爪接触仍未覆盖；路径256段采样不是连续碰撞证明。模型基座底面与地面仅约2mm间隙，当前规划检查margin=1mm，不能直接给所有固定/运动体统一加大margin。
-
-当前角度、速度、加速度、力矩限制和PD增益全部标为 **PROVISIONAL_SIMULATION_ONLY**；来源不明的实物约束没有伪装成厂商参数。它们通过已记录的仿真用例，但必须等机械装配、材料/质量复核、驱动参数读取、限位与传动标定后重新验证。
-
-装配后仍需：机械/电机参数表、编码器零位与方向、外部传动映射、实际TCP校准、摩擦/负载、CAN总线实测、C板最坏计算耗时、完整固件链接和逐关节实测。算法包已经形成，不表示这些物理准备工作可以省略。
+原大范围力矩闭环检查保留在 `reports/大范围工作空间检查.md`、`broad_workspace.json`和CSV中，原22/32/15固定回归也保留。它们记录旧库和旧采样策略的结果。本版复用其中全部768个目标，再加入32个固定目标，形成当前ideal_kinematics.json，未删除任何旧失败目标。原闭环低速抖动、量化和质量误差问题不因理想播放通过而视为解决。

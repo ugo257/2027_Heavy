@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mujoco model="heavy_arm_6r_locked_gripper">
+<mujoco model="heavy_arm_7r_locked_gripper">
   <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" />
   <asset>
     <mesh name="base_link" content_type="model/stl" file="base_link.stl" />
@@ -9,47 +9,54 @@
     <mesh name="link_4" content_type="model/stl" file="link_4.stl" />
     <mesh name="link_5" content_type="model/stl" file="link_5.stl" />
     <mesh name="link_6" content_type="model/stl" file="link_6.stl" />
+    <mesh name="link_7" content_type="model/stl" file="link_7.stl" />
   </asset>
   <worldbody>
     <body name="base_link">
-      <inertial pos="0.05026913919340493 -0.02331553579858036 0.02744054558999704" mass="1.401757297514218" fullinertia="0.009083561109848468 0.01432118453518879 0.01966326842753314 2.258642331207434e-05 -7.405091704458009e-06 -0.001156940062231409" />
-      <geom name="base_link_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.25 0.29 0.34 1" mesh="base_link" />
-      <geom name="base_link_box_proxy" size="0.25 0.16 0.0607022" pos="0.05 -0.05 0.0357022" type="box" rgba="0.25 0.29 0.34 1" contype="0" conaffinity="0" group="3" />
-      <body name="link_1" pos="0.04999999999999999 -0.0512499999999988 0.05799999999999999">
-        <inertial pos="0.1290778100861728 -0.01848284953776073 0.1016105850668222" mass="0.6822860233090371" fullinertia="0.006930187776969333 0.01578631458629028 0.01049781756825746 -0.001617580285749319 -0.007432466269458281 -0.001282090377352759" />
-        <joint name="joint_1" pos="0 0 0" axis="-3.848801888565931e-16 1 4.667822005438488e-16" />
-        <geom name="link_1_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.18 0.2 0.23 1" mesh="link_1" />
-        <geom name="link_1_box_proxy" size="0.172855 0.0591158 0.143643" pos="0.134972 -0.0112625 0.106147" type="box" rgba="0.18 0.2 0.23 1" contype="0" conaffinity="0" group="3" />
-        <body name="link_2" pos="0.2711977536887711 0.03349999999999995 0.2132528508465121">
-          <inertial pos="-0.05671546081363378 -0.03148678860126012 0.05010277930849209" mass="0.7414284176359418" fullinertia="0.001422128495629224 0.001721127392200844 0.001901986569189239 6.204939915690972e-05 0.000409249026201525 -6.825449127064843e-05" />
-          <joint name="joint_2" pos="0 0 0" axis="4.093384219239206e-16 1 2.699838688368046e-16" />
-          <geom name="link_2_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.6 0.63 0.68 1" mesh="link_2" />
-          <geom name="link_2_box_proxy" size="0.0866993 0.067041 0.074404" pos="-0.0488332 -0.036309 0.036909" type="box" rgba="0.6 0.63 0.68 1" contype="0" conaffinity="0" group="3" />
-          <body name="link_3" pos="-0.07907594024737852 -0.03349999999999995 0.05920964600114653">
-            <inertial pos="-0.1543288499883488 -0.009693356019258116 -0.006198121096412147" mass="0.8640409268149232" fullinertia="0.001305864878577029 0.003312668756732386 0.004052566281053337 -0.0001453694613032325 -0.0001179552400513531 -1.378192757519215e-05" />
-            <joint name="joint_3" pos="0 0 0" axis="-0.9992509413287975 3.075788547810248e-17 -0.03869827197062238" />
-            <geom name="link_3_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.24 0.27 0.31 1" mesh="link_3" />
-            <geom name="link_3_box_proxy" size="0.140577 0.0666575 0.0362774" pos="-0.140291 0.00255753 -0.00608878" type="box" rgba="0.24 0.27 0.31 1" contype="0" conaffinity="0" group="3" />
-            <body name="link_4" pos="-0.2469149076028078 -0.05799999999998679 -0.009562343003959306">
-              <inertial pos="-0.0006066284453253925 0.0549983824727374 0.01613518760426076" mass="0.6774267822070007" fullinertia="0.0006004274995465606 0.0003609681659018396 0.0006633569068553224 1.831001920138833e-06 -2.045219666599147e-06 -2.90184383777617e-05" />
-              <joint name="joint_4" pos="0 0 0" axis="-1.880575994285889e-16 1 -3.775477792299142e-16" />
-              <geom name="link_4_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.65 0.67 0.71 1" mesh="link_4" />
-              <geom name="link_4_box_proxy" size="0.0383084 0.06005 0.0305691" pos="3.86983e-05 0.05395 0.0115693" type="box" rgba="0.65 0.67 0.71 1" contype="0" conaffinity="0" group="3" />
-              <body name="link_5" pos="-0.00160597828677846 0.05800000000000138 0.04146891406514519">
-                <inertial pos="-0.002403335827565449 -0.001090391608899918 0.0497225901280151" mass="0.2867121556704104" fullinertia="0.0002542924849475266 0.0002470469291252906 0.000171502650769099 -5.306342822268592e-06 1.523379147680291e-06 4.832269816252503e-06" />
-                <joint name="joint_5" pos="0 0 0" axis="-0.03869827197062155 2.932460122066175e-16 0.9992509413287974" />
-                <geom name="link_5_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.45 0.49 0.56 1" mesh="link_5" />
-                <geom name="link_5_box_proxy" size="0.046512 0.0463729 0.0620217" pos="-0.0013543 8.56639e-12 0.0327698" type="box" rgba="0.45 0.49 0.56 1" contype="0" conaffinity="0" group="3" />
-                <body name="link_6" pos="-0.01147370308941253 -0.008015481000974552 0.05859988226727852">
-                  <inertial pos="-0.04253609579803067 -0.03713614441019327 -0.001809159914232829" mass="0.5045355836391712" fullinertia="0.0009038505178734952 0.000944517995101808 0.0005392727620489267 -9.892727514445623e-05 0.0001352846089518241 -0.0001361270691774217" />
-                  <joint name="joint_6" pos="0 0 0" axis="-0.7533200855035461 -0.6570066394243989 -0.02917403861634697" />
-                  <geom name="link_6_visual" type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.3 0.34 0.4 1" mesh="link_6" />
-                  <geom name="link_6_box_proxy" size="0.0595985 0.0546937 0.0984985" pos="-0.0420869 -0.0415167 -0.00176899" type="box" rgba="0.3 0.34 0.4 1" contype="0" conaffinity="0" group="3" />
-                  <body name="tool_mount" quat="0.6676477599043013 0.6063602762902995 -0.3832939272220799 -0.199146803606272">
-                    <body name="tcp" pos="0 0 0.086526865671642" quat="0.7071067811865475 0 0 0.7071067811865475">
-                      <site name="tcp" size="0.006" rgba="0.2 0.9 0.15 1" />
+      <inertial pos="0.05000000000000002 -0.05000000000000001 -0.014" mass="0.05668383478853697" fullinertia="1.932328309676732e-05 1.932328309676732e-05 3.818364820942822e-05 -3.898436953599209e-21 1.067449832129879e-37 3.478293812436711e-38" />
+      <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="base_link" />
+      <geom size="0.0289835 0.0289902 0.0035" pos="0.0499837 -0.0500029 -0.014" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+      <body name="link_1" pos="0.05 -0.05 -0.0105">
+        <inertial pos="0.0004057768836239691 0.04023174249665364 0.05743060559447447" mass="0.9297420420631632" fullinertia="0.002062776214875734 0.001101379250681291 0.001800051025137274 2.769737557527547e-05 3.251487372679627e-07 -0.0003905064494753631" />
+        <joint name="joint_0" pos="0 0 0" axis="0 0 1" />
+        <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_1" />
+        <geom size="0.0501356 0.0796264 0.0579522" pos="-0.000245737 0.0196264 0.0479522" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+        <body name="link_2" pos="-1.805500193796661e-14 -0.001249999999998759 0.06750000000001577">
+          <inertial pos="0.007637405414732813 -0.01848497400311132 0.1639078197432814" mass="0.6822108590130872" fullinertia="0.01633865220549354 0.01580102741264715 0.001103940410534198 -8.826230970453824e-05 -0.0006919356990823334 -0.002065946469192549" />
+          <joint name="joint_1" pos="0 0 0" axis="-8.172792701036955e-16 1 -5.972063931909411e-16" />
+          <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_2" />
+          <geom size="0.0453294 0.0589106 0.209433" pos="0.00775913 -0.0110573 0.17181" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+          <body name="link_3" pos="0.01618181698784081 0.03350000000000128 0.3446202965568975">
+            <inertial pos="-0.0749198615750815 -0.03148677327877825 -0.01067456305658358" mass="0.7414284176359418" fullinertia="0.001296079555355594 0.001721127582330791 0.002028035217990914 9.21949928617817e-05 -0.0003018458069791259 2.962836891790473e-06" />
+            <joint name="joint_2" pos="0 0 0" axis="-2.901014191759824e-16 1 -1.065407783293472e-16" />
+            <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_3" />
+            <geom size="0.101525 0.066914 0.0692585" pos="-0.0636682 -0.036436 -0.012312" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+            <body name="link_4" pos="-0.09635386624040847 -0.03350000000000128 -0.02178804640424853">
+              <inertial pos="-0.09534950326748469 -0.009689883230690935 -0.1215960969492678" mass="0.8634925064455845" fullinertia="0.003013608551785662 0.003308617609690568 0.002339487589924489 -8.090702187234546e-05 -0.001332030366738051 -0.0001205839618080165" />
+              <joint name="joint_3" pos="0 0 0" axis="-0.6186239221348497 -1.050534500968829e-17 -0.7856872424587886" />
+              <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_4" />
+              <geom size="0.0995153 0.0666575 0.118021" pos="-0.0864806 0.00255753 -0.109023" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+              <body name="link_5" pos="-0.1528619711598119 -0.05800000000000224 -0.1941433176119349">
+                <inertial pos="-0.01267488204888079 0.05499838247273828 0.01000298166260081" mass="0.6774267822070007" fullinertia="0.0006389057667230498 0.000360968165901841 0.0006248786396788427 2.327517095705703e-05 -3.074118452929327e-05 -1.74266678063998e-05" />
+                <joint name="joint_4" pos="0 0 0" axis="-3.959426823451226e-17 1 3.392025266752689e-16" />
+                <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_5" />
+                <geom size="0.0420438 0.06005 0.0438345" pos="-0.0106863 0.05395 0.00780116" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                <body name="link_6" pos="-0.03260602056203829 0.05800000000000127 0.02567289276859822">
+                  <inertial pos="-0.0388089280268169 -0.001086107113676133 0.03117672886539611" mass="0.2867121556704104" fullinertia="0.0002083391770598517 0.0002459282138642212 0.0002185746739177795 8.591370251061768e-07 4.191735889234798e-05 4.542937087806396e-06" />
+                  <joint name="joint_5" pos="0 0 0" axis="-0.7856872424587886 -1.451522769158762e-15 0.61862392213485" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_6" />
+                  <geom size="0.052599 0.029416 0.0586889" pos="-0.0305874 1.30357e-11 0.0139612" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                  <body name="link_7" pos="-0.0465047468462868 -0.01219761584675751 0.0363093195807602">
+                    <inertial pos="-0.0007576222708447339 -0.05648523366440069 -0.0007280888419043834" mass="0.5045355836391712" fullinertia="0.0009076949481715997 0.0008240435636587872 0.0006559027631937721 -3.341710713141653e-06 0.0002827380967335815 -4.636197759008131e-06" />
+                    <joint name="joint_6" pos="0 0 0" axis="-0.01222947059162284 -0.9998045776031222 -0.01553211681938393" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_7" />
+                    <geom size="0.0626932 0.0475112 0.0900509" pos="-0.000989364 -0.0471883 -0.000870501" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                    <body name="tool_mount" quat="0.1748614224773193 0.1860259879037329 0.6878665497275851 -0.6794537692290157">
+                      <body name="tcp" pos="0 0 0.086526865671642" quat="0.7071067811865475 0 0 0.7071067811865475">
+                        <site name="tcp" size="0.006" rgba="0.2 0.9 0.15 1" />
+                      </body>
+                      <site name="tool_site" size="0.006" rgba="0.95 0.2 0.15 1" />
                     </body>
-                    <site name="tool_site" size="0.006" rgba="0.95 0.2 0.15 1" />
                   </body>
                 </body>
               </body>
@@ -59,7 +66,7 @@
       </body>
     </body>
     <light pos="0.5 -0.5 1.5" dir="-0.4 0.4 -1" diffuse="0.5 0.5 0.5" />
-    <geom name="floor" type="plane" size="1 1 0.05" pos="0 0 -0.027" rgba="0.87 0.9 0.94 1" contype="0" conaffinity="0" />
+    <geom name="floor" type="plane" size="1 1 0.05" pos="0 0 -0.022" rgba="0.87 0.9 0.94 1" contype="0" conaffinity="0" />
   </worldbody>
   <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
   <visual>
@@ -67,6 +74,7 @@
     <headlight diffuse="0.8 0.8 0.8" ambient="0.35 0.35 0.35" specular="0.2 0.2 0.2" />
   </visual>
   <actuator>
+    <motor name="torque_0" joint="joint_0" gear="1" ctrllimited="false" forcelimited="false" />
     <motor name="torque_1" joint="joint_1" gear="1" ctrllimited="false" forcelimited="false" />
     <motor name="torque_2" joint="joint_2" gear="1" ctrllimited="false" forcelimited="false" />
     <motor name="torque_3" joint="joint_3" gear="1" ctrllimited="false" forcelimited="false" />

@@ -1,6 +1,7 @@
-"""Capture native SolidWorks mate geometry without rebuilding or saving CAD."""
+"""Capture native mates and current component/assembly mass properties read-only."""
 from pathlib import Path
-import json,hashlib,collections
+import json,hashlib
+from datetime import date
 import pythoncom,win32com.client
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,6 +13,7 @@ def value(obj,name,*args):
 
 def main():
     pythoncom.CoInitialize();sw=win32com.client.Dispatch('SldWorks.Application')
+    sw.SetSearchFolders(str(SOURCE.parent))
     err=win32com.client.VARIANT(pythoncom.VT_BYREF|pythoncom.VT_I4,0)
     warn=win32com.client.VARIANT(pythoncom.VT_BYREF|pythoncom.VT_I4,0)
     print('Opening assembly read-only...',flush=True)
@@ -19,8 +21,13 @@ def main():
     if doc is None or not value(doc,'IsOpenedReadOnly'):raise RuntimeError('Read-only assembly required')
     components=[]
     for c in doc.GetComponents(True):
-        components.append({'name':value(c,'Name2'),'fixed':bool(value(c,'IsFixed')),
-          'constraint_status':value(c,'GetConstrainedStatus'),'transform':list(value(value(c,'Transform2'),'ArrayData'))})
+        row={'name':value(c,'Name2'),'path':value(c,'GetPathName'),'suppressed':bool(value(c,'IsSuppressed')),
+          'fixed':bool(value(c,'IsFixed')),'constraint_status':value(c,'GetConstrainedStatus'),
+          'transform':list(value(value(c,'Transform2'),'ArrayData'))}
+        if not row['suppressed']:
+            model=value(c,'GetModelDoc2');mp=value(value(model,'Extension'),'CreateMassProperty')
+            row.update(mass=value(mp,'Mass'),center=list(value(mp,'CenterOfMass')),inertia_com=list(mp.GetMomentOfInertia(0)))
+        components.append(row)
     mates=[];feature=value(doc,'FirstFeature')
     while feature:
         if value(feature,'GetTypeName2')=='MateGroup':
@@ -39,9 +46,12 @@ def main():
                     except (AttributeError,pythoncom.com_error):pass
                 mates.append(row);sub=value(sub,'GetNextSubFeature')
         feature=value(feature,'GetNextFeature')
-    result={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'capture_date':'2026-11-14',
+    mp=value(value(doc,'Extension'),'CreateMassProperty')
+    result={'source':str(SOURCE),'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'date':date.today().isoformat(),
       'solidworks_revision':value(sw,'RevisionNumber'),'read_only':True,'rebuilt':False,'open_error':err.value,
-      'open_warning':warn.value,'save_flag':value(doc,'GetSaveFlag'),'components':components,'mates':mates}
+      'open_warning':warn.value,'save_flag':value(doc,'GetSaveFlag'),'mass':value(mp,'Mass'),
+      'center':list(value(mp,'CenterOfMass')),'inertia_com':list(mp.GetMomentOfInertia(0)),
+      'components':components,'mates':mates}
     (ROOT/'tools/cad_reference/assembly_mates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     if not result['save_flag']:sw.CloseDoc(value(doc,'GetTitle'))
     print('Captured',len(components),'components,',len(mates),'mates; no CAD save.',flush=True)

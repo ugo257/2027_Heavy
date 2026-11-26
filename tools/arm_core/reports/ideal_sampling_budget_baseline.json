@@ -1,0 +1,263 @@
+{
+  "input_sha256": {
+    "src/arm_planner.c": "fe78c7da232217ba6fc124ac97445c25163b91b273c1bdf816f09362abcaf74d",
+    "src/arm_roadmap.c": "6f3cd750332eee4613af30b0899fe313f0bc47ca811e6fbaeaf1c398749dcbee",
+    "build/libarm_core.so": "d224fd2149eb5d2b3c2bd1ea0d95d49343d42b90b1bb90f041aa32029bf76326",
+    "sim/scene.xml": "f107c9c8210c252c565f0411c97fbd54a197fc6f155387edb3aa49194755f13d",
+    "tests/ideal_kinematics.py": "4d8813346b78d77cf8b8ba1a1deb241dde96d500d1c97d9fb3198a50043ddb41",
+    "sim/ideal.py": "8c77140761afc867fb911506ac20bbd9194796795224949aee7fa82f24b93c03"
+  },
+  "groups": {
+    "cross_region": {
+      "targets": 128,
+      "IK_success": 128,
+      "path_found": 128,
+      "trajectory_ready": 128,
+      "ideal_passed": 128,
+      "results": {
+        "OK": 128
+      }
+    },
+    "fixed_32": {
+      "targets": 32,
+      "IK_success": 32,
+      "path_found": 30,
+      "trajectory_ready": 30,
+      "ideal_passed": 30,
+      "results": {
+        "OK": 30,
+        "BUDGET_EXHAUSTED": 2
+      }
+    },
+    "fixed_CAD_zero_orientation": {
+      "targets": 128,
+      "IK_success": 64,
+      "path_found": 62,
+      "trajectory_ready": 62,
+      "ideal_passed": 62,
+      "results": {
+        "LOCAL_IK_FAILED": 64,
+        "OK": 62,
+        "BUDGET_EXHAUSTED": 2
+      }
+    },
+    "from_zero": {
+      "targets": 512,
+      "IK_success": 512,
+      "path_found": 511,
+      "trajectory_ready": 511,
+      "ideal_passed": 511,
+      "results": {
+        "OK": 511,
+        "BUDGET_EXHAUSTED": 1
+      }
+    }
+  },
+  "budget_cases": [
+    {
+      "id": "baseline_07",
+      "group": "fixed_32",
+      "target_pose": [
+        -0.015453699044883251,
+        -0.14497387409210205,
+        0.41178205609321594,
+        0.0190661009401083,
+        -0.4126772880554199,
+        0.9021109342575073,
+        -0.1246194839477539
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        -1.44278693664819,
+        0.932783689907537,
+        0.7883050270698466,
+        -2.0780735881999135,
+        -0.16870729476043733,
+        1.0798231404949465,
+        2.2898961463943124
+      ],
+      "stratum": "baseline",
+      "result": "BUDGET_EXHAUSTED",
+      "planner_stats": {
+        "work_used": 500001,
+        "edge_checks": 1325,
+        "rejected_edges": 162,
+        "phase": 8,
+        "ik_solutions": 2,
+        "ik_success": 1,
+        "path_found": 0,
+        "trajectory_feasible": 0
+      },
+      "host_s": 4.866575255999976
+    },
+    {
+      "id": "baseline_23",
+      "group": "fixed_32",
+      "target_pose": [
+        -0.5173938870429993,
+        0.046894561499357224,
+        0.06149062514305115,
+        0.1015920415520668,
+        0.8055419325828552,
+        -0.5554494261741638,
+        -0.1796027570962906
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        -0.35190680623054504,
+        -0.764864430422163,
+        0.8703471745688574,
+        -1.1841580644249916,
+        -0.04118750482549283,
+        -1.1695484782575938,
+        2.4605113081634045
+      ],
+      "stratum": "baseline",
+      "result": "BUDGET_EXHAUSTED",
+      "planner_stats": {
+        "work_used": 500001,
+        "edge_checks": 1163,
+        "rejected_edges": 91,
+        "phase": 3,
+        "ik_solutions": 1,
+        "ik_success": 1,
+        "path_found": 0,
+        "trajectory_feasible": 0
+      },
+      "host_s": 4.599798928999974
+    },
+    {
+      "id": "fixed_121",
+      "group": "fixed_CAD_zero_orientation",
+      "target_pose": [
+        -0.09238561242818832,
+        0.30858755111694336,
+        0.3219953179359436,
+        0.6040920615196228,
+        0.617935299873352,
+        0.35485488176345825,
+        -0.3568006753921509
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": null,
+      "stratum": "boundary",
+      "result": "BUDGET_EXHAUSTED",
+      "planner_stats": {
+        "work_used": 500001,
+        "edge_checks": 1387,
+        "rejected_edges": 254,
+        "phase": 3,
+        "ik_solutions": 1,
+        "ik_success": 1,
+        "path_found": 0,
+        "trajectory_feasible": 0
+      },
+      "host_s": 4.790324489
+    },
+    {
+      "id": "fixed_126",
+      "group": "fixed_CAD_zero_orientation",
+      "target_pose": [
+        -0.49236956238746643,
+        -0.435967355966568,
+        0.28463655710220337,
+        0.6040920615196228,
+        0.617935299873352,
+        0.35485488176345825,
+        -0.3568006753921509
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": null,
+      "stratum": "boundary",
+      "result": "BUDGET_EXHAUSTED",
+      "planner_stats": {
+        "work_used": 500001,
+        "edge_checks": 2238,
+        "rejected_edges": 300,
+        "phase": 4,
+        "ik_solutions": 2,
+        "ik_success": 1,
+        "path_found": 0,
+        "trajectory_feasible": 0
+      },
+      "host_s": 6.3108687340000245
+    },
+    {
+      "id": "zero_475",
+      "group": "from_zero",
+      "target_pose": [
+        0.3046134114265442,
+        -0.1498517394065857,
+        0.5869005918502808,
+        0.1541653871536255,
+        -0.7251293659210205,
+        -0.38528797030448914,
+        -0.5495213270187378
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        -0.8317505791783333,
+        1.0673761546065852,
+        1.1762571057183369,
+        2.335361526347697,
+        -1.1494049402338224,
+        0.9767196499494557,
+        -2.470813444815576
+      ],
+      "stratum": "boundary",
+      "result": "BUDGET_EXHAUSTED",
+      "planner_stats": {
+        "work_used": 500001,
+        "edge_checks": 1207,
+        "rejected_edges": 393,
+        "phase": 4,
+        "ik_solutions": 1,
+        "ik_success": 1,
+        "path_found": 0,
+        "trajectory_feasible": 0
+      },
+      "host_s": 4.1772628620000205
+    }
+  ],
+  "purpose": "Before caching immutable request attachment tests; preserves observed budget exhaustion without changing the total budget."
+}

@@ -60,6 +60,14 @@ file(GLOB_RECURSE USER_SOURCES CONFIGURE_DEPENDS
 
 # Exclude test/temp files to reduce migration noise.
 list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/test/.*")
+option(DM4340_ENABLE_TEST "Build the standalone CAN1 DM4340 enable test" OFF)
+if(DM4340_ENABLE_TEST)
+    set(USER_SOURCES
+        "${CMAKE_SOURCE_DIR}/application/test/dm4340_enable_test.c"
+        "${CMAKE_SOURCE_DIR}/bsp/dwt/bsp_dwt.c"
+        "${CMAKE_SOURCE_DIR}/bsp/usb/bsp_usb.c"
+    )
+endif()
 list(FILTER USER_SOURCES EXCLUDE REGEX ".*/tempCodeRunnerFile\\.c$")
 list(FILTER USER_SOURCES EXCLUDE REGEX ".*/Chassis1\\.c$")
 

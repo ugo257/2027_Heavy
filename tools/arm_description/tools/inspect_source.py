@@ -3,7 +3,7 @@ import xml.etree.ElementTree as E
 import json,struct,re
 from cad_io import streams,streams_bytes,display_mesh
 
-from cad_paths import CAD_DIR
+from cad_paths import CAD_DIR,ASSEMBLY_PATH
 SOURCE=CAD_DIR
 OUT=Path(__file__).resolve().parents[1]
 NS={'s':'http://www.solidworks.com/sw2003/schema'}
@@ -17,7 +17,7 @@ def massprop(data):
     return None
 
 if __name__=='__main__':
-    data=streams(SOURCE/'27重装-机械臂-11.3.SLDASM')
+    data=streams(ASSEMBLY_PATH)
     xml=E.fromstring(data['swXmlContents/COMPINSTANCETREE']);ml=xml.find('s:swModelList',NS)
     models={x.attrib['id']:x for x in ml};files={x.attrib['id']:x.attrib for x in xml.findall('.//s:swFile',NS)}
     for mid,m in models.items():

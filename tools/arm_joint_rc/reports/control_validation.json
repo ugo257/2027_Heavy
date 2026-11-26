@@ -1,0 +1,79 @@
+{
+  "configuration": "CAD zero, nominal fixed base, gripper fixed, exact feedback and 1 ms torque update",
+  "pass": 8,
+  "total": 8,
+  "cases": [
+    {
+      "jogged_axis": 0,
+      "ok": true,
+      "peak_error_rad": 0.0043932921914882715,
+      "end_error_rad": 4.6289496452640975e-06,
+      "end_speed_rad_s": 1.3191058110321466e-05,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 1,
+      "ok": true,
+      "peak_error_rad": 0.004696930817251929,
+      "end_error_rad": 6.790189150547374e-06,
+      "end_speed_rad_s": 2.1239642049562656e-05,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 2,
+      "ok": true,
+      "peak_error_rad": 0.0022405137039789233,
+      "end_error_rad": 3.963778591806159e-06,
+      "end_speed_rad_s": 1.5357610346982362e-05,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 3,
+      "ok": true,
+      "peak_error_rad": 0.0018077045572146358,
+      "end_error_rad": 1.701707330915847e-06,
+      "end_speed_rad_s": 6.5645325763261475e-06,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 4,
+      "ok": true,
+      "peak_error_rad": 0.0012245752931075622,
+      "end_error_rad": 1.822576427399299e-06,
+      "end_speed_rad_s": 7.402366072597242e-06,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 5,
+      "ok": true,
+      "peak_error_rad": 0.0010072424129717109,
+      "end_error_rad": 2.0758296253101105e-06,
+      "end_speed_rad_s": 1.016358795918367e-05,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": 6,
+      "ok": true,
+      "peak_error_rad": 0.0010815142729178676,
+      "end_error_rad": 1.7476149211728687e-06,
+      "end_speed_rad_s": 9.554613449720223e-06,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    },
+    {
+      "jogged_axis": "all",
+      "ok": true,
+      "peak_error_rad": 0.0034092987822470157,
+      "end_error_rad": 4.1694042090187344e-06,
+      "end_speed_rad_s": 1.4635977696527582e-05,
+      "torque_clipped_ticks": 0,
+      "contact_ticks": 0
+    }
+  ]
+}

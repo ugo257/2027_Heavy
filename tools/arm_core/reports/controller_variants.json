@@ -1,0 +1,732 @@
+[
+  {
+    "wrist_yaw_kd": 0.06,
+    "cases": [
+      {
+        "case": 0,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.20766167770860913,
+        "orientation_deg": 0.058913158398822746,
+        "final_speed": 0.009280766696763408
+      },
+      {
+        "case": 1,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.25496002169329196,
+        "orientation_deg": 0.029189485025956887,
+        "final_speed": 0.01547814043022044
+      },
+      {
+        "case": 2,
+        "passed": true,
+        "position_mm": 0.40115546247185224,
+        "orientation_deg": 0.06802937066143654,
+        "settled_s": 8.739
+      },
+      {
+        "case": 3,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.22338066914477364,
+        "orientation_deg": 0.030150535723001373,
+        "final_speed": 0.006738626019477971
+      },
+      {
+        "case": 4,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.4662065780866262,
+        "orientation_deg": 0.05077503868490487,
+        "final_speed": 0.017842398820503973
+      },
+      {
+        "case": 5,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.19061748533388181,
+        "orientation_deg": 0.04345692072813531,
+        "final_speed": 0.008432863316148962
+      },
+      {
+        "case": 6,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.8682321768322867,
+        "orientation_deg": 0.08706914990254983,
+        "final_speed": 0.013712468222334396
+      },
+      {
+        "case": 7,
+        "passed": true,
+        "position_mm": 0.33715346051932743,
+        "orientation_deg": 0.07284039664253901,
+        "settled_s": 8.461
+      },
+      {
+        "case": 8,
+        "passed": true,
+        "position_mm": 0.16837977643630458,
+        "orientation_deg": 0.04715269259510416,
+        "settled_s": 10.896
+      },
+      {
+        "case": 9,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.1362352935518206,
+        "orientation_deg": 0.04115715023111691,
+        "final_speed": 0.007626778609420414
+      },
+      {
+        "case": 10,
+        "passed": true,
+        "position_mm": 0.2509345160106887,
+        "orientation_deg": 0.09694268933037051,
+        "settled_s": 7.388
+      },
+      {
+        "case": 11,
+        "passed": true,
+        "position_mm": 0.3310394101328458,
+        "orientation_deg": 0.0725174290983776,
+        "settled_s": 6.66
+      },
+      {
+        "case": 12,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.18316225984738613,
+        "orientation_deg": 0.026938084026810104,
+        "final_speed": 0.008645961739355324
+      },
+      {
+        "case": 13,
+        "passed": true,
+        "position_mm": 0.28355087345091284,
+        "orientation_deg": 0.055299296136506484,
+        "settled_s": 11.96
+      },
+      {
+        "case": 14,
+        "passed": true,
+        "position_mm": 0.12565918365457726,
+        "orientation_deg": 0.07789663343801799,
+        "settled_s": 14.454
+      },
+      {
+        "case": 15,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.07953469871599483,
+        "orientation_deg": 0.052905284622215845,
+        "final_speed": 0.016036852628778114
+      },
+      {
+        "case": 16,
+        "passed": true,
+        "position_mm": 0.26744911827788037,
+        "orientation_deg": 0.030066601293787985,
+        "settled_s": 10.984
+      },
+      {
+        "case": 17,
+        "passed": true,
+        "position_mm": 0.28321343945093863,
+        "orientation_deg": 0.054164892565552195,
+        "settled_s": 7.11
+      },
+      {
+        "case": 18,
+        "passed": true,
+        "position_mm": 0.17201837913456486,
+        "orientation_deg": 0.054522659616997884,
+        "settled_s": 8.069
+      },
+      {
+        "case": 19,
+        "passed": true,
+        "position_mm": 0.29882093535963633,
+        "orientation_deg": 0.05995925552647093,
+        "settled_s": 9.774000000000001
+      },
+      {
+        "case": 20,
+        "passed": true,
+        "position_mm": 0.7955393603704112,
+        "orientation_deg": 0.10175241765036924,
+        "settled_s": 7.25
+      },
+      {
+        "case": 21,
+        "passed": true,
+        "position_mm": 0.35210131653650595,
+        "orientation_deg": 0.053579029523029814,
+        "settled_s": 7.594
+      },
+      {
+        "case": 22,
+        "passed": true,
+        "position_mm": 0.16627207329720173,
+        "orientation_deg": 0.03764163369228322,
+        "settled_s": 7.104
+      },
+      {
+        "case": 23,
+        "passed": true,
+        "position_mm": 0.36818880985464825,
+        "orientation_deg": 0.055476991888712794,
+        "settled_s": 10.748000000000001
+      },
+      {
+        "case": 24,
+        "passed": true,
+        "position_mm": 0.10833015693117774,
+        "orientation_deg": 0.01952755533134154,
+        "settled_s": 13.91
+      },
+      {
+        "case": 25,
+        "passed": true,
+        "position_mm": 0.16294309183307548,
+        "orientation_deg": 0.040334569268324724,
+        "settled_s": 8.854000000000001
+      },
+      {
+        "case": 26,
+        "passed": true,
+        "position_mm": 0.0730110495670779,
+        "orientation_deg": 0.026430113064335042,
+        "settled_s": 11.33
+      },
+      {
+        "case": 27,
+        "passed": true,
+        "position_mm": 0.21925373584570393,
+        "orientation_deg": 0.05590938997043265,
+        "settled_s": 8.64
+      },
+      {
+        "case": 28,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.08600973317908764,
+        "orientation_deg": 0.020758174053449256,
+        "final_speed": 0.010159734026954722
+      },
+      {
+        "case": 29,
+        "passed": true,
+        "position_mm": 0.1534215096603796,
+        "orientation_deg": 0.041029449263737756,
+        "settled_s": 7.65
+      },
+      {
+        "case": 30,
+        "passed": true,
+        "position_mm": 0.5482516408642487,
+        "orientation_deg": 0.084510095818222,
+        "settled_s": 6.944
+      },
+      {
+        "case": 31,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.12923543261927142,
+        "orientation_deg": 0.06155369575026369,
+        "final_speed": 0.007246736319000964
+      }
+    ],
+    "passed": 21
+  },
+  {
+    "wrist_yaw_kd": 0.12,
+    "cases": [
+      {
+        "case": 0,
+        "passed": true,
+        "position_mm": 0.401177631614735,
+        "orientation_deg": 0.0811083329328749,
+        "settled_s": 3.282
+      },
+      {
+        "case": 1,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.30655883303013953,
+        "orientation_deg": 0.04892683098051195,
+        "final_speed": 0.02511405589713469
+      },
+      {
+        "case": 2,
+        "passed": true,
+        "position_mm": 0.18165086968859517,
+        "orientation_deg": 0.016944886568938895,
+        "settled_s": 7.412
+      },
+      {
+        "case": 3,
+        "passed": true,
+        "position_mm": 0.30316045989336227,
+        "orientation_deg": 0.051578052189539085,
+        "settled_s": 11.27
+      },
+      {
+        "case": 4,
+        "passed": true,
+        "position_mm": 0.4303187305630593,
+        "orientation_deg": 0.050298580740246776,
+        "settled_s": 12.748000000000001
+      },
+      {
+        "case": 5,
+        "passed": true,
+        "position_mm": 0.2839563533675608,
+        "orientation_deg": 0.06410550165703152,
+        "settled_s": 6.4270000000000005
+      },
+      {
+        "case": 6,
+        "passed": true,
+        "position_mm": 0.42553273622074494,
+        "orientation_deg": 0.04106701581308641,
+        "settled_s": 10.679
+      },
+      {
+        "case": 7,
+        "passed": true,
+        "position_mm": 0.42894839037317384,
+        "orientation_deg": 0.06971647547648784,
+        "settled_s": 8.84
+      },
+      {
+        "case": 8,
+        "passed": true,
+        "position_mm": 0.10709801093212525,
+        "orientation_deg": 0.05467947251015717,
+        "settled_s": 10.274000000000001
+      },
+      {
+        "case": 9,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.1646982882054191,
+        "orientation_deg": 0.026631665395017715,
+        "final_speed": 0.023266916774504064
+      },
+      {
+        "case": 10,
+        "passed": true,
+        "position_mm": 0.22980257381043867,
+        "orientation_deg": 0.03901427647587218,
+        "settled_s": 7.8020000000000005
+      },
+      {
+        "case": 11,
+        "passed": true,
+        "position_mm": 0.18027591242492966,
+        "orientation_deg": 0.047191835068917,
+        "settled_s": 11.542
+      },
+      {
+        "case": 12,
+        "passed": true,
+        "position_mm": 0.40232862097842226,
+        "orientation_deg": 0.06585184116095691,
+        "settled_s": 6.7620000000000005
+      },
+      {
+        "case": 13,
+        "passed": true,
+        "position_mm": 0.476622471742877,
+        "orientation_deg": 0.0645132093943146,
+        "settled_s": 8.457
+      },
+      {
+        "case": 14,
+        "passed": true,
+        "position_mm": 0.19357700547336038,
+        "orientation_deg": 0.06727711259068109,
+        "settled_s": 13.63
+      },
+      {
+        "case": 15,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.15892099873688453,
+        "orientation_deg": 0.06911592137834438,
+        "final_speed": 0.014215829727820255
+      },
+      {
+        "case": 16,
+        "passed": true,
+        "position_mm": 0.4954994626795156,
+        "orientation_deg": 0.0590815188305398,
+        "settled_s": 8.611
+      },
+      {
+        "case": 17,
+        "passed": true,
+        "position_mm": 0.35538783601034746,
+        "orientation_deg": 0.03268095315245077,
+        "settled_s": 7.032
+      },
+      {
+        "case": 18,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.38237418620003905,
+        "orientation_deg": 0.09342539447619073,
+        "final_speed": 0.008514677125772946
+      },
+      {
+        "case": 19,
+        "passed": true,
+        "position_mm": 0.2879863133554228,
+        "orientation_deg": 0.05551540413750575,
+        "settled_s": 9.062
+      },
+      {
+        "case": 20,
+        "passed": true,
+        "position_mm": 0.4746307932608915,
+        "orientation_deg": 0.1009348751894714,
+        "settled_s": 5.047
+      },
+      {
+        "case": 21,
+        "passed": true,
+        "position_mm": 0.3334093650558325,
+        "orientation_deg": 0.043406656657988506,
+        "settled_s": 7.996
+      },
+      {
+        "case": 22,
+        "passed": true,
+        "position_mm": 0.23691398851278084,
+        "orientation_deg": 0.06115417799032756,
+        "settled_s": 4.839
+      },
+      {
+        "case": 23,
+        "passed": true,
+        "position_mm": 0.4943899255651686,
+        "orientation_deg": 0.053228435173937945,
+        "settled_s": 7.34
+      },
+      {
+        "case": 24,
+        "passed": true,
+        "position_mm": 0.19420568009538589,
+        "orientation_deg": 0.057072384175038945,
+        "settled_s": 10.675
+      },
+      {
+        "case": 25,
+        "passed": true,
+        "position_mm": 0.049890996849669536,
+        "orientation_deg": 0.04855592907972477,
+        "settled_s": 7.336
+      },
+      {
+        "case": 26,
+        "passed": true,
+        "position_mm": 0.2238443596533493,
+        "orientation_deg": 0.061066107094032665,
+        "settled_s": 7.122
+      },
+      {
+        "case": 27,
+        "passed": true,
+        "position_mm": 0.16449651481487226,
+        "orientation_deg": 0.061525517143865234,
+        "settled_s": 7.496
+      },
+      {
+        "case": 28,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.20934444575170308,
+        "orientation_deg": 0.07206342119019253,
+        "final_speed": 0.008274099895219909
+      },
+      {
+        "case": 29,
+        "passed": true,
+        "position_mm": 0.1556528541229614,
+        "orientation_deg": 0.03220417728181411,
+        "settled_s": 7.648000000000001
+      },
+      {
+        "case": 30,
+        "passed": true,
+        "position_mm": 0.4683447176074409,
+        "orientation_deg": 0.06302951007675729,
+        "settled_s": 5.371
+      },
+      {
+        "case": 31,
+        "passed": true,
+        "position_mm": 0.8793490733843188,
+        "orientation_deg": 0.0919750320363162,
+        "settled_s": 6.078
+      }
+    ],
+    "passed": 27
+  },
+  {
+    "wrist_yaw_kd": 0.16,
+    "cases": [
+      {
+        "case": 0,
+        "passed": true,
+        "position_mm": 0.34301578156972806,
+        "orientation_deg": 0.09198029460089095,
+        "settled_s": 2.478
+      },
+      {
+        "case": 1,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.25930956065372895,
+        "orientation_deg": 0.04496648578164819,
+        "final_speed": 0.007500431193214318
+      },
+      {
+        "case": 2,
+        "passed": true,
+        "position_mm": 0.37014814283655423,
+        "orientation_deg": 0.06566499800941387,
+        "settled_s": 7.412
+      },
+      {
+        "case": 3,
+        "passed": true,
+        "position_mm": 0.7687070999924414,
+        "orientation_deg": 0.08585851086384454,
+        "settled_s": 10.25
+      },
+      {
+        "case": 4,
+        "passed": true,
+        "position_mm": 0.4020726318778804,
+        "orientation_deg": 0.04728090644063431,
+        "settled_s": 12.008000000000001
+      },
+      {
+        "case": 5,
+        "passed": true,
+        "position_mm": 0.3437908455039647,
+        "orientation_deg": 0.06196336843557836,
+        "settled_s": 6.4270000000000005
+      },
+      {
+        "case": 6,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.648256962156933,
+        "orientation_deg": 0.06145413827285085,
+        "final_speed": 0.012081009250814881
+      },
+      {
+        "case": 7,
+        "passed": true,
+        "position_mm": 0.20722576049886773,
+        "orientation_deg": 0.053159096093450604,
+        "settled_s": 9.706
+      },
+      {
+        "case": 8,
+        "passed": true,
+        "position_mm": 0.5966960095625585,
+        "orientation_deg": 0.0964426152209294,
+        "settled_s": 10.3
+      },
+      {
+        "case": 9,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.11870092567958603,
+        "orientation_deg": 0.028389145808699452,
+        "final_speed": 0.009697799573439378
+      },
+      {
+        "case": 10,
+        "passed": true,
+        "position_mm": 0.3645617770868129,
+        "orientation_deg": 0.09147628235202326,
+        "settled_s": 7.388
+      },
+      {
+        "case": 11,
+        "passed": true,
+        "position_mm": 0.5039598361460038,
+        "orientation_deg": 0.11642257098693412,
+        "settled_s": 6.054
+      },
+      {
+        "case": 12,
+        "passed": true,
+        "position_mm": 0.2879332978416811,
+        "orientation_deg": 0.030229481676970236,
+        "settled_s": 7.456
+      },
+      {
+        "case": 13,
+        "passed": true,
+        "position_mm": 0.5319497530275175,
+        "orientation_deg": 0.07524975184450536,
+        "settled_s": 7.235
+      },
+      {
+        "case": 14,
+        "passed": true,
+        "position_mm": 0.15134785727910927,
+        "orientation_deg": 0.05019303654330716,
+        "settled_s": 13.93
+      },
+      {
+        "case": 15,
+        "passed": true,
+        "position_mm": 0.24638493439741008,
+        "orientation_deg": 0.048527196638936,
+        "settled_s": 9.700000000000001
+      },
+      {
+        "case": 16,
+        "passed": true,
+        "position_mm": 0.524923201449625,
+        "orientation_deg": 0.048787694068547834,
+        "settled_s": 7.734
+      },
+      {
+        "case": 17,
+        "passed": true,
+        "position_mm": 0.4441447659844848,
+        "orientation_deg": 0.049458185776964037,
+        "settled_s": 7.032
+      },
+      {
+        "case": 18,
+        "passed": true,
+        "position_mm": 0.645418373366789,
+        "orientation_deg": 0.13384714382716606,
+        "settled_s": 6.38
+      },
+      {
+        "case": 19,
+        "passed": true,
+        "position_mm": 0.24188942697267582,
+        "orientation_deg": 0.04685532257473349,
+        "settled_s": 10.476
+      },
+      {
+        "case": 20,
+        "passed": true,
+        "position_mm": 0.4315215817311763,
+        "orientation_deg": 0.03492164900199512,
+        "settled_s": 6.722
+      },
+      {
+        "case": 21,
+        "passed": true,
+        "position_mm": 0.3624660794740803,
+        "orientation_deg": 0.045279668532333554,
+        "settled_s": 7.952
+      },
+      {
+        "case": 22,
+        "passed": true,
+        "position_mm": 0.3979604567187195,
+        "orientation_deg": 0.07232922902521777,
+        "settled_s": 4.98
+      },
+      {
+        "case": 23,
+        "passed": true,
+        "position_mm": 0.8461646606528015,
+        "orientation_deg": 0.13397345960032228,
+        "settled_s": 6.273
+      },
+      {
+        "case": 24,
+        "passed": true,
+        "position_mm": 0.2183284770987335,
+        "orientation_deg": 0.07011261572608939,
+        "settled_s": 10.675
+      },
+      {
+        "case": 25,
+        "passed": true,
+        "position_mm": 0.3244543146401629,
+        "orientation_deg": 0.06706563599967959,
+        "settled_s": 5.686
+      },
+      {
+        "case": 26,
+        "passed": true,
+        "position_mm": 0.17954004017198175,
+        "orientation_deg": 0.014775036019292241,
+        "settled_s": 7.74
+      },
+      {
+        "case": 27,
+        "passed": true,
+        "position_mm": 0.16267467511911346,
+        "orientation_deg": 0.04650168009835392,
+        "settled_s": 7.496
+      },
+      {
+        "case": 28,
+        "passed": false,
+        "phase": "settle",
+        "reason": "hold_window_not_met",
+        "position_mm": 0.19649074761857793,
+        "orientation_deg": 0.033518714050995074,
+        "final_speed": 0.0068833790249582475
+      },
+      {
+        "case": 29,
+        "passed": true,
+        "position_mm": 0.31521904307863485,
+        "orientation_deg": 0.07984303738893136,
+        "settled_s": 7.932
+      },
+      {
+        "case": 30,
+        "passed": true,
+        "position_mm": 0.5423530868063093,
+        "orientation_deg": 0.10244317925300817,
+        "settled_s": 5.398
+      },
+      {
+        "case": 31,
+        "passed": true,
+        "position_mm": 0.57890049409854,
+        "orientation_deg": 0.06428523698260989,
+        "settled_s": 5.6080000000000005
+      }
+    ],
+    "passed": 28
+  }
+]

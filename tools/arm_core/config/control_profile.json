@@ -2,6 +2,7 @@
   "status": "PROVISIONAL_SIMULATION_ONLY",
   "parameters": {
     "q_min": [
+      -1.5,
       -1.2,
       -1.2,
       -2.5,
@@ -10,6 +11,7 @@
       -2.5
     ],
     "q_max": [
+      1.5,
       1.2,
       1.2,
       2.5,
@@ -20,12 +22,14 @@
     "v_max": [
       0.6,
       0.6,
+      0.6,
       0.8,
       0.8,
       0.8,
       1.0
     ],
     "a_max": [
+      1.0,
       1,
       1,
       1.5,
@@ -34,6 +38,7 @@
       2
     ],
     "tau_max": [
+      25,
       30,
       25,
       12,
@@ -42,6 +47,7 @@
       4
     ],
     "tau_rate": [
+      80,
       100,
       100,
       80,
@@ -50,20 +56,33 @@
       20
     ],
     "kp": [
-      120,
-      120,
+      80,
+      180,
+      180,
       6,
-      6,
-      2,
+      12,
+      3,
       0.5
     ],
     "kd": [
+      8,
       12,
       12,
       0.5,
       0.5,
-      0.12,
+      0.16,
       0.02
     ]
-  }
+  },
+  "joint_order": [
+    "j0",
+    "j1",
+    "j2",
+    "j3",
+    "j4",
+    "j5",
+    "j6"
+  ],
+  "note": "simulation envelopes only, not rated motor limits; base chain ratio and motor limits pending",
+  "optimization_note": "2026-11-25: bounded hold integral and position-resolution deadband; simulation wrist-yaw Kd .16 selected after replaying 32 fixed C paths with .06/.12/.16. Physical tuning and remaining failures retained."
 }

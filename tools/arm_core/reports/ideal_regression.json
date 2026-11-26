@@ -1,0 +1,500 @@
+{
+  "mode": "exact q(t); no control, no mj_step, no feedback codec",
+  "date": "2026-11-25",
+  "input_sha256": {
+    "src/arm_planner.c": "21bfa383e1a6be2f116d7c075c0877c46ad758f86538f041bd28303d6f743ec6",
+    "src/arm_roadmap.c": "6f3cd750332eee4613af30b0899fe313f0bc47ca811e6fbaeaf1c398749dcbee",
+    "build/libarm_core.so": "b1e36066858909dd6d5ec9cb1a54ed6fb9c8da55f103482dc3377371cb6672c4",
+    "sim/scene.xml": "f107c9c8210c252c565f0411c97fbd54a197fc6f155387edb3aa49194755f13d",
+    "tests/ideal_kinematics.py": "4d8813346b78d77cf8b8ba1a1deb241dde96d500d1c97d9fb3198a50043ddb41",
+    "sim/ideal.py": "8c77140761afc867fb911506ac20bbd9194796795224949aee7fa82f24b93c03"
+  },
+  "frozen_broad_source": "42438c7bfc72f254539b358261a4574d0a4692cff5a029cab103de5a27cf0197",
+  "requested": 5,
+  "cases": [
+    {
+      "id": "cross_064",
+      "group": "cross_region",
+      "target_pose": [
+        -0.07497158646583557,
+        -0.5325663089752197,
+        0.5025034546852112,
+        0.855276882648468,
+        0.3763635754585266,
+        0.0644804909825325,
+        0.3502776026725769
+      ],
+      "start_q": [
+        1.345164972357452,
+        1.1693561057490531,
+        -0.07094029395541712,
+        2.324623567983508,
+        -0.9671071958385768,
+        -0.9283382076854774,
+        -1.290790969505906
+      ],
+      "known_target_q": [
+        1.399398691020906,
+        -0.2886730897396039,
+        1.0207652341133433,
+        1.1494860704988241,
+        -0.2636294618697743,
+        -0.4043306913705935,
+        1.1166134104132652
+      ],
+      "stratum": "boundary",
+      "result": "OK",
+      "planner_stats": {
+        "work_used": 123600,
+        "edge_checks": 584,
+        "rejected_edges": 122,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 1
+      },
+      "host_s": 1.6767852030000014,
+      "duration_s": 4.891514778137207,
+      "knots": 3,
+      "path_joint_knots": [
+        [
+          1.3451650142669678,
+          1.169356107711792,
+          -0.0709402933716774,
+          2.3246235847473145,
+          -0.9671071767807007,
+          -0.9283382296562195,
+          -1.2907909154891968
+        ],
+        [
+          1.0160624980926514,
+          0.4285653829574585,
+          0.4576830267906189,
+          1.8715914487838745,
+          -1.0555304288864136,
+          -0.11657755076885223,
+          0.013359734788537025
+        ],
+        [
+          1.3962219953536987,
+          -0.2608241140842438,
+          1.0103394985198975,
+          1.2097200155258179,
+          -0.3852204978466034,
+          -0.43789219856262207,
+          0.9927670359611511
+        ]
+      ],
+      "segment_end_s": [
+        2.5675461292266846,
+        4.891514778137207
+      ],
+      "ideal": {
+        "passed": true,
+        "phase": "complete",
+        "geometry_checks": 4570,
+        "MuJoCo_FK_samples": 514,
+        "max_C_MuJoCo_FK_position_error_m": 1.282045579975577e-07,
+        "max_C_MuJoCo_rotation_matrix_error": 2.21199879524292e-07,
+        "final_position_error_m": 3.923892975664067e-07,
+        "final_orientation_error_rad": 8.160578271832414e-07,
+        "max_end_joint_speed_rad_s": 0.0,
+        "max_end_joint_acceleration_rad_s2": 0.0
+      }
+    },
+    {
+      "id": "zero_007",
+      "group": "from_zero",
+      "target_pose": [
+        -0.4743655323982239,
+        0.2582361698150635,
+        0.31069010496139526,
+        0.9368982315063477,
+        0.186763733625412,
+        -0.2885412275791168,
+        0.06391412764787674
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        -0.5395114906132221,
+        -0.6504745369344755,
+        0.9832061949652893,
+        0.7558952085673809,
+        -0.6397049733382443,
+        0.2807178295937307,
+        1.7161858966574073
+      ],
+      "stratum": "interior",
+      "result": "OK",
+      "planner_stats": {
+        "work_used": 10648,
+        "edge_checks": 5,
+        "rejected_edges": 4,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 1
+      },
+      "host_s": 0.13256113499999955,
+      "duration_s": 3.4106147289276123,
+      "knots": 2,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5376387238502502,
+          -0.6539660692214966,
+          0.985630989074707,
+          0.7623390555381775,
+          -0.6221948266029358,
+          0.27717962861061096,
+          1.732375979423523
+        ]
+      ],
+      "segment_end_s": [
+        3.4106147289276123
+      ],
+      "ideal": {
+        "passed": true,
+        "phase": "complete",
+        "geometry_checks": 3466,
+        "MuJoCo_FK_samples": 257,
+        "max_C_MuJoCo_FK_position_error_m": 9.142466023126516e-08,
+        "max_C_MuJoCo_rotation_matrix_error": 2.185790068665039e-07,
+        "final_position_error_m": 2.231454900971782e-06,
+        "final_orientation_error_rad": 7.523089026381781e-06,
+        "max_end_joint_speed_rad_s": 0.0,
+        "max_end_joint_acceleration_rad_s2": 0.0
+      }
+    },
+    {
+      "id": "zero_222",
+      "group": "from_zero",
+      "target_pose": [
+        -0.22990848124027252,
+        -0.014420997351408005,
+        0.1104845404624939,
+        0.7428416609764099,
+        0.04619675502181053,
+        -0.4308258593082428,
+        -0.5103344917297363
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        0.32332336250692606,
+        -0.08613936051286686,
+        -0.21288530182382637,
+        1.7730443645268679,
+        -0.8136344309105237,
+        0.6248771312287293,
+        0.0503256730735302
+      ],
+      "stratum": "interior",
+      "result": "OK",
+      "planner_stats": {
+        "work_used": 12656,
+        "edge_checks": 3,
+        "rejected_edges": 2,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 1
+      },
+      "host_s": 0.12723637400000065,
+      "duration_s": 3.801769733428955,
+      "knots": 2,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.2600184977054596,
+          -0.020415937528014183,
+          -0.2556430399417877,
+          1.544846534729004,
+          -0.9944608807563782,
+          0.7430641055107117,
+          -0.15151441097259521
+        ]
+      ],
+      "segment_end_s": [
+        3.801769733428955
+      ],
+      "ideal": {
+        "passed": true,
+        "phase": "complete",
+        "geometry_checks": 3091,
+        "MuJoCo_FK_samples": 257,
+        "max_C_MuJoCo_FK_position_error_m": 6.846851807740251e-08,
+        "max_C_MuJoCo_rotation_matrix_error": 2.541923874721519e-07,
+        "final_position_error_m": 1.7283033358423952e-06,
+        "final_orientation_error_rad": 3.438307311733822e-06,
+        "max_end_joint_speed_rad_s": 0.0,
+        "max_end_joint_acceleration_rad_s2": 0.0
+      }
+    },
+    {
+      "id": "zero_231",
+      "group": "from_zero",
+      "target_pose": [
+        -0.04838033393025398,
+        0.0073014795780181885,
+        0.41719987988471985,
+        0.7741876244544983,
+        0.5438657999038696,
+        0.08394180238246918,
+        -0.31272587180137634
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        -1.0214511780068278,
+        0.5898619863832777,
+        -0.016165267573406972,
+        0.1112217828631401,
+        -0.11818521268905036,
+        0.8693846571200936,
+        1.1944078234955668
+      ],
+      "stratum": "interior",
+      "result": "OK",
+      "planner_stats": {
+        "work_used": 98529,
+        "edge_checks": 454,
+        "rejected_edges": 202,
+        "phase": 6,
+        "ik_solutions": 6,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 1
+      },
+      "host_s": 1.1093200499999991,
+      "duration_s": 10.852887153625488,
+      "knots": 4,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.1060606241226196,
+          0.526137113571167,
+          -0.04626544564962387,
+          0.42250093817710876,
+          -0.30662181973457336,
+          -0.10247033089399338,
+          0.24968169629573822
+        ],
+        [
+          -0.7726657390594482,
+          0.9808024168014526,
+          0.4916263520717621,
+          0.7323524951934814,
+          -0.45027393102645874,
+          -0.09125591814517975,
+          1.2069913148880005
+        ],
+        [
+          -1.057766079902649,
+          0.6043360829353333,
+          -0.01745351031422615,
+          0.0514116995036602,
+          -0.17042821645736694,
+          0.9092411398887634,
+          1.1381627321243286
+        ]
+      ],
+      "segment_end_s": [
+        3.6292612552642822,
+        7.048892974853516,
+        10.852887153625488
+      ],
+      "ideal": {
+        "passed": true,
+        "phase": "complete",
+        "geometry_checks": 6132,
+        "MuJoCo_FK_samples": 771,
+        "max_C_MuJoCo_FK_position_error_m": 1.2554545858467492e-07,
+        "max_C_MuJoCo_rotation_matrix_error": 3.5037690587769177e-07,
+        "final_position_error_m": 3.572525555250257e-07,
+        "final_orientation_error_rad": 2.009287688442603e-06,
+        "max_end_joint_speed_rad_s": 0.0,
+        "max_end_joint_acceleration_rad_s2": 0.0
+      }
+    },
+    {
+      "id": "zero_469",
+      "group": "from_zero",
+      "target_pose": [
+        0.16809327900409698,
+        0.2183031439781189,
+        0.5139080286026001,
+        0.3877267837524414,
+        -0.19820377230644226,
+        0.8784003257751465,
+        0.19696785509586334
+      ],
+      "start_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "known_target_q": [
+        1.2809534193947911,
+        1.0538264499635064,
+        0.7489208541381687,
+        0.0772729143500328,
+        -0.09918148390179793,
+        1.1313181022830032,
+        1.1149284290149808
+      ],
+      "stratum": "boundary",
+      "result": "OK",
+      "planner_stats": {
+        "work_used": 131393,
+        "edge_checks": 584,
+        "rejected_edges": 214,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 1
+      },
+      "host_s": 1.5862940109999997,
+      "duration_s": 8.850920677185059,
+      "knots": 4,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.40749290585517883,
+          0.30661869049072266,
+          0.03591480106115341,
+          0.2286957949399948,
+          -0.09782487899065018,
+          -0.05231991782784462,
+          1.1368237733840942
+        ],
+        [
+          0.5482814311981201,
+          0.37649911642074585,
+          -0.4823455512523651,
+          0.2841637134552002,
+          -0.559258759021759,
+          0.35899537801742554,
+          1.6780383586883545
+        ],
+        [
+          1.2629523277282715,
+          1.0499249696731567,
+          0.7524998784065247,
+          0.11810068041086197,
+          -0.08642512559890747,
+          1.1399767398834229,
+          1.1457209587097168
+        ]
+      ],
+      "segment_end_s": [
+        2.7040867805480957,
+        4.799084663391113,
+        8.850920677185059
+      ],
+      "ideal": {
+        "passed": true,
+        "phase": "complete",
+        "geometry_checks": 5830,
+        "MuJoCo_FK_samples": 771,
+        "max_C_MuJoCo_FK_position_error_m": 1.0425630481147863e-07,
+        "max_C_MuJoCo_rotation_matrix_error": 3.284907088563216e-07,
+        "final_position_error_m": 4.7632235682913714e-07,
+        "final_orientation_error_rad": 2.8159022542636758e-06,
+        "max_end_joint_speed_rad_s": 0.0,
+        "max_end_joint_acceleration_rad_s2": 0.0
+      }
+    }
+  ],
+  "geometry_grid_max_joint_step_rad": 0.0005,
+  "endpoint_tolerance_m": 3e-05,
+  "endpoint_orientation_tolerance_rad": 0.0003,
+  "continuous_collision_proof": false,
+  "hardware_tested": false,
+  "complete": true,
+  "groups": {
+    "cross_region": {
+      "targets": 1,
+      "IK_success": 1,
+      "path_found": 1,
+      "trajectory_ready": 1,
+      "ideal_passed": 1,
+      "results": {
+        "OK": 1
+      }
+    },
+    "from_zero": {
+      "targets": 4,
+      "IK_success": 4,
+      "path_found": 4,
+      "trajectory_ready": 4,
+      "ideal_passed": 4,
+      "results": {
+        "OK": 4
+      }
+    }
+  },
+  "elapsed_s_current_session": 3.8630149300000003
+}

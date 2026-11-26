@@ -7,7 +7,7 @@ def main():
     subprocess.run(cmd,check=True);print(out/'libarm_core.so')
     fw=ROOT.parents[1];integ=ROOT/'integration/infantry'
     bridge=['gcc','-std=c11','-O2','-fPIC','-shared']
-    for inc in [ROOT/'tests/stubs',integ/'driver',fw/'modules/motor',fw/'modules/daemon']:bridge+=['-I',str(inc)]
+    for inc in [ROOT/'include',ROOT/'tests/stubs',integ/'driver',fw/'modules/motor',fw/'modules/daemon']:bridge+=['-I',str(inc)]
     bridge += [str(ROOT/'sim/dm_bridge.c'),str(integ/'driver/DMmotor.c'),'-lm','-o',str(out/'libarm_dm_bridge.so')]
     subprocess.run(bridge,check=True);print(out/'libarm_dm_bridge.so')
 if __name__=='__main__':main()

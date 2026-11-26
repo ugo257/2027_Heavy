@@ -68,6 +68,8 @@ typedef struct
     uint8_t feedback_valid, unwrap_initialized, fault_latched, enable_requested;
     uint32_t last_rx_us, last_command_us, last_send_us;
     uint32_t send_period_us, command_timeout_us;
+    uint32_t tx_pending_since_us;
+    uint8_t tx_pending;
     float feedback_wrap_period; /* 0=no unwrap; must be explicitly configured */
 
 } DMMotorInstance;
@@ -81,6 +83,8 @@ typedef struct
  * @return DMMotorInstance* 返回实例指针
  */
 DMMotorInstance *DMMotorInit(Motor_Init_Config_s *config);
+/* Requires paired BSP overlay: 1=queued, 2=mailbox busy, 0=hard error. */
+uint8_t CANTransmitTry(CANInstance *instance);
 void DMMotorControl();
 uint8_t DMMotorResetFault(DMMotorInstance *motor);
 // Deprecated compatibility API: direct torque alias, not a PID reference.

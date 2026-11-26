@@ -14,21 +14,21 @@ def main():
     a=Arm();cfg=json.loads((DESC/'model_config.json').read_text(encoding='utf-8'))
     rng=np.random.default_rng(1511);errM=errg=0.
     for _ in range(100):
-        q=rng.uniform(-1,1,6);H=motions(cfg,q)
+        q=rng.uniform(-1,1,N);H=motions(cfg,q)
         axes=[];points=[]
         for i,j in enumerate(cfg['joints']):
             axes.append(H[i][:3,:3]@j['axis_in_base_at_zero']);points.append(H[i][:3,:3]@j['point_in_base_m']+H[i][:3,3])
-        M=np.zeros((6,6));g=np.zeros(6)
+        M=np.zeros((N,N));g=np.zeros(N)
         for c in cfg['components']:
             n=c['rigid_link']
             if not n:continue
             T=H[n]@np.array(c['T_B_component_zero']);p=T[:3,:3]@c['com_component_m']+T[:3,3]
             I=T[:3,:3]@np.array(c['inertia_component_kg_m2'])@T[:3,:3].T
-            Jv=np.zeros((3,6));Jw=np.zeros((3,6))
+            Jv=np.zeros((3,N));Jw=np.zeros((3,N))
             for i in range(n):Jv[:,i]=np.cross(axes[i],p-points[i]);Jw[:,i]=axes[i]
             M+=c['mass_kg']*Jv.T@Jv+Jw.T@I@Jw
             g+=Jv.T@np.array([0,0,c['mass_kg']*9.81])
-        errM=max(errM,float(abs(M-a.vector('arm_mass_matrix',q,n=36).reshape(6,6)).max()))
+        errM=max(errM,float(abs(M-a.vector('arm_mass_matrix',q,n=N*N).reshape(N,N)).max()))
         errg=max(errg,float(abs(g-a.vector('arm_gravity',q)).max()))
     assert errM<2e-5 and errg<1e-4
     m=mujoco.MjModel.from_xml_path(str(ROOT/'sim/scene.xml'));d=mujoco.MjData(m);mismatches=[]

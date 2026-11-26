@@ -1,37 +1,84 @@
 {
-  "release": "v0.2-simulation",
-  "date": "2026-11-15",
-  "core_language": "C11 float, no heap allocation",
-  "numerical_cases": 300,
-  "near_seed_IK_success": 300,
-  "closed_loop_cases": 10,
-  "worst_final_position_error_mm": 3.3353485050135654,
-  "worst_final_orientation_error_deg": 0.7246587774668296,
-  "max_settled_time_s": 1.582,
-  "regression_tests_passed": true,
-  "workspace_survey": {
-    "COLLISION": 86517,
-    "OK": 47481,
-    "SINGULAR": 35
-  },
-  "workspace_cases": {
-    "passed": 205,
-    "plan_rejected": 41,
-    "tracking_failed": 13,
-    "control_failed": 1
-  },
-  "workspace_executed_cases_all_passed": false,
-  "workspace_IK": {
-    "near_seed": {
-      "OK": 512
+  "release": "v0.5-7R-ideal-kinematics",
+  "date": "2026-11-25",
+  "mode": "exact q(t); no control, no mj_step, no feedback codec",
+  "complete": true,
+  "groups": {
+    "cross_region": {
+      "targets": 128,
+      "IK_success": 128,
+      "path_found": 128,
+      "trajectory_ready": 128,
+      "ideal_passed": 128,
+      "results": {
+        "OK": 128
+      }
+    },
+    "fixed_32": {
+      "targets": 32,
+      "IK_success": 32,
+      "path_found": 32,
+      "trajectory_ready": 32,
+      "ideal_passed": 32,
+      "results": {
+        "OK": 32
+      }
+    },
+    "fixed_CAD_zero_orientation": {
+      "targets": 128,
+      "IK_success": 64,
+      "path_found": 64,
+      "trajectory_ready": 64,
+      "ideal_passed": 64,
+      "results": {
+        "LOCAL_IK_FAILED": 64,
+        "OK": 64
+      }
     },
     "from_zero": {
-      "UNREACHABLE": 64,
-      "OK": 448
+      "targets": 512,
+      "IK_success": 512,
+      "path_found": 512,
+      "trajectory_ready": 512,
+      "ideal_passed": 512,
+      "results": {
+        "OK": 512
+      }
     }
   },
+  "known_IK_success": 22,
+  "known_IK_total": 22,
+  "ideal_passed": 736,
+  "unpassed_targets": 64,
+  "unpassed_reasons": {
+    "LOCAL_IK_FAILED": 64
+  },
+  "max_errors": {
+    "final_position_m": 2.989061493752708e-05,
+    "final_orientation_rad": 0.000269703102343089,
+    "C_MuJoCo_FK_position_m": 1.7149719888642778e-07,
+    "C_MuJoCo_rotation_matrix": 5.183740265368719e-07
+  },
+  "independent_geometry_checks": 2708931,
+  "C_MuJoCo_FK_samples": 252631,
+  "geometry_regressions_passed": 5,
+  "default_budget_work_units": 500000,
+  "planner_RAM_bytes": 20720,
+  "roadmap_ROM_bytes": 112652,
+  "roadmap_nodes": 1280,
+  "roadmap_edges": 9546,
+  "fixed_orientation_failure_diagnostic": {
+    "no_witness_within_offline_budget": 64
+  },
+  "controller_tuning_frozen": true,
+  "current_main_report": "reports/\u7406\u60f3\u8fd0\u52a8\u5b66\u68c0\u67e5.md",
+  "historical_control_reports": [
+    "reports/planner_acceptance.json",
+    "reports/broad_workspace.json",
+    "reports/controller_regression.json"
+  ],
+  "continuous_collision_proven": false,
   "hardware_ready": false,
-  "full_Infantry_linked": false,
-  "hardware_WCET_measured": false,
-  "global_workspace_validated": false
+  "board_WCET_measured": false,
+  "full_firmware_linked": false
 }

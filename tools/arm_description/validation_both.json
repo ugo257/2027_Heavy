@@ -3,21 +3,21 @@
   "pinocchio_version": "4.1.0",
   "configurations": 50,
   "max_abs_errors": {
-    "fk_mujoco": 7.771561172376096e-16,
-    "fk_pinocchio": 7.216449660063518e-16,
-    "jacobian": 8.326672684688674e-16,
-    "mass_matrix": 3.917929591867875e-09,
-    "gravity": 4.440892098500626e-15
+    "fk_mujoco": 9.992007221626409e-16,
+    "fk_pinocchio": 1.3322676295501878e-15,
+    "jacobian": 9.992007221626409e-16,
+    "mass_matrix": 7.97186182344145e-09,
+    "gravity": 3.552713678800501e-15
   },
   "gravity_compensated_steps": 1000,
   "passed": true,
   "hardware_dynamics_validated": false,
   "collision_acceptance_validated": false,
-  "cad_mass_kg": 5.158187186790701,
-  "export_mass_kg": 5.158187186790703,
+  "cad_mass_kg": 4.742232181462895,
+  "export_mass_kg": 4.742232181462896,
   "cad_conservation_errors": {
-    "cad_mass_conservation_error_kg": 1.7763568394002505e-15,
-    "cad_com_conservation_error_m": 4.443059973708341e-17,
-    "cad_inertia_conservation_error_kg_m2": 8.326672684688674e-17
+    "cad_mass_conservation_error_kg": 8.881784197001252e-16,
+    "cad_com_conservation_error_m": 2.2516683988987807e-16,
+    "cad_inertia_conservation_error_kg_m2": 1.1984811437437681e-06
   }
 }

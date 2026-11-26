@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="heavy_arm_7r_locked_gripper">
+  <compiler angle="radian" meshdir="../model/meshes" inertiafromgeom="false" />
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="base_link.stl" />
+    <mesh name="link_1" content_type="model/stl" file="link_1.stl" />
+    <mesh name="link_2" content_type="model/stl" file="link_2.stl" />
+    <mesh name="link_3" content_type="model/stl" file="link_3.stl" />
+    <mesh name="link_4" content_type="model/stl" file="link_4.stl" />
+    <mesh name="link_5" content_type="model/stl" file="link_5.stl" />
+    <mesh name="link_6" content_type="model/stl" file="link_6.stl" />
+    <mesh name="link_7" content_type="model/stl" file="link_7.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="0.05000000000000002 -0.05000000000000001 -0.014" mass="0.05668383478853697" fullinertia="1.932328309676732e-05 1.932328309676732e-05 3.818364820942822e-05 -3.898436953599209e-21 1.067449832129879e-37 3.478293812436711e-38" />
+      <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="base_link" />
+      <geom size="0.0289835 0.0289902 0.0035" pos="0.0499837 -0.0500029 -0.014" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+      <body name="link_1" pos="0.05 -0.05 -0.0105">
+        <inertial pos="0.0004057768836239691 0.04023174249665364 0.05743060559447447" mass="0.9297420420631632" fullinertia="0.002062776214875734 0.001101379250681291 0.001800051025137274 2.769737557527547e-05 3.251487372679627e-07 -0.0003905064494753631" />
+        <joint name="joint_0" pos="0 0 0" axis="0 0 1" />
+        <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_1" />
+        <geom size="0.0501356 0.0796264 0.0579522" pos="-0.000245737 0.0196264 0.0479522" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+        <body name="link_2" pos="-1.805500193796661e-14 -0.001249999999998759 0.06750000000001577">
+          <inertial pos="0.007637405414732813 -0.01848497400311132 0.1639078197432814" mass="0.6822108590130872" fullinertia="0.01633865220549354 0.01580102741264715 0.001103940410534198 -8.826230970453824e-05 -0.0006919356990823334 -0.002065946469192549" />
+          <joint name="joint_1" pos="0 0 0" axis="-8.172792701036955e-16 1 -5.972063931909411e-16" />
+          <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_2" />
+          <geom size="0.0453294 0.0589106 0.209433" pos="0.00775913 -0.0110573 0.17181" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+          <body name="link_3" pos="0.01618181698784081 0.03350000000000128 0.3446202965568975">
+            <inertial pos="-0.0749198615750815 -0.03148677327877825 -0.01067456305658358" mass="0.7414284176359418" fullinertia="0.001296079555355594 0.001721127582330791 0.002028035217990914 9.21949928617817e-05 -0.0003018458069791259 2.962836891790473e-06" />
+            <joint name="joint_2" pos="0 0 0" axis="-2.901014191759824e-16 1 -1.065407783293472e-16" />
+            <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_3" />
+            <geom size="0.101525 0.066914 0.0692585" pos="-0.0636682 -0.036436 -0.012312" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+            <body name="link_4" pos="-0.09635386624040847 -0.03350000000000128 -0.02178804640424853">
+              <inertial pos="-0.09534950326748469 -0.009689883230690935 -0.1215960969492678" mass="0.8634925064455845" fullinertia="0.003013608551785662 0.003308617609690568 0.002339487589924489 -8.090702187234546e-05 -0.001332030366738051 -0.0001205839618080165" />
+              <joint name="joint_3" pos="0 0 0" axis="-0.6186239221348497 -1.050534500968829e-17 -0.7856872424587886" />
+              <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_4" />
+              <geom size="0.0995153 0.0666575 0.118021" pos="-0.0864806 0.00255753 -0.109023" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+              <body name="link_5" pos="-0.1528619711598119 -0.05800000000000224 -0.1941433176119349">
+                <inertial pos="-0.01267488204888079 0.05499838247273828 0.01000298166260081" mass="0.6774267822070007" fullinertia="0.0006389057667230498 0.000360968165901841 0.0006248786396788427 2.327517095705703e-05 -3.074118452929327e-05 -1.74266678063998e-05" />
+                <joint name="joint_4" pos="0 0 0" axis="-3.959426823451226e-17 1 3.392025266752689e-16" />
+                <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_5" />
+                <geom size="0.0420438 0.06005 0.0438345" pos="-0.0106863 0.05395 0.00780116" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                <body name="link_6" pos="-0.03260602056203829 0.05800000000000127 0.02567289276859822">
+                  <inertial pos="-0.0388089280268169 -0.001086107113676133 0.03117672886539611" mass="0.2867121556704104" fullinertia="0.0002083391770598517 0.0002459282138642212 0.0002185746739177795 8.591370251061768e-07 4.191735889234798e-05 4.542937087806396e-06" />
+                  <joint name="joint_5" pos="0 0 0" axis="-0.7856872424587886 -1.451522769158762e-15 0.61862392213485" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_6" />
+                  <geom size="0.052599 0.029416 0.0586889" pos="-0.0305874 1.30357e-11 0.0139612" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                  <body name="link_7" pos="-0.0465047468462868 -0.01219761584675751 0.0363093195807602">
+                    <inertial pos="-0.0007576222708447339 -0.05648523366440069 -0.0007280888419043834" mass="0.5045355836391712" fullinertia="0.0009076949481715997 0.0008240435636587872 0.0006559027631937721 -3.341710713141653e-06 0.0002827380967335815 -4.636197759008131e-06" />
+                    <joint name="joint_6" pos="0 0 0" axis="-0.01222947059162284 -0.9998045776031222 -0.01553211681938393" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="0" density="0" rgba="0.4 0.48 0.58 1" mesh="link_7" />
+                    <geom size="0.0626932 0.0475112 0.0900509" pos="-0.000989364 -0.0471883 -0.000870501" type="box" rgba="0.4 0.48 0.58 1" contype="0" conaffinity="0" group="3" />
+                    <body name="tool_mount" quat="0.1748614224773193 0.1860259879037329 0.6878665497275851 -0.6794537692290157">
+                      <body name="tcp" pos="0 0 0.086526865671642" quat="0.7071067811865475 0 0 0.7071067811865475">
+                        <site name="tcp" size="0.006" rgba="0.2 0.9 0.15 1" />
+                      </body>
+                      <site name="tool_site" size="0.006" rgba="0.95 0.2 0.15 1" />
+                    </body>
+                    <geom name="proxy_15" type="box" pos="-0.0007508894956489987 -0.06138800117284189 -0.0009536719743951372" size="0.1014999970793724 0.022956734523177147 0.0035000001080334187" quat="-0.35680067012299027 -0.35485486434014524 0.6179353393874066 -0.6040920653262157" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                    <geom name="proxy_16" type="box" pos="-0.02814578418700331 -0.08829276112160091 0.04633719503953462" size="0.020999999716877937 0.032249998301267624 0.006000000052154064" quat="-0.3568006701229916 -0.35485486434014624 0.6179353393874057 -0.6040920653262151" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                    <geom name="proxy_17" type="box" pos="0.0259958432557183 -0.08747288372531163 -0.049067741178014296" size="0.020999999716877937 0.032249998301267624 0.006000000052154064" quat="0.6040920653262156 0.6179353393874061 0.3548548643401459 -0.35680067012299066" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                    <geom name="proxy_18" type="box" pos="0.046811112943473926 -0.083111564629389 -0.024282093233792962" size="0.015250000171363354 0.007000000216066837 0.006000000052154064" quat="0.617935339387406 -0.6040920653262153 0.35680067012299094 0.3548548643401462" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                    <geom name="proxy_19" type="box" pos="-0.04883875916629138 -0.08265603423291677 0.021706868266747698" size="0.015250000171363354 0.007000000216066837 0.006000000052154064" quat="-0.354854864340146 0.356800670122991 0.6040920653262154 0.617935339387406" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                  </body>
+                  <geom name="proxy_11" type="box" pos="-0.0019642184442092148 3.3538637145280603e-10 0.0015465593970558633" size="0.0364999994635582 0.028699999675154686 0.001500000013038516" quat="0.8995737225073875 0.004316521378618598 -0.4366570812156412 -0.008892628499314973" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                  <geom name="proxy_12" type="box" pos="-0.03384475364573575 0.027194684523840565 0.02733261434726575" size="0.0364999994635582 0.039499999955296516 0.001500000013038516" quat="0.3150512210951432 -0.3024751452662665 0.6330424378242414 0.6391469209001572" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                  <geom name="proxy_13" type="box" pos="-0.0394144670822989 -0.026694782127027326 0.030361832534860356" size="0.0364999994635582 0.04574999958276749 0.0020000000949949026" quat="0.3150512210951433 -0.30247514526626723 0.6330424378242415 0.6391469209001566" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                  <geom name="proxy_14" type="box" pos="-0.0003928436025701365 -2.7755575615628914e-16 0.00030931194637623394" size="0.017650000751018524 0.01764414831995964 0.0005000000237487257" quat="0.3803143857644203 -0.4420856190668657 0.7835000105179903 -0.2145903234379565" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+                </body>
+                <geom name="proxy_9" type="box" pos="-0.002357061938114191 0.06000000032782551 0.0018558719323325257" size="0.03798852488398552 0.0430000014603138 0.013000000268220915" quat="3.1422664841373216e-16 -0.43667841592248996 -9.592712589884254e-16 0.8996176749416526" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+              </body>
+              <geom name="proxy_7" type="box" pos="-0.060687006322890785 1.1920910647500449e-09 -0.07707591985524592" size="0.032499998807907104 0.032499998807907104 0.039000000804662704" quat="-0.32734748932992597 -6.302927518819212e-16 0.9449040275231099 2.6134875885568367e-16" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+              <geom name="proxy_8" type="box" pos="-0.12022955689254497 -0.05500000018999169 -0.1526983144832973" size="0.08524999767541885 0.032499998807907104 0.004000000189989805" quat="0.3087782690965923 0.30877826909659195 0.6361257584265183 -0.6361257584265174" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+              <geom name="proxy_10" type="box" pos="-0.12022955876577007 0.05799999994039354 -0.15269831300838338" size="0.08524999767541885 0.032499998807907104 0.010999999940395355" quat="0.30877826909659295 -0.30877826909659334 0.636125758426517 0.6361257584265179" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+            </body>
+            <geom name="proxy_5" type="box" pos="-0.055520209612270194 -0.07799999990500825 -0.018199781075639132" size="0.07857993338257074 0.06236269976943731 0.0020000000949949026" quat="0.30877826909659206 -0.30877826909659245 0.6361257584265173 0.6361257584265182" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+            <geom name="proxy_6" type="box" pos="-0.055501525552406006 0.019499999858437388 -0.018173391093166513" size="0.07861222606152296 0.06236105412244797 0.010499999858438969" quat="0.3087782690965927 -0.3087782690965925 0.6361257584265179 0.6361257584265174" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+            <geom name="proxy_20" type="box" pos="-0.09850296497839048 -0.033500001102685834 0.004475431925216933" size="0.046500001102685935 0.03224075213074684 0.06980539672076702" quat="0.2314696295095812 0.6681480454320717 -0.6681480454320707 -0.23146962950958153" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+          </body>
+          <geom name="proxy_1" type="box" pos="0.006414096840998987 1.4901150452439893e-10 0.1365994936523981" size="0.027499999850988388 0.027499999850988388 0.16324999928474426" quat="0.9997248147140038 1.3119269103034893e-16 0.02345836407448211 2.923105667516302e-16" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+          <geom name="proxy_3" type="box" pos="0.014575362386734653 -0.03549999990500525 0.31040799307252603" size="0.03649995941668749 0.07074999809265137 0.0020000000949949026" quat="-0.01658756831261048 0.016587568312610403 0.7069121958047367 0.7069121958047367" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+          <geom name="proxy_4" type="box" pos="0.014575362386734486 0.04050000021606659 0.3104079930725261" size="0.03649995941668749 0.07074999809265137 0.007000000216066837" quat="-0.01658756831260879 0.016587568312609404 0.7069121958047362 0.7069121958047373" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+        </body>
+        <geom name="proxy_0" type="box" pos="7.450580569168253e-10 -7.450580569168253e-10 0.012999999944120646" size="0.05000000074505806 0.05000000074505806 0.0024999999441206455" quat="1.0 0.0 0.0 0.0" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+        <geom name="proxy_2" type="box" pos="7.450580430390374e-10 -0.05200000037997961 0.06047003736636543" size="0.05000000074505806 0.04497004094264412 0.00800000037997961" quat="0.7071067811865475 0.7071067811865475 3.925231146709439e-17 -3.976154284186847e-17" group="3" contype="0" conaffinity="0" mass="0" rgba="0.8 0.3 0.2 0.15" />
+      </body>
+    </body>
+    <light pos="0.5 -0.5 1.5" dir="-0.4 0.4 -1" diffuse="0.5 0.5 0.5" />
+    <geom name="floor" type="plane" size="1 1 0.05" pos="0 0 -0.022" rgba="0.87 0.9 0.94 1" contype="0" conaffinity="0" />
+  </worldbody>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <global offwidth="1280" offheight="960" />
+    <headlight diffuse="0.8 0.8 0.8" ambient="0.35 0.35 0.35" specular="0.2 0.2 0.2" />
+  </visual>
+  <actuator>
+    <motor name="torque_0" joint="joint_0" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-25 25" />
+    <motor name="torque_1" joint="joint_1" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-30 30" />
+    <motor name="torque_2" joint="joint_2" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-25 25" />
+    <motor name="torque_3" joint="joint_3" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-12 12" />
+    <motor name="torque_4" joint="joint_4" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-12 12" />
+    <motor name="torque_5" joint="joint_5" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-6 6" />
+    <motor name="torque_6" joint="joint_6" gear="1" ctrllimited="true" forcelimited="false" ctrlrange="-4 4" />
+  </actuator>
+  <contact>
+    <pair geom1="proxy_0" geom2="floor" condim="3" />
+    <pair geom1="proxy_1" geom2="floor" condim="3" />
+    <pair geom1="proxy_2" geom2="floor" condim="3" />
+    <pair geom1="proxy_3" geom2="floor" condim="3" />
+    <pair geom1="proxy_4" geom2="floor" condim="3" />
+    <pair geom1="proxy_5" geom2="floor" condim="3" />
+    <pair geom1="proxy_6" geom2="floor" condim="3" />
+    <pair geom1="proxy_7" geom2="floor" condim="3" />
+    <pair geom1="proxy_8" geom2="floor" condim="3" />
+    <pair geom1="proxy_9" geom2="floor" condim="3" />
+    <pair geom1="proxy_10" geom2="floor" condim="3" />
+    <pair geom1="proxy_11" geom2="floor" condim="3" />
+    <pair geom1="proxy_12" geom2="floor" condim="3" />
+    <pair geom1="proxy_13" geom2="floor" condim="3" />
+    <pair geom1="proxy_14" geom2="floor" condim="3" />
+    <pair geom1="proxy_15" geom2="floor" condim="3" />
+    <pair geom1="proxy_16" geom2="floor" condim="3" />
+    <pair geom1="proxy_17" geom2="floor" condim="3" />
+    <pair geom1="proxy_18" geom2="floor" condim="3" />
+    <pair geom1="proxy_19" geom2="floor" condim="3" />
+    <pair geom1="proxy_20" geom2="floor" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_1" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_3" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_4" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_5" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_6" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_0" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_2" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_5" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_6" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_1" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_3" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_4" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_5" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_6" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_2" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_5" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_6" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_3" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_5" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_4" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_5" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_7" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_8" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_6" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_7" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_9" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_8" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_10" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_9" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_11" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_12" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_13" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_14" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_10" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_11" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_12" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_13" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_15" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_16" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_17" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_18" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_19" condim="3" />
+    <pair geom1="proxy_14" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_15" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_16" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_17" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_18" geom2="proxy_20" condim="3" />
+    <pair geom1="proxy_19" geom2="proxy_20" condim="3" />
+  </contact>
+</mujoco>

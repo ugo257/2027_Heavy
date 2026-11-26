@@ -1,26 +1,44 @@
 {
   "target": "Cortex-M4 fpv4-sp-d16 hard-float C11 O2",
   "library": "build/cortex_m4/libarm_core.a",
-  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3192\t      0\t      0\t   3192\t    c78\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_collision.o\n   2872\t      0\t      0\t   2872\t    b38\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_control.o\n   2048\t      0\t      0\t   2048\t    800\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_dynamics.o\n   1428\t      0\t      0\t   1428\t    594\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_io.o\n   2632\t      0\t      0\t   2632\t    a48\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_kinematics.o\n   2756\t      0\t      0\t   2756\t    ac4\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_math.o\n   3456\t      0\t      0\t   3456\t    d80\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_model.o\n   2388\t      0\t      0\t   2388\t    954\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_plan.o\n   1896\t      0\t      0\t   1896\t    768\tD:\\2027_Heavy\\arm_core\\build\\cortex_m4\\arm_validate.o\n",
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   3196\t      0\t      0\t   3196\t    c7c\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_collision.o\n   3919\t      0\t      0\t   3919\t    f4f\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_control.o\n   2068\t      0\t      0\t   2068\t    814\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_dynamics.o\n   1936\t      0\t      0\t   1936\t    790\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_io.o\n   3412\t      0\t      0\t   3412\t    d54\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_kinematics.o\n   2820\t      0\t      0\t   2820\t    b04\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_math.o\n   3568\t      0\t      0\t   3568\t    df0\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_model.o\n   3128\t      0\t      0\t   3128\t    c38\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_plan.o\n   8816\t      0\t      0\t   8816\t   2270\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_planner.o\n 112660\t      0\t      0\t 112660\t  1b814\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_roadmap.o\n   1948\t      0\t      0\t   1948\t    79c\tD:\\2027_Heavy\\2027_Heavy\\tools\\arm_core\\build\\cortex_m4\\arm_validate.o\n",
+  "target_static_sizes": {
+    "controller": 384,
+    "model": 3548,
+    "plan": 2112,
+    "planner": 20720,
+    "roadmap": 112652,
+    "workspace": 1092
+  },
   "static_stack_per_function": [
     {
-      "function": "ArmApplication_Init",
-      "bytes": 560,
+      "function": "arm_planner_configuration_begin",
+      "bytes": 1168,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_planner_line_begin",
+      "bytes": 1144,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_ik_step.part.0",
+      "bytes": 696,
       "allocation": "static"
     },
     {
       "function": "prepare",
-      "bytes": 424,
+      "bytes": 440,
       "allocation": "static"
     },
     {
-      "function": "arm_ik",
-      "bytes": 408,
+      "function": "arm_planner_step",
+      "bytes": 416,
       "allocation": "static"
     },
     {
-      "function": "arm_motor_plan_validate",
-      "bytes": 360,
+      "function": "arm_motor_reference_validate.part.0",
+      "bytes": 352,
       "allocation": "static"
     },
     {
@@ -29,8 +47,18 @@
       "allocation": "static"
     },
     {
+      "function": "valid_map",
+      "bytes": 232,
+      "allocation": "static"
+    },
+    {
       "function": "arm_sigma",
       "bytes": 224,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_control_stop",
+      "bytes": 200,
       "allocation": "static"
     },
     {
@@ -39,27 +67,22 @@
       "allocation": "static"
     },
     {
-      "function": "arm_control_stop",
-      "bytes": 184,
+      "function": "arm_velocity",
+      "bytes": 192,
       "allocation": "static"
     },
     {
       "function": "arm_step",
-      "bytes": 176,
-      "allocation": "static"
-    },
-    {
-      "function": "valid_map",
-      "bytes": 176,
-      "allocation": "static"
-    },
-    {
-      "function": "arm_velocity",
-      "bytes": 168,
+      "bytes": 184,
       "allocation": "static"
     },
     {
       "function": "arm_singularity",
+      "bytes": 184,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_mass_matrix",
       "bytes": 160,
       "allocation": "static"
     },
@@ -69,8 +92,8 @@
       "allocation": "static"
     },
     {
-      "function": "arm_mass_matrix",
-      "bytes": 152,
+      "function": "arm_ik_search_step.part.0",
+      "bytes": 160,
       "allocation": "static"
     },
     {
@@ -79,28 +102,33 @@
       "allocation": "static"
     },
     {
-      "function": "snapshot",
-      "bytes": 136,
-      "allocation": "static"
-    },
-    {
       "function": "overlap",
       "bytes": 136,
       "allocation": "static"
     },
     {
-      "function": "ArmApplication_Update",
+      "function": "arm_control_start",
+      "bytes": 136,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_motor_plan_validate",
       "bytes": 128,
       "allocation": "static"
     },
     {
-      "function": "ArmApplication_Reset",
-      "bytes": 112,
+      "function": "arm_ik",
+      "bytes": 128,
       "allocation": "static"
     },
     {
-      "function": "ArmApplication_Target",
-      "bytes": 96,
+      "function": "arm_motor_stop_validate",
+      "bytes": 120,
+      "allocation": "static"
+    },
+    {
+      "function": "ik_error",
+      "bytes": 120,
       "allocation": "static"
     },
     {
@@ -114,8 +142,28 @@
       "allocation": "static"
     },
     {
+      "function": "arm_solve_n",
+      "bytes": 80,
+      "allocation": "static"
+    },
+    {
       "function": "arm_plan_sample",
       "bytes": 80,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_ik_search_begin.part.0",
+      "bytes": 80,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_edge_check",
+      "bytes": 80,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_plan_configuration",
+      "bytes": 72,
       "allocation": "static"
     },
     {
@@ -124,8 +172,28 @@
       "allocation": "static"
     },
     {
+      "function": "arm_ik_begin.part.0",
+      "bytes": 64,
+      "allocation": "static"
+    },
+    {
       "function": "arm_quat",
       "bytes": 64,
+      "allocation": "static"
+    },
+    {
+      "function": "graph_restart",
+      "bytes": 64,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_gravity",
+      "bytes": 56,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_bias",
+      "bytes": 56,
       "allocation": "static"
     },
     {
@@ -134,37 +202,27 @@
       "allocation": "static"
     },
     {
-      "function": "arm_solve6",
-      "bytes": 56,
-      "allocation": "static"
-    },
-    {
-      "function": "arm_gravity",
-      "bytes": 48,
-      "allocation": "static"
-    },
-    {
-      "function": "arm_bias",
-      "bytes": 48,
-      "allocation": "static"
-    },
-    {
       "function": "arm_motor_state",
       "bytes": 48,
       "allocation": "static"
     },
     {
-      "function": "DMMotorControl",
+      "function": "arm_configuration_check",
+      "bytes": 48,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_planner_begin",
+      "bytes": 48,
+      "allocation": "static"
+    },
+    {
+      "function": "attachment_insert",
       "bytes": 40,
       "allocation": "static"
     },
     {
-      "function": "DMMotorSetMITPositionVelocity.part.0",
-      "bytes": 32,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorInit",
+      "function": "reject_candidate",
       "bytes": 32,
       "allocation": "static"
     },
@@ -189,12 +247,17 @@
       "allocation": "static"
     },
     {
-      "function": "DMMotorDecode",
+      "function": "arm_plan_joint",
       "bytes": 24,
       "allocation": "static"
     },
     {
-      "function": "mit_ctrl",
+      "function": "arm_plan_line",
+      "bytes": 24,
+      "allocation": "static"
+    },
+    {
+      "function": "edge_begin",
       "bytes": 24,
       "allocation": "static"
     },
@@ -209,7 +272,12 @@
       "allocation": "static"
     },
     {
-      "function": "arm_control_start",
+      "function": "arm_control_stop_sample",
+      "bytes": 16,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_motor_control_options",
       "bytes": 16,
       "allocation": "static"
     },
@@ -229,32 +297,32 @@
       "allocation": "static"
     },
     {
-      "function": "arm_plan_joint",
+      "function": "arm_ik_search_step",
       "bytes": 16,
       "allocation": "static"
     },
     {
-      "function": "arm_plan_line",
-      "bytes": 16,
+      "function": "arm_ik_step",
+      "bytes": 12,
       "allocation": "static"
     },
     {
-      "function": "DMMotorSetRef",
-      "bytes": 16,
+      "function": "arm_planner_model_tag",
+      "bytes": 12,
       "allocation": "static"
     },
     {
-      "function": "DMMotorSetTorque",
-      "bytes": 16,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorResetFault",
+      "function": "arm_control_configure",
       "bytes": 8,
       "allocation": "static"
     },
     {
-      "function": "DMMotorIsOnline",
+      "function": "arm_planner_stats",
+      "bytes": 8,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_ik_search_begin",
       "bytes": 8,
       "allocation": "static"
     },
@@ -270,6 +338,16 @@
     },
     {
       "function": "arm_control_reset",
+      "bytes": 4,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_motor_reference_validate",
+      "bytes": 4,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_ik_begin",
       "bytes": 4,
       "allocation": "static"
     },
@@ -294,77 +372,42 @@
       "allocation": "static"
     },
     {
+      "function": "arm_solve6",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_joint_count",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
       "function": "arm_model_default",
       "bytes": 0,
       "allocation": "static"
     },
     {
+      "function": "finish.part.0.isra",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_planner_size",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_planner_cancel",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
+      "function": "arm_roadmap_default",
+      "bytes": 0,
+      "allocation": "static"
+    },
+    {
       "function": "rotation",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorLostCallback",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "float_to_uint",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "uint_to_float",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "pos_ctrl",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorEnableMode",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorDisableMode",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorErrorDetection",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorStop",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorEnable1",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorDisable1",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorSetMITPosition",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorSetMITPositionVelocity",
-      "bytes": 0,
-      "allocation": "static"
-    },
-    {
-      "function": "DMMotorSetPos",
       "bytes": 0,
       "allocation": "static"
     }

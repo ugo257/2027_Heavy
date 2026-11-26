@@ -1,6 +1,6 @@
 {
-  "revision": "v0.2",
-  "source_sha256": "332348cd9288b664edb56a6e83cf98533c90a5bd00c685372a520553c4f42ea7",
+  "revision": "v0.3-7R-20261125",
+  "source_sha256": "8677efc488846eb6e472de596f80cb661209a2ac6464d26503ea6e73b7ecd935",
   "tcp": {
     "definition": "area centroid midpoint of opposed T-shaped primary grasp faces; physical calibration pending",
     "T_tool_mount_tcp": [
@@ -28,263 +28,927 @@
         0,
         1
       ]
-    ]
+    ],
+    "mesh_recheck_20261125": {
+      "source_sha256": "8677efc488846eb6e472de596f80cb661209a2ac6464d26503ea6e73b7ecd935",
+      "primary_face_area_each_mm2": 401.99999,
+      "face_centers_tool_mount_m": [
+        [
+          0,
+          -0.03385,
+          0.086526865671642
+        ],
+        [
+          0,
+          0.03385,
+          0.086526865671642
+        ]
+      ],
+      "midpoint_tool_mount_m": [
+        0,
+        0,
+        0.086526865671642
+      ],
+      "basis": "area-weighted centroids of opposed coplanar primary jaw face triangles; saved jaw opening"
+    }
   },
-  "floor_z_m": -0.027,
+  "floor_z_m": -0.022,
+  "joint_count": 7,
+  "joint_order": [
+    "joint_0",
+    "joint_1",
+    "joint_2",
+    "joint_3",
+    "joint_4",
+    "joint_5",
+    "joint_6"
+  ],
+  "yaw": {
+    "point_in_base_m": [
+      0.05,
+      -0.05,
+      -0.0105
+    ],
+    "axis_in_base_at_zero": [
+      0,
+      0,
+      1
+    ],
+    "evidence": [
+      "同心274",
+      "同心275",
+      "同心276",
+      "同心277"
+    ],
+    "motor": "DM4340",
+    "motor_missing_from_CAD": true,
+    "external_transmission_ratio": null,
+    "rotor_reflected_inertia": null,
+    "note": "axis is driven chain sprocket axis, not missing motor shaft; chain ratio/direction must be calibrated in A"
+  },
   "body_overrides": {
-    "27重装-j1-大臂法兰轴外压板-11.3.SLDASM-1": {
-      "link": 0,
-      "previous_link": 1,
-      "evidence": [
-        "SW fully constrained",
-        "同心23"
-      ],
-      "scope": "rigid support assignment"
-    },
-    "27重装-铝柱-m3x90-11.3.SLDASM-1": {
-      "link": 0,
-      "previous_link": 1,
-      "evidence": [
-        "同心221",
-        "同心222"
-      ],
-      "scope": "rigid support assignment"
-    },
-    "27重装-铝柱-m3x90-11.3.SLDASM-2": {
-      "link": 0,
-      "previous_link": 1,
-      "evidence": [
-        "同心221",
-        "同心222"
-      ],
-      "scope": "rigid support assignment"
-    },
-    "27重装-j1-大臂限位1-11.3.SLDASM-1": {
-      "link": 1,
-      "previous_link": 0,
-      "evidence": [
-        "同心264",
-        "同心265"
-      ],
-      "scope": "rigid support assignment"
-    },
-    "27重装-j1-大臂限位2-11.3.SLDASM-1": {
-      "link": 1,
-      "previous_link": 0,
-      "evidence": [
-        "重合196",
-        "平行14",
-        "宽度6"
-      ],
-      "scope": "adjustment slide locked at saved setting"
-    },
-    "27重装-j2-输出轴垫件-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j1-大臂碳方.SLDASM-1": {
       "link": 2,
-      "previous_link": 1,
       "evidence": [
-        "同心55",
-        "同心56"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j2-肘部轴承外压板-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j0-侧板.SLDASM-1": {
       "link": 1,
-      "previous_link": 2,
       "evidence": [
-        "同心60"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-铝柱-m3x65-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j0-底座.SLDASM-1": {
       "link": 1,
-      "previous_link": 2,
       "evidence": [
-        "同心61",
-        "同心62",
-        "同心63",
-        "同心64"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-铝柱-m3x65-11.3.SLDASM-2": {
+    "DM 6248 减速电机20250717_1.stp-1": {
       "link": 1,
-      "previous_link": 2,
       "evidence": [
-        "同心61",
-        "同心62",
-        "同心63",
-        "同心64"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-铝柱-m3x65-11.3.SLDASM-3": {
+    "11.25-整车-27重装-j0-电机安装板.SLDASM-1": {
       "link": 1,
-      "previous_link": 2,
       "evidence": [
-        "同心61",
-        "同心62",
-        "同心63",
-        "同心64"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-铝柱-m3x65-11.3.SLDASM-4": {
-      "link": 1,
-      "previous_link": 2,
+    "11.25-整车-27重装-j1-大臂内嵌碳板1.SLDASM-1": {
+      "link": 2,
       "evidence": [
-        "同心61",
-        "同心62",
-        "同心63",
-        "同心64"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "61809-2rs1.step-2": {
-      "link": 1,
-      "previous_link": 2,
+    "11.25-整车-27重装-j1-大臂输出轴垫片.SLDASM-1": {
+      "link": 2,
       "evidence": [
-        "同心209",
-        "同心210"
-      ],
-      "scope": "bearing lumped on shoulder support; inner spin excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂过线法兰轴.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "61809-2rs1.step-1": {
+      "link": 1,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-5": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-4": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂内嵌碳板2.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂外垫碳板.SLDASM-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂法兰轴外压板.SLDASM-1": {
+      "link": 1,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂外垫碳板.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂内嵌碳板3.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-3": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂内嵌碳板3.SLDASM-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-6": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
     "s6709-2rs-xGmejs.step-1": {
-      "link": 1,
-      "previous_link": 2,
+      "link": 2,
       "evidence": [
-        "同心46",
-        "同心47"
-      ],
-      "scope": "bearing lumped upstream; rolling elements excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j3-法兰输出轴-11.3.SLDASM-1": {
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-7": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x65.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x65.SLDASM-3": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂外延碳板2.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂外延碳板1.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-输出轴垫件.SLDASM-1": {
       "link": 3,
-      "previous_link": 2,
       "evidence": [
-        "平行1",
-        "平行3"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j3-两头铣扁轴-11.3.SLDASM-1": {
+    "11.25-整车-27重装-铝柱-m4x45.SLDASM-8": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-肘部侧板1.SLDASM-1": {
       "link": 3,
-      "previous_link": 2,
       "evidence": [
-        "平行1",
-        "平行2",
-        "平行3"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j3-肘部轴承内压板-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j2-法兰轴内压紧.SLDASM-1": {
       "link": 3,
-      "previous_link": 2,
       "evidence": [
-        "平行2",
-        "重合70"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-法兰轴承外压板-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j2-法兰轴.SLDASM-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心135",
-        "同心142"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-法兰轴承外压板2-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j2-肘部侧板2.SLDASM-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心135",
-        "同心142"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-同步涨紧轮-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j2-肘部轴承外压板.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x65.SLDASM-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "MT1233-S06.step-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心148",
-        "重合105",
-        "相切6",
-        "相切7",
-        "LimitDistance1"
-      ],
-      "scope": "belt tension adjustment locked; pulley internal spin excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-同步带压紧1-11.3.SLDASM-1": {
+    "11.25-整车-27重装-铝柱-m3x65.SLDASM-4": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-6x6x40-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心148",
-        "重合105",
-        "相切6",
-        "相切7",
-        "LimitDistance1"
-      ],
-      "scope": "belt tension adjustment locked; pulley internal spin excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-同步带压紧2-11.3.SLDASM-1": {
+    "11.25-整车-CRBT305A-交叉滚子轴承-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心148",
-        "重合105",
-        "相切6",
-        "相切7",
-        "LimitDistance1"
-      ],
-      "scope": "belt tension adjustment locked; pulley internal spin excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-同步带压紧3-11.3.SLDASM-1": {
+    "dm_4340__3d20240822_1(2)(1).stp-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-肘部轴承内压板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-肘部电机安装件.SLDASM-1": {
       "link": 3,
-      "previous_link": 4,
       "evidence": [
-        "同心148",
-        "重合105",
-        "相切6",
-        "相切7",
-        "LimitDistance1"
-      ],
-      "scope": "belt tension adjustment locked; pulley internal spin excluded"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-轴承外压紧-11.3.SLDASM-1": {
+    "11.25-整车-6x6x40-2": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "DM-J4310-2EC-V1.1_3d_20260228_1.stp-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-肘部轴承安装件.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-肘部电机屁股板.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-肘部轴承外压板.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-两头铣扁轴.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-法兰输出轴.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-小臂法兰连接轴.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-滑环转子固定.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-滑环定子固定.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j3-滑环定子固定.SLDASM-2": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j4-小臂内嵌连接件.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-轴系安装板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "dm_6220_3d_20241220_1.stp-1": {
       "link": 5,
-      "previous_link": 6,
       "evidence": [
-        "同心189",
-        "同心190",
-        "同心191"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-铝柱-m3x30-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j4-小臂碳方.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步轮1.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-轴系安装垫高板.SLDASM-3": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-电机安装板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-电机屁股罩.SLDASM-1": {
       "link": 5,
-      "previous_link": 6,
       "evidence": [
-        "重合186",
-        "同心247"
-      ],
-      "scope": "rigid support assignment"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     },
-    "27重装-j6-j6限位块1-11.3.SLDASM-1": {
+    "11.25-整车-27重装-j6-法兰轴1.SLDASM-1": {
+      "link": 5,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步轮2.SLDASM-1": {
+      "link": 5,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-轴系安装垫高板2.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "DM-J4310-2EC-V1.1_3d_20260228_1.stp-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "f6807zz.step-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰轴承内压板.SLDASM-1": {
+      "link": 5,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰轴承外压板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰输出轴.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步带压紧2.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步带压紧1.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-打印柱-3x13.5.SLDASM-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "f6807zz.step-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰轴2.SLDASM-1": {
+      "link": 5,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰轴承外压板2.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x80.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-走线安装板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-法兰轴承内压板2.SLDASM-1": {
+      "link": 5,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步涨紧轮.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-同步带压紧3.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x80.SLDASM-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-打印柱-3x13.5.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x55.SLDASM-4": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x55.SLDASM-3": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-轴承外圈安装.SLDASM-1": {
       "link": 6,
-      "previous_link": 5,
       "evidence": [
-        "同心186",
-        "同心187",
-        "同心193",
-        "同心194"
-      ],
-      "scope": "inner bearing collar follows q6 output; this stop block is bolted to that moving collar"
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-安装轴.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-轴承内圈压紧.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-小臂内嵌碳板.SLDASM-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x55.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j5-小臂内嵌碳板.SLDASM-1": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-输出板.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x55.SLDASM-2": {
+      "link": 4,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-j6限位块2.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-承重.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-dm_35073.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-j6限位块1.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-安装轴.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-轴承外压紧.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪座.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂加固碳板.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂限位3.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪限制件.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂限位1.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-导轨限位1.SLDASM-4": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x30.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂加固柱.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂加固碳板.SLDASM-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪限制件.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-肘部打印件外壳1.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂限位2.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂限位3.SLDASM-3": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j0-轴承内圈.SLDASM-1": {
+      "link": 1,
+      "evidence": [
+        "yaw output carrier, concentric/bolt mates 274-283"
+      ]
+    },
+    "11.25-整车-27重装-j0-轴承内圈压紧.SLDASM-1": {
+      "link": 1,
+      "evidence": [
+        "yaw output carrier, concentric/bolt mates 274-283"
+      ]
+    },
+    "11.25-整车-61809-45-58-7-1": {
+      "link": 0,
+      "evidence": [
+        "yaw support bearing lumped to stationary chassis; internal rings not split"
+      ]
+    },
+    "11.25-整车-27重装-j0-轴承内圈垫片.SLDASM-1": {
+      "link": 1,
+      "evidence": [
+        "yaw output carrier, concentric/bolt mates 274-283"
+      ]
+    },
+    "11.25-整车-27重装-单排链轮08A-14-1": {
+      "link": 1,
+      "evidence": [
+        "yaw output carrier, concentric/bolt mates 274-283"
+      ]
+    },
+    "11.25-整车-6x6x40-4": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂过线法兰轴压板2.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂过线法兰轴压板.SLDASM-3": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x90.SLDASM-1": {
+      "link": 1,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-轴承46x58x5.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-MGN12导轨.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-6x6x40-5": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-dm_35073.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j6-输出板垫高.SLDASM-1": {
+      "link": 6,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j1-大臂过线法兰轴压板.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "61809-2rs1.step-2": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-同步带轮1.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-同步带轮1压板.SLDASM-1": {
+      "link": 2,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j2-同步带轮2.SLDASM-1": {
+      "link": 3,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-铝柱-m3x90.SLDASM-2": {
+      "link": 1,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪底板.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-凯元齿条L113W10M1.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-导轨限位1.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-直齿M1X38.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-MGN12导轨.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-凯元齿条L113W10M1.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪齿轮垫高件.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-夹爪座.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-导轨限位1.SLDASM-3": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-MGN12滑块.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-导轨限位1.SLDASM-1": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
+    },
+    "11.25-整车-27重装-j7-MGN12滑块.SLDASM-2": {
+      "link": 7,
+      "evidence": [
+        "transferred v0.2 rigid assignment; revalidated with 11.25 mates"
+      ]
     }
   },
   "mate_exclusions": {
-    "平行4": "Saved-pose alignment between elbow side and forearm; would lock intended q3 roll. Requires mechanism confirmation; not enforced in six-axis model.",
-    "平行13": "Saved-pose alignment between forearm and q4 motor support; would lock intended q4 pitch. Requires mechanism confirmation; not enforced in six-axis model.",
+    "平行4": "Saved-pose alignment between elbow side and forearm; would lock intended q3 roll. Requires mechanism confirmation; not enforced in seven-axis model.",
+    "平行13": "Saved-pose alignment between forearm and q4 motor support; would lock intended q4 pitch. Requires mechanism confirmation; not enforced in seven-axis model.",
     "同心93": "Slip-ring rotor-to-holder interface. Whole imported slip ring is lumped upstream; internal rotor is not separated."
   },
   "transmission_notes": [
@@ -295,7 +959,26 @@
       "reverse_in_SW": true,
       "status": "geometric coupling captured; external motor A mapping still requires hardware confirmation",
       "approximation": "shoulder remote pulley mass remains on shoulder carrier; pulley spin and reflected inertia omitted"
+    },
+    {
+      "joint": "joint_0",
+      "mechanism": "chain sprocket 08A-14",
+      "status": "driving sprocket/motor absent; ratio and reflected inertia unconfirmed"
     }
   ],
-  "hardware_calibrated": false
+  "hardware_calibrated": false,
+  "missing_components": [
+    "j0 DM4340 stator/rotor, driving sprocket/chain if absent from CAD"
+  ],
+  "approximations": [
+    "all imported actuator subassemblies lumped as rigid support-side bodies",
+    "yaw bearing whole mass lumped stationary",
+    "gripper opening fixed at saved pose",
+    "no fictitious mass added for absent yaw actuator"
+  ],
+  "mechanism_constraint_status": {
+    "parallel4_parallel13": "UNCONFIRMED_PHYSICAL_PURPOSE",
+    "seven_axis_basis": "explicit user specification; saved CAD mate locks not silently treated as physically invalid",
+    "audit": "../arm_core/reports/mechanism_audit.json"
+  }
 }

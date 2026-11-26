@@ -1,0 +1,14 @@
+{
+  "tools/arm_core/src/arm_model.c": "34cc51bc0e42950f9715d01c10afa45b29ade18fe2fe3398f38cdd82d22323c4",
+  "tools/arm_core/src/arm_kinematics.c": "285248c82a21f714364b235bf74dab59d98e76709306b38c37e148a8f6878b25",
+  "tools/arm_core/src/arm_dynamics.c": "1630a437d757eccc4a6aaceff45eedfdf2e4932250878390a0b71c9ec6a93231",
+  "tools/arm_core/src/arm_collision.c": "0ba7c38f6c9fbeb8e39619d53347442b2790ded36c9c486e39d098285946f4b5",
+  "tools/arm_core/src/arm_math.c": "a040cdb36959dd3cf8938ed076c2f0374f6cb4ca5d9d0f8cb4abd135d7e74e89",
+  "tools/arm_core/src/arm_validate.c": "bde8a79e31ea46ffaa196e2446abd1a4538df57b828dd7819beb59674344ce75",
+  "tools/arm_core/src/arm_io.c": "747f0bd026007e7fa23c3a5c736abc3817231078553ef8da87cf7904e21884ad",
+  "tools/arm_core/config/standard_dh.csv": "5d1615d42aad4cf8f578843a01ea2b9d260304fbe4dc4737956ae6cd3f76affb",
+  "tools/arm_core/config/dh_reference.json": "5c6279d5cf07a93e7db7c0ae1e148e2931a6ffb59e90ae61d52f27f02e360e50",
+  "tools/arm_core/sim/scene.xml": "f107c9c8210c252c565f0411c97fbd54a197fc6f155387edb3aa49194755f13d",
+  "tools/arm_core_v0.5_ideal_kinematics.zip": "0d4a1737e51539c2303879547360e970f16f3ce98e6eb96d17988d95c91b2201",
+  "CMakeLists.txt": "778323eb8534db218a26a693d35516d5304e5b44e83ac3290d1d9e6670702d56"
+}

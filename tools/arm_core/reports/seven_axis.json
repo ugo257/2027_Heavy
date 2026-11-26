@@ -1,0 +1,30 @@
+{
+  "incremental_line": {
+    "step_calls": 132,
+    "passed": true,
+    "position_mm": 0.29440017277488023,
+    "orientation_deg": 0.09288950528321,
+    "settled_s": 2.652
+  },
+  "joint_count": 7,
+  "yaw_rigid_rotation_cases": 100,
+  "max_yaw_position_error_m": 6.793715445763127e-08,
+  "max_vertical_yaw_gravity_Nm": 0.0,
+  "explicit_configuration_closed_loop": [
+    {
+      "yaw_goal_rad": 0.5,
+      "planned_duration_s": 1.7839939594268799,
+      "settled_s": 2.2840000000000003,
+      "max_joint_error_rad": 0.0016526940414424306,
+      "passed": true
+    },
+    {
+      "yaw_goal_rad": -0.5,
+      "planned_duration_s": 1.7839939594268799,
+      "settled_s": 2.31,
+      "max_joint_error_rad": 0.0014850797161486656,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

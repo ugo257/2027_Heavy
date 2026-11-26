@@ -1,0 +1,444 @@
+{
+  "no_model_or_controller_changes": true,
+  "closed_loop_failures": [
+    {
+      "case": "cross_016",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.033571522305822735,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.27757684399067784,
+      "orientation_deg": 0.03761349241377752
+    },
+    {
+      "case": "cross_042",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03109472956560756,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.21425156172454504,
+      "orientation_deg": 0.07162654757520685
+    },
+    {
+      "case": "cross_070",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03432735770196592,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.3839964877942389,
+      "orientation_deg": 0.050269655836906346
+    },
+    {
+      "case": "cross_080",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03217076785049395,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.10496476284037623,
+      "orientation_deg": 0.027358226454730652
+    },
+    {
+      "case": "cross_100",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.04017501832810093,
+      "decoded_speed_peak_last_2s": 0.05128288269042969,
+      "position_mm": 0.3990011533976167,
+      "orientation_deg": 0.07191346798701143
+    },
+    {
+      "case": "cross_102",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02713115883527447,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.3184828376650584,
+      "orientation_deg": 0.028130479425079877
+    },
+    {
+      "case": "zero_016",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.04571832445634609,
+      "decoded_speed_peak_last_2s": 0.05128288269042969,
+      "position_mm": 0.2374760634182026,
+      "orientation_deg": 0.05567649883687829
+    },
+    {
+      "case": "zero_026",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03416800992055542,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.15134548246691473,
+      "orientation_deg": 0.06098764080732541
+    },
+    {
+      "case": "zero_036",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.027887692658889726,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.4841899496309442,
+      "orientation_deg": 0.10807440130521488
+    },
+    {
+      "case": "zero_038",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02456629595659487,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.2590795505519855,
+      "orientation_deg": 0.030080733653902753
+    },
+    {
+      "case": "zero_054",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.029366864857947827,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.47772140900326904,
+      "orientation_deg": 0.09074956096374968
+    },
+    {
+      "case": "zero_056",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03023799667400755,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.2086313043438605,
+      "orientation_deg": 0.03404780158285086
+    },
+    {
+      "case": "zero_080",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03551782453016614,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.46639620446858404,
+      "orientation_deg": 0.059899316720540954
+    },
+    {
+      "case": "zero_116",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02473600843733616,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.24858688435380238,
+      "orientation_deg": 0.06204399180577923
+    },
+    {
+      "case": "zero_168",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02790297509658849,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.3351431344058776,
+      "orientation_deg": 0.04670601500898294
+    },
+    {
+      "case": "zero_216",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03456344924659831,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.2069040524950923,
+      "orientation_deg": 0.07123967095086241
+    },
+    {
+      "case": "zero_226",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02701008734498957,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.3742474322861406,
+      "orientation_deg": 0.04668229325154707
+    },
+    {
+      "case": "zero_236",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.027715601745061793,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.5086563782346306,
+      "orientation_deg": 0.07968091428178446
+    },
+    {
+      "case": "zero_260",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.030491027740914473,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.07207584094625656,
+      "orientation_deg": 0.04267485321571083
+    },
+    {
+      "case": "zero_292",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.0268759507692786,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.3806274373696531,
+      "orientation_deg": 0.07221793556383319
+    },
+    {
+      "case": "zero_294",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03351376845156656,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.1817425038996961,
+      "orientation_deg": 0.08664131106760262
+    },
+    {
+      "case": "zero_304",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.035795749472343395,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.11648622469129546,
+      "orientation_deg": 0.038374069373147336
+    },
+    {
+      "case": "zero_322",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.041387702364712425,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.28145288031178917,
+      "orientation_deg": 0.06633517844736936
+    },
+    {
+      "case": "zero_324",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.025331741771808892,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.07022790423714269,
+      "orientation_deg": 0.006133767619948534
+    },
+    {
+      "case": "zero_332",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03267866655405146,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.09342280546701646,
+      "orientation_deg": 0.042106846226814224
+    },
+    {
+      "case": "zero_350",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03313742153314031,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.1574453509949531,
+      "orientation_deg": 0.04111862956370009
+    },
+    {
+      "case": "zero_390",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03632898812188592,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.1684770313235252,
+      "orientation_deg": 0.041138352732786244
+    },
+    {
+      "case": "zero_404",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.024623794667619457,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.6312353638795352,
+      "orientation_deg": 0.05674185166010491
+    },
+    {
+      "case": "zero_428",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03927310267089909,
+      "decoded_speed_peak_last_2s": 0.05128288269042969,
+      "position_mm": 0.20587662205870697,
+      "orientation_deg": 0.031515993492393306
+    },
+    {
+      "case": "zero_442",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03937775192977538,
+      "decoded_speed_peak_last_2s": 0.05128288269042969,
+      "position_mm": 0.17313850939796877,
+      "orientation_deg": 0.07028746599913671
+    },
+    {
+      "case": "zero_454",
+      "category": "true_low_speed_oscillation",
+      "true_speed_peak_last_2s": 0.03786038152793324,
+      "decoded_speed_peak_last_2s": 0.05128288269042969,
+      "position_mm": 0.3960639040099465,
+      "orientation_deg": 0.06591307609564699
+    },
+    {
+      "case": "zero_492",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.02976165273296559,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.2086388761266919,
+      "orientation_deg": 0.08458443001817428
+    },
+    {
+      "case": "zero_508",
+      "category": "decoded_speed_threshold",
+      "true_speed_peak_last_2s": 0.026486521588439275,
+      "decoded_speed_peak_last_2s": 0.03663063049316406,
+      "position_mm": 0.11132104700571983,
+      "orientation_deg": 0.03277079406759557
+    }
+  ],
+  "closed_loop_categories": {
+    "true_low_speed_oscillation": 20,
+    "decoded_speed_threshold": 13
+  },
+  "dense_collision_rejections": [
+    {
+      "case": "zero_222",
+      "time_s": 3.1643751710653305,
+      "q": [
+        0.23438748717308044,
+        -0.004504349548369646,
+        -0.26340657472610474,
+        1.437015175819397,
+        -1.0308839082717896,
+        0.7879116535186768,
+        -0.2054741382598877
+      ],
+      "zero_margin_collision": "OK",
+      "mujoco_negative_contacts": []
+    },
+    {
+      "case": "zero_469",
+      "time_s": 4.744386959820986,
+      "q": [
+        1.1033453941345215,
+        0.1349748969078064,
+        0.45731887221336365,
+        -0.04177507758140564,
+        -0.7764473557472229,
+        0.295184850692749,
+        0.89457768201828
+      ],
+      "zero_margin_collision": "OK",
+      "mujoco_negative_contacts": []
+    }
+  ],
+  "planning_rejections_reproduced": [
+    {
+      "case": "cross_064",
+      "result": "COLLISION",
+      "stats": {
+        "work_used": 162160,
+        "edge_checks": 2559,
+        "rejected_edges": 493,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 0
+      },
+      "plan_count": 3,
+      "path_joint_knots": [
+        [
+          1.3451650142669678,
+          1.169356107711792,
+          -0.0709402933716774,
+          2.3246235847473145,
+          -0.9671071767807007,
+          -0.9283382296562195,
+          -1.2907909154891968
+        ],
+        [
+          1.1193617582321167,
+          0.36230191588401794,
+          0.041441552340984344,
+          1.632051706314087,
+          -0.9685333967208862,
+          -0.28633812069892883,
+          -0.30879032611846924
+        ],
+        [
+          1.3000729084014893,
+          -0.16406764090061188,
+          1.057469367980957,
+          2.088103771209717,
+          -1.0429283380508423,
+          -1.1799733638763428,
+          0.23242706060409546
+        ]
+      ],
+      "duration_s": 3.2304415702819824,
+      "segment_end_s": [
+        1.6034650802612305,
+        3.2304415702819824
+      ]
+    },
+    {
+      "case": "zero_007",
+      "result": "COLLISION",
+      "stats": {
+        "work_used": 1622,
+        "edge_checks": 2,
+        "rejected_edges": 1,
+        "phase": 6,
+        "ik_solutions": 8,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 0
+      },
+      "plan_count": 2,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5731090903282166,
+          -0.6046156287193298,
+          0.9620869159698486,
+          0.6255027055740356,
+          -0.9198408722877502,
+          0.3649319112300873,
+          1.4620752334594727
+        ]
+      ],
+      "duration_s": 2.264470338821411,
+      "segment_end_s": [
+        2.264470338821411
+      ]
+    },
+    {
+      "case": "zero_231",
+      "result": "COLLISION",
+      "stats": {
+        "work_used": 193437,
+        "edge_checks": 3470,
+        "rejected_edges": 1202,
+        "phase": 6,
+        "ik_solutions": 6,
+        "ik_success": 1,
+        "path_found": 1,
+        "trajectory_feasible": 0
+      },
+      "plan_count": 3,
+      "path_joint_knots": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.7726657390594482,
+          0.9808024168014526,
+          0.4916263520717621,
+          0.7323524951934814,
+          -0.45027393102645874,
+          -0.09125591814517975,
+          1.2069913148880005
+        ],
+        [
+          -0.9785223603248596,
+          0.5700319409370422,
+          -0.01251788716763258,
+          0.18161402642726898,
+          -0.04773760586977005,
+          0.8271452784538269,
+          1.2662407159805298
+        ]
+      ],
+      "duration_s": 3.334493637084961,
+      "segment_end_s": [
+        2.0012307167053223,
+        3.334493637084961
+      ]
+    }
+  ]
+}

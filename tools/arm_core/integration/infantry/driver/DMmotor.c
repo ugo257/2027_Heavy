@@ -244,10 +244,12 @@ void DMMotorSetRef(DMMotorInstance *motor, float ref)
 void DMMotorControl(void)
 {
     uint32_t now = (uint32_t)DWT_GetTimeline_us();
-    for (size_t i=0; i<idm; ++i) {
+    static uint8_t cursor;
+    for (size_t offset=0; offset<idm; ++offset) {
+        size_t i=(cursor+offset)%idm;
         DMMotorInstance *motor = dmmotor_instance[i];
         if ((uint32_t)(now-motor->last_send_us) < motor->send_period_us) continue;
-        motor->last_send_us = now;
+
         if (motor->enable_requested &&
             (uint32_t)(now-motor->last_command_us) > motor->command_timeout_us) {
             motor->fault_latched = 1u;
@@ -269,18 +271,23 @@ void DMMotorControl(void)
             } else if (motor->ctrl.mode == ANGLE_LOOP_CONTRO) pos_ctrl(motor);
             else mit_ctrl(motor);
         }
-        /* Zero blocking budget; app must inspect failed transmission latch. */
-        if (!CANTransmit(motor->motor_can_instance,0)) {
-            motor->fault_latched=1u; DMMotorDisable1(motor);
-        }
+        uint8_t sent=CANTransmitTry(motor->motor_can_instance);
+        if (sent==1u) {
+            motor->last_send_us=now;motor->tx_pending=0u;motor->tx_pending_since_us=0u;
+        } else if (sent==2u) {
+            if (!motor->tx_pending) {motor->tx_pending=1u;motor->tx_pending_since_us=now;}
+            else if ((uint32_t)(now-motor->tx_pending_since_us)>=3000u) {motor->fault_latched=1u;DMMotorDisable1(motor);}
+        } else {motor->fault_latched=1u;DMMotorDisable1(motor);}
+
     }
+    if(idm)cursor=(uint8_t)((cursor+1u)%idm);
 }
 
 uint8_t DMMotorResetFault(DMMotorInstance *motor)
 {
     if (!motor || !motor->feedback_valid || motor->measure.state > 1 ||
         (uint32_t)((uint32_t)DWT_GetTimeline_us()-motor->last_rx_us) > 10000u) return 0u;
-    motor->fault_latched=0u;
+    motor->fault_latched=0u;motor->tx_pending=0u;motor->tx_pending_since_us=0u;
     return 1u;
 }
 

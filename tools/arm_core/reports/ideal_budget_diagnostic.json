@@ -1,0 +1,82 @@
+[
+  {
+    "case": "baseline_07",
+    "result": "OK",
+    "stats": {
+      "work_used": 514919,
+      "edge_checks": 1325,
+      "rejected_edges": 162,
+      "phase": 6,
+      "ik_solutions": 2,
+      "ik_success": 1,
+      "path_found": 1,
+      "trajectory_feasible": 1
+    },
+    "knots": 6,
+    "duration_s": 13.263978958129883
+  },
+  {
+    "case": "baseline_23",
+    "result": "OK",
+    "stats": {
+      "work_used": 604070,
+      "edge_checks": 1354,
+      "rejected_edges": 110,
+      "phase": 6,
+      "ik_solutions": 1,
+      "ik_success": 1,
+      "path_found": 1,
+      "trajectory_feasible": 1
+    },
+    "knots": 5,
+    "duration_s": 11.23598861694336
+  },
+  {
+    "case": "fixed_121",
+    "result": "OK",
+    "stats": {
+      "work_used": 641386,
+      "edge_checks": 1702,
+      "rejected_edges": 322,
+      "phase": 6,
+      "ik_solutions": 1,
+      "ik_success": 1,
+      "path_found": 1,
+      "trajectory_feasible": 1
+    },
+    "knots": 5,
+    "duration_s": 9.054910659790039
+  },
+  {
+    "case": "fixed_126",
+    "result": "OK",
+    "stats": {
+      "work_used": 512729,
+      "edge_checks": 2240,
+      "rejected_edges": 301,
+      "phase": 6,
+      "ik_solutions": 2,
+      "ik_success": 1,
+      "path_found": 1,
+      "trajectory_feasible": 1
+    },
+    "knots": 3,
+    "duration_s": 6.389037609100342
+  },
+  {
+    "case": "zero_475",
+    "result": "OK",
+    "stats": {
+      "work_used": 594590,
+      "edge_checks": 1332,
+      "rejected_edges": 440,
+      "phase": 6,
+      "ik_solutions": 1,
+      "ik_success": 1,
+      "path_found": 1,
+      "trajectory_feasible": 1
+    },
+    "knots": 6,
+    "duration_s": 12.223254203796387
+  }
+]

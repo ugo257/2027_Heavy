@@ -25,17 +25,24 @@ void arm_rotation_error(const float D[9],const float A[9],float e[3]){
     arm_quat(R,q);float n=sqrtf(q[1]*q[1]+q[2]*q[2]+q[3]*q[3]);
     float k=n>1e-7f?2*atan2f(n,q[0])/n:2;for(int i=0;i<3;i++)e[i]=k*q[i+1];
 }
-int arm_solve6(float A[36],float b[6]){
-    for(int k=0;k<6;k++){int p=k;for(int i=k+1;i<6;i++)if(fabsf(A[i*6+k])>fabsf(A[p*6+k]))p=i;
-        if(fabsf(A[p*6+k])<1e-12f)return 0;
-        if(p!=k){for(int j=k;j<6;j++){float t=A[k*6+j];A[k*6+j]=A[p*6+j];A[p*6+j]=t;}float t=b[k];b[k]=b[p];b[p]=t;}
-        for(int i=k+1;i<6;i++){float f=A[i*6+k]/A[k*6+k];for(int j=k+1;j<6;j++)A[i*6+j]-=f*A[k*6+j];b[i]-=f*b[k];}
+int arm_solve_n(float *A,float *b,int n){
+    if(!A||!b||n<1||n>7)return 0;
+    for(int k=0;k<n;k++){int p=k;for(int i=k+1;i<n;i++)if(fabsf(A[i*n+k])>fabsf(A[p*n+k]))p=i;
+        if(fabsf(A[p*n+k])<1e-12f)return 0;
+        if(p!=k){for(int j=k;j<n;j++){float t=A[k*n+j];A[k*n+j]=A[p*n+j];A[p*n+j]=t;}float t=b[k];b[k]=b[p];b[p]=t;}
+        for(int i=k+1;i<n;i++){float f=A[i*n+k]/A[k*n+k];for(int j=k+1;j<n;j++)A[i*n+j]-=f*A[k*n+j];b[i]-=f*b[k];}
     }
-    for(int i=5;i>=0;i--){for(int j=i+1;j<6;j++)b[i]-=A[i*6+j]*b[j];b[i]/=A[i*6+i];}return finitev(b,6);
+    for(int i=n-1;i>=0;i--){for(int j=i+1;j<n;j++)b[i]-=A[i*n+j]*b[j];b[i]/=A[i*n+i];}return finitev(b,n);
 }
-float arm_sigma(float J[36],float scale){
-    float A[36]={0};for(int i=0;i<6;i++)for(int j=0;j<6;j++)for(int k=0;k<6;k++)A[i*6+j]+=J[k*6+i]*J[k*6+j]*(k<3?1:scale*scale);
-    for(int sweep=0;sweep<40;sweep++){float max=0;int p=0,q=1;
+int arm_solve6(float A[36],float b[6]){return arm_solve_n(A,b,6);}
+float arm_sigma(float J[ARM_JAC_SIZE],float scale){
+    /* Six task singular values: a 6x7 Jacobian has a null space by design.
+     * J^T J would contain an unavoidable seventh zero eigenvalue. */
+    float A[36]={0};for(int i=0;i<6;i++)for(int j=0;j<6;j++){
+        for(int k=0;k<ARM_N;k++)A[i*6+j]+=J[i*ARM_N+k]*J[j*ARM_N+k];
+        A[i*6+j]*=(i<3?1:scale)*(j<3?1:scale);
+    }
+    for(int sweep=0;sweep<80;sweep++){float max=0;int p=0,q=1;
         for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)if(fabsf(A[i*6+j])>max){max=fabsf(A[i*6+j]);p=i;q=j;}
         if(max<1e-10f)break;
         float phi=.5f*atan2f(2*A[p*6+q],A[q*6+q]-A[p*6+p]),c=cosf(phi),s=sinf(phi);
@@ -45,6 +52,7 @@ float arm_sigma(float J[36],float scale){
     }
     float v=A[0];for(int i=1;i<6;i++)v=fminf(v,A[i*6+i]);return sqrtf(fmaxf(v,0));
 }
+uint32_t arm_joint_count(void){return ARM_N;}
 void arm_pose_lerp(const ArmPose*a,const ArmPose*b,float s,ArmPose*out){
     float A[9],B[9],qa[4],qb[4];arm_pose_rotation(a,A);arm_pose_rotation(b,B);arm_quat(A,qa);arm_quat(B,qb);
     float d=0;for(int i=0;i<4;i++)d+=qa[i]*qb[i];if(d<0){d=-d;for(int i=0;i<4;i++)qb[i]=-qb[i];}

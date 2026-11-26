@@ -39,7 +39,7 @@ def main():
     assert cad['source_sha256']==cfg['source_sha256']==definition['source_sha256']
     groups={c['component']:c['rigid_link'] for c in cfg['components']}
     for n,x in definition['body_overrides'].items():assert groups[n]==x['link'],('stale export',n)
-    excludes=definition['mate_exclusions'];zero=motions(cfg,np.zeros(6));checked=[];not_evaluated=[]
+    excludes=definition['mate_exclusions'];zero=motions(cfg,np.zeros(len(cfg['joints'])));checked=[];not_evaluated=[]
     for m in cad['mates']:
         r=residual(m,zero,groups)
         if m['name'] in excludes:not_evaluated.append({'mate':m['name'],'reason':excludes[m['name']]})
@@ -48,10 +48,10 @@ def main():
             assert r[0]<1e-5 and r[1]<1e-4,(m['name'],'zero',r)
             checked.append(m)
     tests=[]
-    for i in range(6):
+    for i in range(len(cfg['joints'])):
         for sign in [-1,1]:
-            q=np.zeros(6);q[i]=sign*np.deg2rad(10);tests.append(q)
-    tests.extend(np.random.default_rng(614).uniform(-.7,.7,(64,6)))
+            q=np.zeros(len(cfg['joints']));q[i]=sign*np.deg2rad(10);tests.append(q)
+    tests.extend(np.random.default_rng(614).uniform(-.7,.7,(64,len(cfg['joints']))))
     failures=[]
     for k,q in enumerate(tests):
         H=motions(cfg,q)

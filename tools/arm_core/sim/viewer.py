@@ -6,13 +6,21 @@ import mujoco
 from mujoco import viewer
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
 from arm import *
+from planner import Planner
 from motor_io import MotorIO
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--line',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--line',action='store_true');ap.add_argument('--case',type=int,default=0,help='1..31: frozen distant TCP target');args=ap.parse_args()
     a=Arm();m=mujoco.MjModel.from_xml_path(str(ROOT/'sim/scene.xml'));d=mujoco.MjData(m)
-    io=MotorIO(a);s=State(arr(np.zeros(6)),arr(np.zeros(6)),0,1,0,0);io.feedback(np.zeros(6),np.zeros(6),s);controller=Controller();output=Output();plan=Plan()
+    io=MotorIO(a);s=State(arr(np.zeros(N)),arr(np.zeros(N)),0,1,0,0);io.feedback(np.zeros(N),np.zeros(N),s);controller=Controller();output=Output();plan=Plan()
     assert a.call('arm_control_init',controller,s)==0
-    target=a.fk([.12,-.1,.08,.1,.12,-.08]);r=a.call('arm_plan_line' if args.line else 'arm_plan_joint',s.q,target,plan)
+    io.configure_controller(controller)
+    if args.case:
+        import json
+        goal=json.loads((ROOT/'tests/data/acceptance_v03.json').read_text())['zero_to_32'][args.case]
+    else:goal=[.10,.12,-.1,.08,.1,.12,-.08]
+    target=a.fk(goal)
+    planner=Planner(a);r,calls=planner.solve(np.zeros(N),target,plan,io.map,line=args.line)
+    print('C planner:',a.error(r),'step calls:',calls,'duration:',plan.duration)
     if r:raise RuntimeError(a.error(r))
     r=io.validate_plan(plan)
     if r:raise RuntimeError(a.error(r))

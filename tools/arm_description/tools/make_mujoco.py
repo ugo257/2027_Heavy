@@ -43,7 +43,7 @@ def main():
     E.SubElement(tip,'site',name='tool_site',size='0.006',rgba='0.95 0.2 0.15 1')
     E.SubElement(bodies['tcp'],'site',name='tcp',size='0.006',rgba='0.2 0.9 0.15 1')
     actuators=E.SubElement(root,'actuator')
-    for i in range(1,7):E.SubElement(actuators,'motor',name=f'torque_{i}',joint=f'joint_{i}',gear='1',ctrllimited='false',forcelimited='false')
+    for i,j in enumerate(cfg['joints']):E.SubElement(actuators,'motor',name=f'torque_{i}',joint=j['name'],gear='1',ctrllimited='false',forcelimited='false')
     root.append(E.Comment('No hardware torque/velocity/position limits, damping, friction or rotor inertia identified. Contacts disabled.'))
     E.indent(root,space='  ');E.ElementTree(root).write(out,encoding='utf-8',xml_declaration=True)
     m=mujoco.MjModel.from_xml_path(str(out));print('MUJOCO',mujoco.__version__,'nq',m.nq,'nv',m.nv,'actuators',m.nu,'meshes',m.nmesh)

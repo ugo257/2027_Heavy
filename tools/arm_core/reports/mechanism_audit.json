@@ -1,0 +1,32 @@
+{
+  "source_sha256": "8677efc488846eb6e472de596f80cb661209a2ac6464d26503ea6e73b7ecd935",
+  "mates": [
+    {
+      "mate": "平行4",
+      "active": true,
+      "native_error": 0,
+      "components": [
+        "11.25-整车-27重装-j2-肘部侧板1.SLDASM-1",
+        "11.25-整车-27重装-j4-小臂碳方.SLDASM-1"
+      ],
+      "affected_joint": 3,
+      "angle_when_joint_rotates_10deg": 10.0,
+      "status": "active CAD orientation lock; physical purpose not inferable from this assembly alone"
+    },
+    {
+      "mate": "平行13",
+      "active": true,
+      "native_error": 0,
+      "components": [
+        "11.25-整车-27重装-j4-小臂碳方.SLDASM-1",
+        "11.25-整车-27重装-j6-电机屁股罩.SLDASM-1"
+      ],
+      "affected_joint": 4,
+      "angle_when_joint_rotates_10deg": 9.99999999999996,
+      "status": "active CAD orientation lock; physical purpose not inferable from this assembly alone"
+    }
+  ],
+  "joint4_joint6_axis_distance_m": 0.10050000000000076,
+  "spherical_wrist_assumption_valid": false,
+  "development_basis": "User explicitly specifies seven physical pose joints. CAD locking mates remain unresolved; CAD is not edited. Hardware calibration flag remains false."
+}

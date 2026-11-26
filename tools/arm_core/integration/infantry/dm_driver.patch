@@ -9,21 +9,26 @@
  
  #define Infantry_PMAX 3.141593f
  #define Infantry_VMAX 30.0f
-@@ -65,6 +65,11 @@
+@@ -65,6 +65,13 @@
      float dt;               // 两次反馈间隔
      uint8_t online;         // 最近一次反馈是否处于正常控制状态
      uint8_t protocol_disable; // 协议失能锁存: 持续发送 FF..FD, 防止自动重使能
 +    uint8_t feedback_valid, unwrap_initialized, fault_latched, enable_requested;
 +    uint32_t last_rx_us, last_command_us, last_send_us;
 +    uint32_t send_period_us, command_timeout_us;
++    uint32_t tx_pending_since_us;
++    uint8_t tx_pending;
 +    float feedback_wrap_period; /* 0=no unwrap; must be explicitly configured */
 +
  } DMMotorInstance;
  
  // 电机回传信息结构体
-@@ -77,6 +82,7 @@
+@@ -76,7 +83,10 @@
+  * @return DMMotorInstance* 返回实例指针
   */
  DMMotorInstance *DMMotorInit(Motor_Init_Config_s *config);
++/* Requires paired BSP overlay: 1=queued, 2=mailbox busy, 0=hard error. */
++uint8_t CANTransmitTry(CANInstance *instance);
  void DMMotorControl();
 +uint8_t DMMotorResetFault(DMMotorInstance *motor);
  // Deprecated compatibility API: direct torque alias, not a PID reference.
@@ -126,7 +131,7 @@
      };
      motor->daemon = DaemonRegister(&daemon_config);
      motor->stop_flag = MOTOR_STOP;
-@@ -233,63 +241,47 @@
+@@ -233,63 +241,54 @@
   *          ctrl.pos_set/ctrl.vel_set；本函数只处理在线检测、停机清零、
   *          报文组包和 CAN 发送。
   */
@@ -141,10 +146,12 @@
 +void DMMotorControl(void)
 +{
 +    uint32_t now = (uint32_t)DWT_GetTimeline_us();
-+    for (size_t i=0; i<idm; ++i) {
++    static uint8_t cursor;
++    for (size_t offset=0; offset<idm; ++offset) {
++        size_t i=(cursor+offset)%idm;
 +        DMMotorInstance *motor = dmmotor_instance[i];
 +        if ((uint32_t)(now-motor->last_send_us) < motor->send_period_us) continue;
-+        motor->last_send_us = now;
++
 +        if (motor->enable_requested &&
 +            (uint32_t)(now-motor->last_command_us) > motor->command_timeout_us) {
 +            motor->fault_latched = 1u;
@@ -183,10 +190,7 @@
 -            DMMotorEnableMode(motor);
 -            CANTransmit(motor->motor_can_instance, 2);
 -            continue;
-+        /* Zero blocking budget; app must inspect failed transmission latch. */
-+        if (!CANTransmit(motor->motor_can_instance,0)) {
-+            motor->fault_latched=1u; DMMotorDisable1(motor);
-         }
+-        }
 -
 -        // 停止时保留通信，但控制量清零，避免重新使能瞬间出现残留输出。
 -        if (motor->stop_flag == MOTOR_STOP) {
@@ -216,19 +220,28 @@
 -        }
 -        CANTransmit(motor->motor_can_instance, 2);
 -    }
++        uint8_t sent=CANTransmitTry(motor->motor_can_instance);
++        if (sent==1u) {
++            motor->last_send_us=now;motor->tx_pending=0u;motor->tx_pending_since_us=0u;
++        } else if (sent==2u) {
++            if (!motor->tx_pending) {motor->tx_pending=1u;motor->tx_pending_since_us=now;}
++            else if ((uint32_t)(now-motor->tx_pending_since_us)>=3000u) {motor->fault_latched=1u;DMMotorDisable1(motor);}
++        } else {motor->fault_latched=1u;DMMotorDisable1(motor);}
++
 +    }
++    if(idm)cursor=(uint8_t)((cursor+1u)%idm);
 +}
 +
 +uint8_t DMMotorResetFault(DMMotorInstance *motor)
 +{
 +    if (!motor || !motor->feedback_valid || motor->measure.state > 1 ||
 +        (uint32_t)((uint32_t)DWT_GetTimeline_us()-motor->last_rx_us) > 10000u) return 0u;
-+    motor->fault_latched=0u;
++    motor->fault_latched=0u;motor->tx_pending=0u;motor->tx_pending_since_us=0u;
 +    return 1u;
  }
  
  /**
-@@ -375,6 +367,7 @@
+@@ -375,6 +374,7 @@
  // 异常检测
  void DMMotorErrorDetection(DMMotorInstance *motor)
  {
@@ -236,7 +249,7 @@
  }
  
  // DM电机软重启
-@@ -403,6 +396,8 @@
+@@ -403,6 +403,8 @@
      if (motor == NULL) {
          return;
      }
@@ -245,7 +258,7 @@
      motor->protocol_disable = 0u;
      motor->stop_flag = MOTOR_ENABLED;
  }
-@@ -418,6 +413,7 @@
+@@ -418,6 +420,7 @@
      motor->ctrl.kp_set  = 0.0f;
      motor->ctrl.kd_set  = 0.0f;
      motor->protocol_disable = 1u;
@@ -253,7 +266,7 @@
      motor->stop_flag = MOTOR_STOP;
  }
  
-@@ -426,6 +422,8 @@
+@@ -426,6 +429,8 @@
      if (motor == NULL) {
          return;
      }
@@ -262,7 +275,7 @@
      DMMotorEnsureProtocolRange(motor);
      motor->ctrl.pos_set = 0.0f;
      motor->ctrl.vel_set = 0.0f;
-@@ -445,6 +443,7 @@
+@@ -445,6 +450,7 @@
          return;
      }
      DMMotorEnsureProtocolRange(motor);
@@ -270,3 +283,60 @@
      motor->ctrl.pos_set = DMMotorLimit(pos, DMMotorAbs(motor->motor_settings.control_range.P_max));
      motor->ctrl.vel_set = DMMotorLimit(vel, DMMotorAbs(motor->motor_settings.control_range.V_max));
      motor->ctrl.kp_set  = DMMotorClampRange(kp, KP_MIN, KP_MAX);
+--- a/bsp/can/bsp_can.c
++++ b/bsp/can/bsp_can.c
+@@ -27,7 +27,7 @@
+  */
+ static void CANAddFilter(CANInstance *_instance)
+ {
+-    CAN_FilterTypeDef can_filter_conf;
++    CAN_FilterTypeDef can_filter_conf = {0};
+     static uint8_t can1_filter_idx = 0, can2_filter_idx = 14; // 0-13给can1用,14-27给can2用
+ 
+     can_filter_conf.FilterMode = CAN_FILTERMODE_IDLIST;                                                       // 使用id list模式,即只有将rxid添加到过滤器中才会接收到,其他报文会被过滤
+@@ -38,6 +38,10 @@
+     can_filter_conf.FilterBank = _instance->can_handle == &hcan1 ? (can1_filter_idx++) : (can2_filter_idx++); // 根据can_handle判断是CAN1还是CAN2,然后自增
+     can_filter_conf.FilterActivation = CAN_FILTER_ENABLE;                                                     // 启用过滤器
+ 
++    /* 16-bit list has four slots: repeat the intended STD data ID in all. */
++    can_filter_conf.FilterIdHigh = can_filter_conf.FilterIdLow;
++    can_filter_conf.FilterMaskIdHigh = can_filter_conf.FilterIdLow;
++    can_filter_conf.FilterMaskIdLow = can_filter_conf.FilterIdLow;
+     HAL_CAN_ConfigFilter(_instance->can_handle, &can_filter_conf);
+ }
+ 
+@@ -113,7 +117,7 @@
+     {
+         if (DWT_GetTimeline_ms() - dwt_start > timeout) // 超时
+         {
+-            LOGWARNING("[bsp_can] CAN MAILbox full! failed to add msg to mailbox. Cnt [%lu]. Current instance hcan[%d] tx_id:[0x%x]", busy_count, _instance->can_handle == &hcan1 ? 1 : 2, _instance->txconf.StdId);
++            LOGWARNING("[bsp_can] CAN MAILbox full! failed to add msg to mailbox. Cnt [%lu]. Current instance hcan[%d] tx_id:[0x%lx]", busy_count, _instance->can_handle == &hcan1 ? 1 : 2, _instance->txconf.StdId);
+             busy_count++;
+             //HAL_CAN_AbortTxRequest(_instance->can_handle,_instance->tx_mailbox);
+             return 0;
+@@ -123,12 +127,24 @@
+     // tx_mailbox会保存实际填入了这一帧消息的邮箱,但是知道是哪个邮箱发的似乎也没啥用
+     if (HAL_CAN_AddTxMessage(_instance->can_handle, &_instance->txconf, _instance->tx_buff, &_instance->tx_mailbox))
+     {
+-        LOGWARNING("[bsp_can] CAN bus BUS! cnt:%lu Current instance tx_id:[0x%x]", busy_count, _instance->txconf.StdId);
++        LOGWARNING("[bsp_can] CAN bus BUS! cnt:%lu Current instance tx_id:[0x%lx]", busy_count, _instance->txconf.StdId);
+         busy_count++;
+         //HAL_CAN_AbortTxRequest(_instance->can_handle,_instance->tx_mailbox);
+         return 0;
+     }
+     return 1; // 发送成功
++}
++
++/* Single-owner CAN send task. No polling or logging on normal backpressure.
++ * 1=accepted by mailbox, 2=busy/retry, 0=hard failure. Not bus ACK assurance. */
++uint8_t CANTransmitTry(CANInstance *instance)
++{
++    if (!instance || !instance->can_handle) return 0;
++    if (!HAL_CAN_GetTxMailboxesFreeLevel(instance->can_handle)) return 2;
++    HAL_StatusTypeDef result=HAL_CAN_AddTxMessage(instance->can_handle,&instance->txconf,instance->tx_buff,&instance->tx_mailbox);
++    if (result==HAL_OK) return 1;
++    if (result==HAL_BUSY || !HAL_CAN_GetTxMailboxesFreeLevel(instance->can_handle)) return 2;
++    return 0;
+ }
+ 
+ void CANSetDLC(CANInstance *_instance, uint8_t length)

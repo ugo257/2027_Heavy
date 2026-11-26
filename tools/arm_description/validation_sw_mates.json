@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "components": 140,
-  "native_mates": 406,
-  "checked_mates": 365,
-  "poses": 76,
+  "components": 143,
+  "native_mates": 421,
+  "checked_mates": 375,
+  "poses": 78,
   "failures": [],
   "not_evaluated": [
     {
@@ -132,7 +132,7 @@
     },
     {
       "mate": "平行4",
-      "reason": "Saved-pose alignment between elbow side and forearm; would lock intended q3 roll. Requires mechanism confirmation; not enforced in six-axis model."
+      "reason": "Saved-pose alignment between elbow side and forearm; would lock intended q3 roll. Requires mechanism confirmation; not enforced in seven-axis model."
     },
     {
       "mate": "宽度2",
@@ -148,7 +148,7 @@
     },
     {
       "mate": "平行13",
-      "reason": "Saved-pose alignment between forearm and q4 motor support; would lock intended q4 pitch. Requires mechanism confirmation; not enforced in six-axis model."
+      "reason": "Saved-pose alignment between forearm and q4 motor support; would lock intended q4 pitch. Requires mechanism confirmation; not enforced in seven-axis model."
     },
     {
       "mate": "宽度5",
@@ -167,10 +167,30 @@
       "reason": "suppressed / assembly-context entity / complex mate type"
     },
     {
+      "mate": "重合205",
+      "reason": "suppressed / assembly-context entity / complex mate type"
+    },
+    {
+      "mate": "重合206",
+      "reason": "suppressed / assembly-context entity / complex mate type"
+    },
+    {
       "mate": "宽度7",
+      "reason": "suppressed / assembly-context entity / complex mate type"
+    },
+    {
+      "mate": "重合207",
+      "reason": "suppressed / assembly-context entity / complex mate type"
+    },
+    {
+      "mate": "同心272",
+      "reason": "suppressed / assembly-context entity / complex mate type"
+    },
+    {
+      "mate": "同心273",
       "reason": "suppressed / assembly-context entity / complex mate type"
     }
   ],
   "native_SW_multi_pose_solve_performed": false,
-  "source_sha256": "332348cd9288b664edb56a6e83cf98533c90a5bd00c685372a520553c4f42ea7"
+  "source_sha256": "8677efc488846eb6e472de596f80cb661209a2ac6464d26503ea6e73b7ecd935"
 }

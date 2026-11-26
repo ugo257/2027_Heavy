@@ -1,0 +1,73 @@
+{
+  "survey": {
+    "LIMIT": 12093,
+    "OK": 39636,
+    "COLLISION": 79343
+  },
+  "selected_bounds_m": [
+    [
+      -0.6359071731567383,
+      -0.7504191398620605,
+      -0.00019893795251846313
+    ],
+    [
+      0.4386819899082184,
+      0.6174192428588867,
+      0.7477838397026062
+    ]
+  ],
+  "groups": {
+    "cross_region": {
+      "targets": 128,
+      "ik_success": 128,
+      "path_found": 128,
+      "trajectory_executable": 127,
+      "simulations_requested": 64,
+      "simulations_executed": 63,
+      "closed_loop_passed": 57,
+      "planner_results": {
+        "OK": 127,
+        "COLLISION": 1
+      },
+      "closed_loop_failures": {
+        "settle:hold_window_not_met": 6
+      }
+    },
+    "fixed_CAD_zero_orientation": {
+      "targets": 128,
+      "ik_success": 64,
+      "path_found": 64,
+      "trajectory_executable": 64,
+      "simulations_requested": 0,
+      "simulations_executed": 0,
+      "closed_loop_passed": 0,
+      "planner_results": {
+        "LOCAL_IK_FAILED": 64,
+        "OK": 64
+      },
+      "closed_loop_failures": {}
+    },
+    "from_zero": {
+      "targets": 512,
+      "ik_success": 512,
+      "path_found": 512,
+      "trajectory_executable": 508,
+      "simulations_requested": 256,
+      "simulations_executed": 255,
+      "closed_loop_passed": 228,
+      "planner_results": {
+        "OK": 510,
+        "COLLISION": 2
+      },
+      "closed_loop_failures": {
+        "settle:hold_window_not_met": 27
+      }
+    }
+  },
+  "all_failures_retained": true,
+  "complete": true,
+  "closed_loop_failure_categories": {
+    "true_low_speed_oscillation": 20,
+    "decoded_speed_threshold": 13
+  }
+}

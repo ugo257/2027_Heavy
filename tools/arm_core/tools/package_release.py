@@ -9,7 +9,7 @@ import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    archive=ROOT.parent/'arm_core_v0.2.zip'
+    archive=ROOT.parent/'arm_core_v0.5_ideal_kinematics.zip'
     files=[]
     for directory in [ROOT,ROOT.parent/'arm_description']:
         for p in sorted(directory.rglob('*')):

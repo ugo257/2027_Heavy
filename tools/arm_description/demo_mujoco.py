@@ -1,6 +1,6 @@
 """Preview the saved arm pose. --simulate runs model gravity compensation.
 
-Actuator ctrl entries are joint output torques in N.m, in joint_1..joint_6 order.
+Actuator ctrl entries are joint output torques in N.m, in joint_0..joint_6 order.
 This is a simulation interface; it is not an encoder/gear-ratio hardware driver.
 """
 from pathlib import Path

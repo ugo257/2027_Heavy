@@ -1,0 +1,25 @@
+{
+  "status": "UNVERIFIED",
+  "bitrate_bps": null,
+  "mode": "MIT pure torque. Packet Kp and Kd are zero.",
+  "calibration": "joint_per_shaft is signed joint rad per DM output shaft rad. For arm axes, shaft_zero_rad is measured at the 11.25 CAD pose. Set pose_calibrated after checking both.",
+  "columns": ["index", "joint", "planned_model", "bus", "control_id", "feedback_id", "send_period_us", "Pmax_rad", "Vmax_rad_s", "Tmax_Nm", "joint_per_shaft", "shaft_zero_rad", "shaft_wrap_rad", "pose_calibrated"],
+  "motors": [
+    [0, "j0", "DM4340", null, null, null, null, null, null, null, null, null, null, false],
+    [1, "j1", "DM6248P", null, null, null, null, null, null, null, null, null, null, false],
+    [2, "j2", "DM4340", null, null, null, null, null, null, null, null, null, null, false],
+    [3, "j3", "DM4310", null, null, null, null, null, null, null, null, null, null, false],
+    [4, "j4", "DM4310", null, null, null, null, null, null, null, null, null, null, false],
+    [5, "j5", "DM6220", null, null, null, null, null, null, null, null, null, null, false],
+    [6, "j6", "DM3507", null, null, null, null, null, null, null, null, null, null, false],
+    [7, "gripper", "DM3507", null, null, null, null, null, null, null, null, null, null, false]
+  ],
+  "gripper": {
+    "kp_Nm_per_rad": null,
+    "kd_Nm_s_per_rad": null,
+    "open_angle_rad": null,
+    "close_angle_rad": null,
+    "remote_button": null
+  },
+  "stick_group_mapping": null
+}
