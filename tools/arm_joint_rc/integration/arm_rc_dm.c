@@ -148,10 +148,17 @@ ArmResult arm_rc_dm_jog(ArmRcDm *app, unsigned index, float stick, float dt_s)
 
 ArmResult arm_rc_dm_target(ArmRcDm *app, unsigned index, float q)
 {
+    return arm_rc_dm_reference(app, index, q, 0.f);
+}
+
+ArmResult arm_rc_dm_reference(ArmRcDm *app, unsigned index, float q, float qd)
+{
     ArmRcDmAxis *axis = motor(app, index);
     if (!axis) return ARM_BAD_INPUT;
     if (!axis->active) return ARM_BUSY;
-    return arm_rc_axis_target(&axis->ref, q);
+    if (!isfinite(q) || !isfinite(qd)) return ARM_BAD_INPUT;
+    axis->ref = (ArmRcAxisReference){q, qd};
+    return ARM_OK;
 }
 
 ArmResult arm_rc_dm_step(ArmRcDm *app, unsigned index, float gravity)
@@ -211,8 +218,12 @@ static void pack_torque(ArmRcDmAxis *axis)
 
 void arm_rc_dm_service(ArmRcDm *app)
 {
+    if (app) arm_rc_dm_service_at(app, timestamp_us());
+}
+
+void arm_rc_dm_service_at(ArmRcDm *app, uint32_t now)
+{
     if (!app) return;
-    const uint32_t now = timestamp_us();
     for (unsigned offset = 0; offset < ARM_RC_MOTOR_COUNT; ++offset) {
         const unsigned i = (app->send_cursor + offset) % ARM_RC_MOTOR_COUNT;
         ArmRcDmAxis *axis = &app->motor[i];

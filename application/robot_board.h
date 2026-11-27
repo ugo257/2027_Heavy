@@ -4,8 +4,11 @@
 
 /* Board selection: keep exactly one of the following enabled */
 // 双板定义修改
+#if defined(HEAVY_ARM_GIMBAL_BUILD)
+#define GIMBAL_BOARD
+#else
 #define CHASSIS_BOARD //ip为192.168.1.12
-// #define GIMBAL_BOARD //ip为192.168.1.14
+#endif
 
 /* Board macro check */
 #if defined(CHASSIS_BOARD) && defined(GIMBAL_BOARD)
@@ -34,7 +37,7 @@
 #if defined(RC_DR16)
 #define CHASSIS_DR16_DIRECT_CONTROL
 #endif
-#elif defined(GIMBAL_BOARD)
+#elif defined(GIMBAL_BOARD) && !defined(HEAVY_ARM_GIMBAL_BUILD)
 #define VISION_USE_VCP
 // #define VISION_USE_UART
 #endif

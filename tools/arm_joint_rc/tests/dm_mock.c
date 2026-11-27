@@ -127,6 +127,18 @@ int main(void)
     }
     const float tau = app.motor[0].last_joint_torque;
     assert(tau > .05f && fabsf(check_mit(0) + .5f * tau) < .013f);
+    assert(arm_rc_dm_reference(&app, 0, fb.q, NAN) == ARM_BAD_INPUT);
+    assert(arm_rc_dm_reference(&app, 0, fb.q, .2f) == ARM_OK);
+    assert(arm_rc_dm_step(&app, 0, 0.f) == ARM_OK);
+    const float expected = first.control.kd * (.2f - fb.qd);
+    assert(fabsf(app.motor[0].last_joint_torque - expected) < 1e-6f);
+    const unsigned count = queued[0];
+    mailboxes[0] = 3;
+    arm_rc_dm_service_at(&app, now + 1999);
+    assert(queued[0] == count);
+    arm_rc_dm_service_at(&app, now + 2000);
+    assert(queued[0] == count + 1 && fabsf(check_mit(0) + .5f*expected) < .013f);
+    now += 2000;
 
     /* Register the gripper before the missing arm motors. */
     ArmRcDmConfig grip = config(ARM_RC_GRIPPER);

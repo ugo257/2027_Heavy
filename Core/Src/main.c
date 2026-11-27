@@ -115,7 +115,9 @@ int main(void)
   MX_TIM6_Init();
   MX_TIM8_Init();
   MX_TIM10_Init();
+#ifndef HEAVY_ARM_GIMBAL_BUILD
   MX_USART1_UART_Init();
+#endif
   MX_USART3_UART_Init();
   MX_USART6_UART_Init();
   MX_I2C2_Init();

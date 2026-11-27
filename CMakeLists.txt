@@ -28,7 +28,16 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 # Set the project name
-set(CMAKE_PROJECT_NAME Infantry_RMUC_2026)
+option(HEAVY_ARM_GIMBAL "Build the Heavy arm gimbal-board firmware" OFF)
+option(DM4340_ENABLE_TEST "Build the standalone CAN1 DM4340 enable test" OFF)
+if(HEAVY_ARM_GIMBAL AND DM4340_ENABLE_TEST)
+    message(FATAL_ERROR "Select only one firmware application per build directory")
+endif()
+if(HEAVY_ARM_GIMBAL)
+    set(CMAKE_PROJECT_NAME Heavy_Arm_Gimbal)
+else()
+    set(CMAKE_PROJECT_NAME Infantry_RMUC_2026)
+endif()
 
 # Enable compile command to ease indexing with e.g. clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
@@ -60,8 +69,26 @@ file(GLOB_RECURSE USER_SOURCES CONFIGURE_DEPENDS
 
 # Exclude test/temp files to reduce migration noise.
 list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/test/.*")
-option(DM4340_ENABLE_TEST "Build the standalone CAN1 DM4340 enable test" OFF)
-if(DM4340_ENABLE_TEST)
+list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/(arm|cmd)/heavy_arm_.*[.]c$")
+if(HEAVY_ARM_GIMBAL)
+    set(ARM_RC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_joint_rc")
+    add_subdirectory("${ARM_RC_DIR}" arm_joint_rc)
+    set(USER_SOURCES
+        application/arm/heavy_arm_home.c
+        application/cmd/heavy_arm_cmd.c
+        application/cmd/heavy_arm_uart.c
+        application/arm/heavy_arm_config.c
+        application/arm/heavy_arm_board.c
+        "${ARM_RC_DIR}/integration/arm_rc_dm.c"
+        "${ARM_RC_DIR}/integration/driver/bsp_can.c"
+        bsp/dwt/bsp_dwt.c
+        bsp/usb/bsp_usb.c
+    )
+    target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${ARM_RC_DIR}/integration")
+    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE HEAVY_ARM_GIMBAL_BUILD)
+    target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:C>:-g>)
+    target_link_libraries(${CMAKE_PROJECT_NAME} arm_joint_rc)
+elseif(DM4340_ENABLE_TEST)
     set(USER_SOURCES
         "${CMAKE_SOURCE_DIR}/application/test/dm4340_enable_test.c"
         "${CMAKE_SOURCE_DIR}/bsp/dwt/bsp_dwt.c"
@@ -121,12 +148,10 @@ set_source_files_properties(
 list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 
 # Add linked libraries
-target_link_libraries(${CMAKE_PROJECT_NAME}
-    stm32cubemx
-
-    # Add user defined libraries
-    "${CMAKE_SOURCE_DIR}/modules/algorithm/AHRS.lib"
-)
+target_link_libraries(${CMAKE_PROJECT_NAME} stm32cubemx)
+if(NOT HEAVY_ARM_GIMBAL)
+    target_link_libraries(${CMAKE_PROJECT_NAME} "${CMAKE_SOURCE_DIR}/modules/algorithm/AHRS.lib")
+endif()
 
 # AHRS.lib is built with 2-byte wchar_t; suppress the size-mismatch warning only.
 target_link_options(${CMAKE_PROJECT_NAME} PRIVATE

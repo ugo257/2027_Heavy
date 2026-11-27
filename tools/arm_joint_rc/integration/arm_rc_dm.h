@@ -45,6 +45,7 @@ ArmResult arm_rc_dm_enable(ArmRcDm *app, unsigned index);
 ArmResult arm_rc_dm_disable(ArmRcDm *app, unsigned index);
 ArmResult arm_rc_dm_jog(ArmRcDm *app, unsigned index, float stick, float dt_s);
 ArmResult arm_rc_dm_target(ArmRcDm *app, unsigned index, float q);
+ArmResult arm_rc_dm_reference(ArmRcDm *app, unsigned index, float q, float qd);
 /* gravity is the modeled joint torque for this axis, or zero for PD alone. */
 ArmResult arm_rc_dm_step(ArmRcDm *app, unsigned index, float gravity);
 /* Uses all seven calibrated feedback coordinates, whether enabled or disabled. */
@@ -52,6 +53,8 @@ ArmResult arm_rc_dm_gravity(const ArmRcDm *app, const ArmModel *model,
                            float gravity[ARM_N], ArmWorkspace *work);
 /* Send requests and the latest commands at each registered motor's period. */
 void arm_rc_dm_service(ArmRcDm *app);
+/* For an RTOS with fixed send slots. Keep the same clock across calls. */
+void arm_rc_dm_service_at(ArmRcDm *app, uint32_t schedule_us);
 
 #endif
 
