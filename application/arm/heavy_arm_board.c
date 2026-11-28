@@ -9,7 +9,11 @@
 #include <string.h>
 
 enum {
+#ifdef HEAVY_ARM_CAN1_JOG
+    ARM_AXIS_MASK = (1u << 1) | (1u << 2) | (1u << 3),
+#else
     ARM_AXIS_MASK = ((1u << ARM_N) - 1u) & ~1u,
+#endif
     ARM_GRIPPER_MASK = 1u << ARM_RC_GRIPPER,
     GRIPPER_TX_FLAG = 1u,
     ENABLE_TIMEOUT_MS = 100u,
@@ -55,17 +59,33 @@ static float last_gravity[ARM_N];
 static float gripper_goal;
 static osThreadId_t gimbal_thread;
 
+#ifdef HEAVY_ARM_CAN1_FEEDBACK_ONLY
+static const bool can1_feedback_only = true;
+#else
+static const bool can1_feedback_only = false;
+#endif
+#ifdef HEAVY_ARM_CAN1_JOG
+static const bool can1_jog = true;
+#else
+static const bool can1_jog = false;
+#endif
+
 static uint32_t now_us(void)
 {
     return (uint32_t)DWT_GetTimeline_us();
 }
 
+static float shaft_torque_limit(const HeavyArmMotorConfig *motor)
+{
+    return can1_jog ? motor->dm.t_max : motor->shaft_torque_limit_nm;
+}
+
 static bool configured(const HeavyArmMotorConfig *motor)
 {
-    return motor->protocol_verified && motor->dm.pose_calibrated &&
-        motor->dm.control_id && motor->dm.feedback_id &&
-        isfinite(motor->shaft_torque_limit_nm) && motor->shaft_torque_limit_nm > 0.f &&
-        motor->shaft_torque_limit_nm <= motor->dm.t_max;
+    const float limit = shaft_torque_limit(motor);
+    if (!isfinite(limit) || limit <= 0.f || limit > motor->dm.t_max)
+        return false;
+    return can1_jog || (motor->protocol_verified && motor->dm.pose_calibrated);
 }
 
 static void play_startup_note(uint32_t frequency_hz, float duration_s)
@@ -104,21 +124,28 @@ void RobotInit(void)
         const HeavyArmMotorConfig *motor = &heavy_arm_motors[i];
         heavy_arm_debug.registration[i] = ARM_NOT_CALIBRATED;
         if (!motor->dm.control_id || !motor->dm.feedback_id) continue;
+        if ((can1_feedback_only || can1_jog) && motor->dm.bus != &hcan1) continue;
+        if (can1_jog && !(ARM_AXIS_MASK & (1u << i))) continue;
         ArmRcDmConfig cfg = motor->dm;
         cfg.ignore_feedback_status = 1;
-        bool calibrated = configured(motor);
+        bool calibrated = !can1_feedback_only && configured(motor);
         if (i < ARM_N && cfg.control.jog_v == 0.f) arm_rc_axis_defaults(i, &cfg.control);
+        if (can1_jog) cfg.control.jog_v = .10f;
+        if (can1_jog && i == 3u) {
+            cfg.control.kp = 4.3f;
+            cfg.control.kd = .42f;
+        }
         if (i == ARM_RC_GRIPPER && (!isfinite(heavy_arm_gripper_open_rad) ||
             !isfinite(heavy_arm_gripper_close_rad) ||
             heavy_arm_gripper_open_rad == heavy_arm_gripper_close_rad ||
             cfg.control.jog_v <= 0.f || cfg.control.kp <= 0.f))
             calibrated = false;
-        if (!calibrated) {
-            /* Feedback-only slot. Keep measured shaft values available before
-             * the external transmission and zero have been measured. */
+        if (!calibrated || can1_jog) {
+            /* Use output-shaft coordinates while measuring direction. */
             cfg.pose_calibrated = 0;
             cfg.joint_per_shaft = 1.f;
-            cfg.shaft_zero = cfg.shaft_wrap = 0.f;
+            cfg.shaft_zero = 0.f;
+            if (!calibrated) cfg.shaft_wrap = 0.f;
             if (i == ARM_RC_GRIPPER) arm_rc_axis_defaults(6, &cfg.control);
         }
         const ArmResult r = arm_rc_dm_register(&dm, i, &cfg);
@@ -239,8 +266,10 @@ static bool enable_arm(uint32_t now, const HeavyArmInput *in)
     const float speed_tol = heavy_arm_home.require_home ?
         heavy_arm_home.speed_tol_rad_s : .05f;
     for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_N; ++i)
-        if (fabsf(in->qd[i]) > speed_tol) return false;
+        if ((ARM_AXIS_MASK & (1u << i)) && fabsf(in->qd[i]) > speed_tol)
+            return false;
     for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_N; ++i) {
+        if (!(ARM_AXIS_MASK & (1u << i))) continue;
         if (arm_rc_dm_enable(&dm, i)) {
             disable_all();
             fault_latched = true;
@@ -254,7 +283,7 @@ static bool enable_arm(uint32_t now, const HeavyArmInput *in)
 
 static float limit_shaft_torque(unsigned i, float torque)
 {
-    const float limit = heavy_arm_motors[i].shaft_torque_limit_nm;
+    const float limit = shaft_torque_limit(&heavy_arm_motors[i]);
     return fmaxf(-limit, fminf(limit, torque));
 }
 
@@ -386,6 +415,7 @@ static void control_cycle(float dt, uint32_t tick)
     heavy_arm_uart_dr16(&in);
     unsigned fresh;
     const unsigned ready = read_feedback(&in, samples, &fresh);
+    if (can1_feedback_only || (can1_jog && heavy_arm_home.require_home)) goto disabled;
     const HeavyArmSelection selection = heavy_arm_cmd_selection(&in);
     const bool both_down = selection == HEAVY_ARM_RC_DISABLED;
     const bool lost = selection == HEAVY_ARM_RC_LOST;
@@ -419,8 +449,8 @@ static void control_cycle(float dt, uint32_t tick)
         goto disabled;
     }
     if (armed_sequence) {
-        float gravity[ARM_N];
-        if (arm_gravity(&model, in.q, gravity, &work)) {
+        float gravity[ARM_N] = {0};
+        if (!can1_jog && arm_gravity(&model, in.q, gravity, &work)) {
             fault_latched = true;
             goto disabled;
         }

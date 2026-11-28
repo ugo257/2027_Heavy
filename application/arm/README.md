@@ -13,6 +13,26 @@ cmake --build build/heavy_arm_gimbal --parallel 8
 
 遥控代码在 [application/cmd](../cmd/)。`heavy_arm_uart.c` 接收 DR16，`heavy_arm_cmd.c` 解析拨杆、分配摇杆和处理拨轮。机械臂目录负责两段回零参考及电机控制。
 
+## CAN1 三台电机反馈检查
+
+只接 j1～j3 时，可单独构建反馈检查固件。该版本只登记 CAN1 电机，周期发送失能帧。可在 Ozone 中查看 `heavy_arm_debug.registered_mask`（三台均登记时为 `0x0E`）、`frames[1..3]`、`feedback_age_us[1..3]` 和 `shaft_position[1..3]`。
+
+```powershell
+cmake -S . -B build/heavy_arm_can1_feedback -G Ninja -DHEAVY_ARM_GIMBAL=ON -DHEAVY_ARM_CAN1_FEEDBACK_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build/heavy_arm_can1_feedback --parallel 8
+```
+
+### CAN1 遥控点动
+
+台架点动版使用正式控制器的位置 PD 和 MIT 力矩输出。j3 台架增益为 Kp = 4.3 N·m/rad、Kd = 0.42 N·m·s/rad。点动满杆参考速度为 0.10 rad/s。使用 j1～j3 的电机输出轴坐标，使能时以实测角为目标起点。支架承担重力，台架点动时重力前馈取零。
+
+本次点动测试直接用截图里的 MIT `Tmax` 作为命令限幅，j1、j2、j3 分别为 120、27、7 N·m。正式联调使用实测配置中的 `shaft_torque_limit_nm`。保持 `require_home = false`，三轴反馈就绪后，左中右上点动，左中右中和左中右下减速保持，双下失能。用 `shaft_position[]` 的增减和实际转动方向确定正式配置中的符号。
+
+```powershell
+cmake -S . -B build/heavy_arm_can1_jog -G Ninja -DHEAVY_ARM_GIMBAL=ON -DHEAVY_ARM_CAN1_JOG=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build/heavy_arm_can1_jog --parallel 8
+```
+
 ## 台架遥控
 
 `heavy_arm_home.require_home = false` 时走直接点动。左拨杆在中位，右拨杆三个档都可进入机械臂模式。首次使能仍检查关节配置、反馈和停稳。
