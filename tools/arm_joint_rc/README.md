@@ -8,7 +8,7 @@ j0～j6 和夹爪各占一个槽位，按需独立注册、读取反馈、使能
 2. 编译本包 C 核心，或链接 `build/cortex_m4/libarm_joint_rc.a` 和 `libm`。同时编译 `integration/arm_rc_dm.c`。CAN BSP 需提供 `CANTransmitTry()`，可用 `integration/driver/bsp_can.c` 替换固件构建中的同名源文件。初始化板上的 CAN 和 DWT 后再注册电机。同一个 CAN 电机只登记到一个驱动入口。v5 位姿规划包与本包有同名数学符号，按构建目标分别链接。
 3. 用静态 `ArmRcDm` 保存各轴状态。在同一任务中注册并频繁调用 `arm_rc_dm_service()`，注册但未使能的轴周期发送 DM 的失能帧 `FD`。收到本轴反馈后，可按编号请求 `arm_rc_dm_enable()`。服务发出 `FC` 并收到新的运行状态反馈后，按该轴实际角度初始化参考。
 4. 摇杆持续用 `arm_rc_dm_jog()` 更新各轴的归一化速度指令，传入实测 `dt_s`。摇杆归中时传 0，参考速度逐步回零并保持最后的参考角。夹爪按键走 `arm_rc_dm_target()`，传入实测开闭角。计算各轴力矩用 `arm_rc_dm_step()`，由 `arm_rc_dm_service()` 按每轴配置周期发包。同总线第 4 台遇到邮箱忙时会在后续 service 调用重试，因此 service 周期应短于配置的发送周期。
-5. 通过 `arm_rc_dm_read()` 读该轴角度、速度、输出轴力矩、原始状态字、接收时间和帧计数。`ARM_FEEDBACK_LOST` 表示本轴尚无反馈。显式停止该轴用 `arm_rc_dm_disable()`，该调用撤掉该轴保持力矩。
+5. 通过 `arm_rc_dm_read()` 读该轴角度、速度、输出轴力矩、原始状态字、接收时间和帧计数。`ARM_FEEDBACK_LOST` 表示本轴尚无反馈。将 `ignore_feedback_status` 置 1 时，适配层保留原始状态字，发出使能命令后用新反馈作为进入软件控制的条件。显式停止该轴用 `arm_rc_dm_disable()`，该调用撤掉该轴保持力矩。
 
 例如只接一台关节电机时，可按下面方式从 application 接入。 `cfg` 由实测参数填好。使能操作发生在收到反馈之后。代码片段中的注册、使能和周期调用分属不同阶段。
 

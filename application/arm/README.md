@@ -7,33 +7,52 @@ cmake -S . -B build/heavy_arm_gimbal -G Ninja -DHEAVY_ARM_GIMBAL=ON -DCMAKE_BUIL
 cmake --build build/heavy_arm_gimbal --parallel 8
 ```
 
-此目标支持云台板独立运行。DR16 接 USART3，机械臂使用本板 CAN1、CAN2。机械臂的使能和回零由本板决定，USART1 留给以后的板间通信。
+此目标支持云台板独立运行。DR16 接 USART3，机械臂使用本板 CAN1、CAN2。云台板控制 j1～j6 与独立夹爪。台架上机械固定 j0，在 `heavy_arm_home.fixed_j0_rad` 中填写它相对 11.25 装配零位的角度，单位 rad，初值为 0。模型仍使用七维坐标，重力计算取固定的 j0 角度。
 
 `_GimbalTask` 每 1 ms 调度一次，计算关节参考和 `g(q)+PD`，再由关节遥控函数包更新各轴 CAN。用 `heavy_arm_debug.period_us` 和 `max_execution_us` 查看调度间隔与执行耗时。周期超过 20 ms 时按 1 ms 推进一次参考。调试器暂停内核时 IWDG 同步暂停。
 
 遥控代码在 [application/cmd](../cmd/)。`heavy_arm_uart.c` 接收 DR16，`heavy_arm_cmd.c` 解析拨杆、分配摇杆和处理拨轮。机械臂目录负责两段回零参考及电机控制。
 
-## 已接好的行为
+## 台架遥控
+
+`heavy_arm_home.require_home = false` 时走直接点动。左拨杆在中位，右拨杆三个档都可进入机械臂模式。首次使能仍检查关节配置、反馈和停稳。
 
 | DR16 拨杆 | 动作 |
 |---|---|
-| 双下 | 本板所有已注册 DM 请求失能，清除本轮回零完成状态 |
-| 左中、右上，未回零 | 七轴就绪后，从实际姿态同步运动到实测伸展点，再到实测零位 |
-| 左中、右上，已回零 | 左横 j0、左纵 j1、右纵 j2、右横 j3 |
-| 左中、右中，已回零 | 左纵 j4、左横 j5、右横 j6 |
+| 双下 | 本板所有已注册 DM 请求失能 |
+| 左中、右上 | 左纵 j1、右纵 j2、右横 j3，左横空置 |
+| 左中、右中 | 左纵 j4、左横 j5、右横 j6 |
+| 左中、右下 | 六轴减速后保持目标角度 |
 
-两段采用五次参考，时间取同时满足各轴配置速度、加速度的最短段时长。每个点实际到达后再切下一阶段。双下取消回零。手动切组直接按拨杆映射，未选关节减速保持。拨轮暂按正向开、反向合，阈值 ±330，回中 ±100 内重新接受事件。第八台未配齐时独立屏蔽。
+切组时，未选中的关节减速保持。右上和右中可用拨轮控制夹爪，正向开、反向合，阈值 ±330，回中 ±100 内重新接受事件。夹爪未配齐时独立屏蔽。
+
+## 反馈中断与恢复
+
+- 云台固件只记录 DM 的反馈首字节 `data[0]`。即使状态字变化，也继续执行当前的点动、保持或夹爪指令。软件在发出使能命令并收到新反馈后标为就绪，实际使能与故障由现场看驱动器灯态确认。
+- 运行中，关节默认超过 30 ms 没有有效反馈才暂停摇杆积分，可按电机用 `feedback_timeout_us` 覆盖。反馈仍有效的关节锁定当时实测角，继续做重力补偿和 PD。反馈中断但仍处于软件使能的关节只发送最后可靠姿态对应的限幅重力力矩，位置闭环暂停。
+- 六轴反馈恢复后观察至少 20 ms，每轴还须有新帧。恢复时用最新实测角更新保持目标。摇杆全部回到 ±5% 死区后恢复点动。
+- 夹爪独立判断，默认 60 ms。反馈中断时停止执行原开闭目标，发送零力矩，反馈恢复后保持实测位置并等待拨轮回中。
+- 持续失联保持等待，现场人工判断和下电。双下、DR16 掉线和首次使能超时仍按原逻辑处理。用 `feedback_paused_mask` 和 `feedback_age_us[]` 查看收包情况，`status[]` 保存原始首字节。
 
 ## 实物拿到后填这里
 
-集中编辑 `heavy_arm_config.c`。j0～j5 的 P/V/T 及控制/反馈 ID 已从 `docs/motor` 转录。CAN1 为 j0～j3，CAN2 为 j4～j6 和夹爪，调度目标为七轴各 500 Hz、夹爪 100 Hz。
+集中编辑 `heavy_arm_config.c`。j1～j5 的 P/V/T 及控制/反馈 ID 已从 `docs/motor` 转录。CAN1 为 j1～j3，CAN2 为 j4～j6 和夹爪，六个关节目标频率各 1 kHz，夹爪 100 Hz。每轮先将关节帧排入 CAN 邮箱，夹爪可在 CAN2 释放邮箱后补发。在 1 Mbps 下，按每次命令对应一帧反馈、每帧保守估算 135 bit，CAN1 预算 81%，CAN2 预算 83.7%。
 
-1. 现有六轴先以失能状态登记，`heavy_arm_debug.frames[]`、`status[]`、`shaft_position[]` 等可用于读反馈。补齐 j6 和夹爪的地址与量程。逐台核对实际 MIT 状态字和反馈频率后才填写 `protocol_verified`。旧 DM4340 台架出现过首字节状态歧义，现场应结合原始状态字和驱动器实际状态核对。
+1. 现有五轴先以失能状态登记。用 `heavy_arm_debug.frames[]`、`feedback_age_us[]` 和 `shaft_position[]` 核对 CAN 通信。补齐 j6 和夹爪的地址与量程。逐台核对 CAN ID、反馈频率及 MIT 量程后填写 `protocol_verified`。
 2. 填 `joint_per_shaft`、`shaft_zero`、`shaft_wrap`、`pose_calibrated` 和实际输出轴力矩上限 `shaft_torque_limit_nm`。角度反馈为 `q=a*(phi-phi0)`。模型零点对应 11.25 装配姿态。实测回零点可与模型零点不同。
-3. 填伸展点 `extended[]` 和零位 `home[]` 的七个模型关节角，以及回零速度、加速度、位置容差、停稳速度容差。现场确认允许从起始姿态经过两段关节空间直线，再设 `heavy_arm_home.calibrated`。填夹爪开闭角、速度、增益及力矩上限。
-4. 先在失能状态验证 DR16 和 DM 反馈，再从有支撑的姿态低速试两段，观察 `fresh_mask`、`active_mask`、`q_ref[]` 和实际反馈。`shaft_nm[]` 是下发前的限幅后力矩。
+3. 先在失能状态验证 DR16 和 DM 反馈，再从有支撑的姿态逐轴低速点动确认方向，观察 `q_ref[]` 和 `q[]`。`heavy_arm_stick_sign[]` 调整操作者的摇杆方向，`joint_per_shaft` 定义实物相对模型的关节方向。`shaft_nm[]` 是下发前的限幅后力矩。另填夹爪开闭角、速度、增益及力矩上限。
+4. 以后接入自动回零时，再填索引 1～6 的 `extended[]`、`home[]`、回零速度和加速度，以及位置与停稳速度容差。确认两段回零路径后设置 `calibrated` 和 `require_home`。
 
-旧板间报文的编解码保存在 `heavy_arm_link.h/.c`，供以后开发串口通信时复用。
+## 底盘板 j0
+
+底盘板的独立目标只注册 j0 的 DM4340，控制/反馈 ID 为 `0x33/0x43`。当前发送失能帧并接收反馈，调试变量为 `heavy_arm_yaw_debug`。确认 j0 插在底盘板的哪一路 CAN，然后在构建参数中选择 1 或 2。以下以 CAN1 为例。
+
+```powershell
+cmake -S . -B build/heavy_arm_chassis -G Ninja -DHEAVY_ARM_CHASSIS=ON -DHEAVY_ARM_CHASSIS_YAW_CAN=1 -DCMAKE_BUILD_TYPE=Release
+cmake --build build/heavy_arm_chassis --parallel 8
+```
+
+整车启用 j0 时还需接入底盘板上的 yaw 控制、遥控指令和失能逻辑。
 
 ## 验证
 

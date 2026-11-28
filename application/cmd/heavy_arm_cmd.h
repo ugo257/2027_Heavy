@@ -21,7 +21,10 @@ typedef enum {
     HEAVY_ARM_WAIT_HOME,
     HEAVY_ARM_HOMING,
     HEAVY_ARM_HAND_GROUP_1,
-    HEAVY_ARM_HAND_GROUP_2
+    HEAVY_ARM_HAND_GROUP_2,
+    HEAVY_ARM_WAIT_FEEDBACK,
+    HEAVY_ARM_WAIT_NEUTRAL,
+    HEAVY_ARM_WAIT_READY
 } HeavyArmMode;
 
 typedef enum {
@@ -43,7 +46,8 @@ typedef struct {
     /* These status flags are provided by the UART and DM integration. */
     bool rc_fresh;
     bool joint_feedback_fresh;
-    bool arm_ready; /* All seven arm axes calibrated and enabled. */
+    bool joint_feedback_paused; /* An active arm is waiting for stable feedback. */
+    bool arm_ready; /* Local joints j1 through j6 ready. */
     bool gripper_ready;
     HeavyArmSwitch left, right;
     float left_x, left_y, right_x, right_y; /* normalized DR16 channels */
@@ -70,6 +74,9 @@ typedef struct {
     HeavyArmHomeState home;
     bool home_done;
     bool dial_released;
+    bool wait_neutral;
+    bool home_retrigger;
+    bool home_trigger_released;
 } HeavyArmState;
 
 /* During homing keep cfg fixed. q and qd use the calibrated model coordinates.

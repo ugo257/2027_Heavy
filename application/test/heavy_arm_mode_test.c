@@ -55,30 +55,64 @@ static void test_link(void)
         assert(!heavy_arm_link_byte(&parser, wire[i], &frame));
 }
 
+static void test_manual_without_home(void)
+{
+    HeavyArmState state = {0};
+    const HeavyArmHomeConfig cfg = {0};
+    HeavyArmInput in = {
+        .rc_fresh = true, .joint_feedback_fresh = true,
+        .left = HEAVY_ARM_SWITCH_MID, .right = HEAVY_ARM_SWITCH_MID,
+        .left_x = .1f, .left_y = .2f, .right_x = .3f, .right_y = .4f
+    };
+    HeavyArmOutput out;
+    assert(!heavy_arm_home_config_valid(&cfg));
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_READY);
+    in.arm_ready = true;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_HAND_GROUP_2 && out.stick[4] == .2f);
+    assert(!out.home_reference_valid && !out.home_done);
+    in.right = HEAVY_ARM_SWITCH_DOWN;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_IDLE && !out.disable_all);
+    for (unsigned i = 0; i < HEAVY_ARM_JOINTS; ++i) assert(out.stick[i] == 0.f);
+    in.right = HEAVY_ARM_SWITCH_UP;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_HAND_GROUP_1 && out.stick[1] == .2f);
+    assert(!out.home_reference_valid && !out.home_done);
+    in.right = HEAVY_ARM_SWITCH_MID;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_HAND_GROUP_2 && out.stick[4] == .2f);
+}
+
 int main(void)
 {
     test_dr16();
     test_link();
+    test_manual_without_home();
     HeavyArmState state = {0};
     HeavyArmHomeConfig cfg = {
-        .extended = {.3f, -.15f, .12f},
-        .speed = {.4f, .4f, .4f, .4f, .4f, .4f, .4f},
-        .accel = {1, 1, 1, 1, 1, 1, 1},
+        .fixed_j0_rad = .6f,
+        .extended = {[1] = .3f, [2] = -.15f, [3] = .12f},
+        .speed = {[1] = .4f, .4f, .4f, .4f, .4f, .4f},
+        .accel = {[1] = 1, 1, 1, 1, 1, 1},
         .position_tol_rad = .005f,
-        .speed_tol_rad_s = .02f
+        .speed_tol_rad_s = .02f,
+        .require_home = true
     };
     HeavyArmInput in = {
         .rc_fresh = true, .left = HEAVY_ARM_SWITCH_MID, .right = HEAVY_ARM_SWITCH_UP,
         .arm_ready = true, .joint_feedback_fresh = true, .left_x = .1f, .left_y = .2f,
-        .right_x = .3f, .right_y = .4f
+        .right_x = .3f, .right_y = .4f, .q = {.6f}
     };
     HeavyArmOutput out;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
     assert(out.mode == HEAVY_ARM_WAIT_HOME && !out.home_reference_valid);
     cfg.calibrated = true;
+    assert(heavy_arm_home_config_valid(&cfg)); /* No limits/feedback from a j0 drive. */
     in.joint_feedback_fresh = false;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
-    assert(out.mode == HEAVY_ARM_WAIT_HOME && !out.home_reference_valid);
+    assert(out.mode == HEAVY_ARM_WAIT_READY && !out.home_reference_valid);
     in.joint_feedback_fresh = true;
     in.right = HEAVY_ARM_SWITCH_MID;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
@@ -88,20 +122,22 @@ int main(void)
     for (int k = 0; k < 4000 && !out.home_done; ++k) {
         assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
         assert(out.home_reference_valid && out.mode == HEAVY_ARM_HOMING);
-        if (out.q_ref[0] == cfg.extended[0]) passed_extended = true;
-        for (unsigned j = 0; j < HEAVY_ARM_JOINTS; ++j)
+        assert(out.q_ref[0] == cfg.fixed_j0_rad && out.qd_ref[0] == 0.f);
+        if (out.q_ref[1] == cfg.extended[1]) passed_extended = true;
+        for (unsigned j = HEAVY_ARM_FIRST_LOCAL_JOINT; j < HEAVY_ARM_JOINTS; ++j)
             assert(fabsf(out.qd_ref[j]) <= cfg.speed[j] + 1e-6f);
         if (k < 1600) assert(!out.home_done);
         memcpy(in.q, out.q_ref, sizeof(in.q));
         memcpy(in.qd, out.qd_ref, sizeof(in.qd));
     }
-    assert(passed_extended && out.home_done && out.q_ref[0] == 0);
+    assert(passed_extended && out.home_done && out.q_ref[1] == 0);
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
-    assert(out.mode == HEAVY_ARM_HAND_GROUP_1 && out.stick[0] == .1f &&
+    assert(out.mode == HEAVY_ARM_HAND_GROUP_1 && out.stick[0] == 0.f &&
            out.stick[1] == .2f && out.stick[2] == .4f && out.stick[3] == .3f &&
            out.stick[4] == 0);
     in.right = HEAVY_ARM_SWITCH_MID;
     in.gripper_ready = true;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out) && !out.gripper);
     in.dial = 500;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
     assert(out.mode == HEAVY_ARM_HAND_GROUP_2 && out.stick[4] == .2f &&
@@ -113,6 +149,31 @@ int main(void)
     in.dial = -500;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
     assert(out.gripper == HEAVY_ARM_GRIPPER_CLOSE);
+
+    /* A held stick must not resume motion after a brief or sustained gap. */
+    in.joint_feedback_paused = true;
+    in.joint_feedback_fresh = false;
+    for (unsigned k = 0; k < 2000; ++k) {
+        assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+        assert(out.mode == HEAVY_ARM_WAIT_FEEDBACK && out.home_done &&
+               !out.home_reference_valid && !out.disable_all && !out.gripper);
+    }
+    in.joint_feedback_paused = false;
+    in.joint_feedback_fresh = true;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_NEUTRAL && out.stick[4] == 0.f);
+    in.left_x = in.left_y = in.right_x = in.right_y = 0.f;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_NEUTRAL);
+    in.left_y = .2f;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_HAND_GROUP_2 && out.stick[4] == .2f && !out.gripper);
+    in.dial = 0;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out) && !out.gripper);
+    in.dial = 500;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.gripper == HEAVY_ARM_GRIPPER_OPEN);
+
     in.left = in.right = HEAVY_ARM_SWITCH_DOWN;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, 0, &out));
     assert(out.disable_all && !out.home_done);
@@ -120,7 +181,23 @@ int main(void)
     in.right = HEAVY_ARM_SWITCH_UP;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
     assert(out.mode == HEAVY_ARM_HOMING && out.home_reference_valid);
+    in.joint_feedback_paused = true;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_FEEDBACK && !out.home_reference_valid && !out.home_done);
+    in.joint_feedback_paused = false;
+    in.left_y = 0.f;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_NEUTRAL);
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_HOME && !out.home_reference_valid);
+    in.right = HEAVY_ARM_SWITCH_MID;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_WAIT_HOME && !out.home_reference_valid);
+    in.right = HEAVY_ARM_SWITCH_UP;
+    in.q[1] = .1f;
+    assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out));
+    assert(out.mode == HEAVY_ARM_HOMING && out.home_reference_valid && out.q_ref[1] == in.q[1]);
     in.rc_fresh = false;
     assert(heavy_arm_cmd_step(&state, &cfg, &in, .001f, &out) && !out.home_reference_valid);
-    puts("PASS: raw DR16, independent two-stage homing, double-down, stick groups, dial and archived link codec");
+    puts("PASS: DR16, three manual positions without homing, optional homing, feedback recovery and double-down");
 }

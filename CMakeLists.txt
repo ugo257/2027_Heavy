@@ -29,12 +29,17 @@ endif()
 
 # Set the project name
 option(HEAVY_ARM_GIMBAL "Build the Heavy arm gimbal-board firmware" OFF)
+option(HEAVY_ARM_CHASSIS "Build the Heavy chassis-board j0 feedback firmware" OFF)
+set(HEAVY_ARM_CHASSIS_YAW_CAN "1" CACHE STRING "Chassis CAN port for the j0 DM4340 (1 or 2)")
 option(DM4340_ENABLE_TEST "Build the standalone CAN1 DM4340 enable test" OFF)
-if(HEAVY_ARM_GIMBAL AND DM4340_ENABLE_TEST)
+if((HEAVY_ARM_GIMBAL AND HEAVY_ARM_CHASSIS) OR
+   ((HEAVY_ARM_GIMBAL OR HEAVY_ARM_CHASSIS) AND DM4340_ENABLE_TEST))
     message(FATAL_ERROR "Select only one firmware application per build directory")
 endif()
 if(HEAVY_ARM_GIMBAL)
     set(CMAKE_PROJECT_NAME Heavy_Arm_Gimbal)
+elseif(HEAVY_ARM_CHASSIS)
+    set(CMAKE_PROJECT_NAME Heavy_Arm_Chassis)
 else()
     set(CMAKE_PROJECT_NAME Infantry_RMUC_2026)
 endif()
@@ -69,23 +74,35 @@ file(GLOB_RECURSE USER_SOURCES CONFIGURE_DEPENDS
 
 # Exclude test/temp files to reduce migration noise.
 list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/test/.*")
-list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/(arm|cmd)/heavy_arm_.*[.]c$")
-if(HEAVY_ARM_GIMBAL)
+list(FILTER USER_SOURCES EXCLUDE REGEX ".*/application/(arm|cmd|chassis)/heavy_arm_.*[.]c$")
+if(HEAVY_ARM_GIMBAL OR HEAVY_ARM_CHASSIS)
     set(ARM_RC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tools/arm_joint_rc")
     add_subdirectory("${ARM_RC_DIR}" arm_joint_rc)
     set(USER_SOURCES
-        application/arm/heavy_arm_home.c
-        application/cmd/heavy_arm_cmd.c
-        application/cmd/heavy_arm_uart.c
-        application/arm/heavy_arm_config.c
-        application/arm/heavy_arm_board.c
         "${ARM_RC_DIR}/integration/arm_rc_dm.c"
         "${ARM_RC_DIR}/integration/driver/bsp_can.c"
         bsp/dwt/bsp_dwt.c
         bsp/usb/bsp_usb.c
     )
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${ARM_RC_DIR}/integration")
-    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE HEAVY_ARM_GIMBAL_BUILD)
+    if(HEAVY_ARM_GIMBAL)
+        list(APPEND USER_SOURCES
+            application/arm/heavy_arm_home.c
+            application/cmd/heavy_arm_cmd.c
+            application/cmd/heavy_arm_uart.c
+            application/arm/heavy_arm_config.c
+            application/arm/heavy_arm_board.c
+        )
+        target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE HEAVY_ARM_GIMBAL_BUILD)
+    else()
+        if(NOT HEAVY_ARM_CHASSIS_YAW_CAN MATCHES "^[12]$")
+            message(FATAL_ERROR "HEAVY_ARM_CHASSIS_YAW_CAN must be 1 or 2")
+        endif()
+        list(APPEND USER_SOURCES application/chassis/heavy_arm_yaw.c)
+        target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
+            HEAVY_ARM_CHASSIS_YAW_CAN=${HEAVY_ARM_CHASSIS_YAW_CAN}
+        )
+    endif()
     target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:C>:-g>)
     target_link_libraries(${CMAKE_PROJECT_NAME} arm_joint_rc)
 elseif(DM4340_ENABLE_TEST)
@@ -149,7 +166,7 @@ list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME} stm32cubemx)
-if(NOT HEAVY_ARM_GIMBAL)
+if(NOT HEAVY_ARM_GIMBAL AND NOT HEAVY_ARM_CHASSIS)
     target_link_libraries(${CMAKE_PROJECT_NAME} "${CMAKE_SOURCE_DIR}/modules/algorithm/AHRS.lib")
 endif()
 

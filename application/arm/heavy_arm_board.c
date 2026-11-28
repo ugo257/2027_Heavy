@@ -9,8 +9,13 @@
 #include <string.h>
 
 enum {
-    ARM_AXIS_MASK = (1u << ARM_N)-1u,
+    ARM_AXIS_MASK = ((1u << ARM_N) - 1u) & ~1u,
+    ARM_GRIPPER_MASK = 1u << ARM_RC_GRIPPER,
+    GRIPPER_TX_FLAG = 1u,
     ENABLE_TIMEOUT_MS = 100u,
+    JOINT_FEEDBACK_TIMEOUT_US = 30000u,
+    GRIPPER_FEEDBACK_TIMEOUT_US = 60000u,
+    FEEDBACK_RECOVERY_MS = 20u,
     CONTROL_PERIOD_US = 1000u,
     MAX_REFERENCE_DT_US = 20000u
 };
@@ -18,7 +23,7 @@ enum {
 typedef struct {
     uint32_t cycles, period_us, execution_us, max_execution_us;
     unsigned registered_mask, calibrated_mask, fresh_mask, active_mask, mode;
-    unsigned homed, fault_latched;
+    unsigned homed, fault_latched, feedback_paused_mask;
     uint8_t status[ARM_RC_MOTOR_COUNT], tx_result[ARM_RC_MOTOR_COUNT];
     uint32_t feedback_age_us[ARM_RC_MOTOR_COUNT], frames[ARM_RC_MOTOR_COUNT];
     ArmResult registration[ARM_RC_MOTOR_COUNT];
@@ -30,15 +35,25 @@ typedef struct {
 
 volatile HeavyArmDebug heavy_arm_debug;
 
+typedef struct {
+    bool paused, checking;
+    uint32_t since_ms;
+    uint32_t first_frame[ARM_RC_MOTOR_COUNT];
+} FeedbackRecovery;
+
 static ArmRcDm dm;
 static ArmModel model;
 static ArmWorkspace work;
 static HeavyArmState mode;
 static unsigned calibrated_mask;
-static bool armed_sequence, fault_latched, gripper_fault;
-static bool gripper_started, gripper_has_goal;
+static bool armed_sequence, arm_running, fault_latched, gripper_fault;
+static bool gripper_started, gripper_running, gripper_has_goal, gripper_holding;
 static uint32_t requested_enable_ms, gripper_enable_ms;
+static FeedbackRecovery arm_feedback, gripper_feedback;
+static unsigned holding_mask;
+static float last_gravity[ARM_N];
 static float gripper_goal;
+static osThreadId_t gimbal_thread;
 
 static uint32_t now_us(void)
 {
@@ -83,11 +98,14 @@ void RobotInit(void)
 
     DWT_Init(SystemCoreClock / 1000000u);
     arm_model_default(&model);
-    for (unsigned i = 0; i < ARM_RC_MOTOR_COUNT; ++i) {
+    heavy_arm_debug.q[0] = heavy_arm_debug.q_ref[0] = heavy_arm_home.fixed_j0_rad;
+    heavy_arm_debug.registration[0] = ARM_NOT_CALIBRATED;
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_RC_MOTOR_COUNT; ++i) {
         const HeavyArmMotorConfig *motor = &heavy_arm_motors[i];
         heavy_arm_debug.registration[i] = ARM_NOT_CALIBRATED;
         if (!motor->dm.control_id || !motor->dm.feedback_id) continue;
         ArmRcDmConfig cfg = motor->dm;
+        cfg.ignore_feedback_status = 1;
         bool calibrated = configured(motor);
         if (i < ARM_N && cfg.control.jog_v == 0.f) arm_rc_axis_defaults(i, &cfg.control);
         if (i == ARM_RC_GRIPPER && (!isfinite(heavy_arm_gripper_open_rad) ||
@@ -150,20 +168,29 @@ static void disable_all(void)
     for (unsigned i = 0; i < ARM_RC_MOTOR_COUNT; ++i)
         if (dm.motor[i].enable_requested) arm_rc_dm_disable(&dm, i);
     armed_sequence = false;
+    arm_running = false;
     gripper_started = false;
+    gripper_running = false;
     gripper_has_goal = false;
+    gripper_holding = false;
+    holding_mask = 0;
+    arm_feedback = gripper_feedback = (FeedbackRecovery){0};
     memset(&mode, 0, sizeof(mode));
 }
 
-static unsigned read_feedback(HeavyArmInput *in)
+static unsigned read_feedback(HeavyArmInput *in, ArmRcDmFeedback *samples, unsigned *fresh_mask)
 {
     unsigned fresh = 0, active = 0;
-    for (unsigned i = 0; i < ARM_RC_MOTOR_COUNT; ++i) {
+    in->q[0] = heavy_arm_home.fixed_j0_rad;
+    in->qd[0] = 0.f;
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_RC_MOTOR_COUNT; ++i) {
         ArmRcDmFeedback fb;
         if (arm_rc_dm_read(&dm, i, &fb)) continue;
+        samples[i] = fb;
         const uint32_t age = now_us() - fb.received_us;
         uint32_t timeout = heavy_arm_motors[i].feedback_timeout_us;
-        if (!timeout) timeout = i < ARM_N ? 10000u : 35000u;
+        if (!timeout) timeout = i < ARM_N ? JOINT_FEEDBACK_TIMEOUT_US :
+                                          GRIPPER_FEEDBACK_TIMEOUT_US;
         heavy_arm_debug.status[i] = fb.status_byte;
         heavy_arm_debug.feedback_age_us[i] = age;
         heavy_arm_debug.frames[i] = fb.frame_count;
@@ -172,8 +199,8 @@ static unsigned read_feedback(HeavyArmInput *in)
         heavy_arm_debug.shaft_position[i] = fb.shaft_position;
         heavy_arm_debug.shaft_velocity[i] = fb.shaft_velocity;
         heavy_arm_debug.shaft_feedback_nm[i] = fb.shaft_torque;
-        if (age <= timeout && (fb.status_byte >> 4) <= 1) fresh |= 1u << i;
-        if (dm.motor[i].active && (fb.status_byte >> 4) == 1) active |= 1u << i;
+        if (age <= timeout) fresh |= 1u << i;
+        if (dm.motor[i].active) active |= 1u << i;
         if (i < ARM_N) {
             in->q[i] = fb.q;
             in->qd[i] = fb.qd;
@@ -181,17 +208,39 @@ static unsigned read_feedback(HeavyArmInput *in)
     }
     heavy_arm_debug.fresh_mask = fresh;
     heavy_arm_debug.active_mask = active;
+    *fresh_mask = fresh;
     in->joint_feedback_fresh = (fresh & calibrated_mask & ARM_AXIS_MASK) == ARM_AXIS_MASK;
     in->arm_ready = (active & ARM_AXIS_MASK) == ARM_AXIS_MASK;
     in->gripper_ready = (active & fresh & (1u << ARM_RC_GRIPPER)) != 0;
-    return fresh;
+    return fresh & active & calibrated_mask;
+}
+
+static void check_recovery(FeedbackRecovery *recovery, unsigned mask, unsigned ready,
+                           const ArmRcDmFeedback *samples, uint32_t now)
+{
+    if ((ready & mask) != mask) {
+        recovery->paused = true;
+        recovery->checking = false;
+    } else if (recovery->paused && !recovery->checking) {
+        recovery->checking = true;
+        recovery->since_ms = now;
+        for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_RC_MOTOR_COUNT; ++i)
+            if (mask & (1u << i)) recovery->first_frame[i] = samples[i].frame_count;
+    } else if (recovery->paused && now - recovery->since_ms >= FEEDBACK_RECOVERY_MS) {
+        for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_RC_MOTOR_COUNT; ++i)
+            if ((mask & (1u << i)) && samples[i].frame_count == recovery->first_frame[i])
+                return;
+        recovery->paused = recovery->checking = false;
+    }
 }
 
 static bool enable_arm(uint32_t now, const HeavyArmInput *in)
 {
-    for (unsigned i = 0; i < ARM_N; ++i)
-        if (fabsf(in->qd[i]) > heavy_arm_home.speed_tol_rad_s) return false;
-    for (unsigned i = 0; i < ARM_N; ++i) {
+    const float speed_tol = heavy_arm_home.require_home ?
+        heavy_arm_home.speed_tol_rad_s : .05f;
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_N; ++i)
+        if (fabsf(in->qd[i]) > speed_tol) return false;
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_N; ++i) {
         if (arm_rc_dm_enable(&dm, i)) {
             disable_all();
             fault_latched = true;
@@ -203,60 +252,140 @@ static bool enable_arm(uint32_t now, const HeavyArmInput *in)
     return true;
 }
 
+static float limit_shaft_torque(unsigned i, float torque)
+{
+    const float limit = heavy_arm_motors[i].shaft_torque_limit_nm;
+    return fmaxf(-limit, fminf(limit, torque));
+}
+
+static void send_gravity_only(unsigned i, float gravity)
+{
+    ArmRcDmAxis *axis = &dm.motor[i];
+    if (!axis->active) return;
+    /* Keep sending so a motor that replies to commands can reconnect. */
+    axis->last_joint_torque = gravity;
+    axis->command_shaft_torque =
+        limit_shaft_torque(i, axis->config.joint_per_shaft * gravity);
+    axis->command_ready = 1;
+}
+
 static bool update_torque(unsigned i, float gravity)
 {
     ArmRcDmAxis *motor = &dm.motor[i];
     if (!motor->active) return true;
-    if (arm_rc_dm_step(&dm, i, gravity)) return false;
-    const float limit = heavy_arm_motors[i].shaft_torque_limit_nm;
-    motor->command_shaft_torque = fmaxf(-limit, fminf(limit, motor->command_shaft_torque));
+    if (arm_rc_dm_step(&dm, i, gravity) != ARM_OK) return false;
+    motor->command_shaft_torque = limit_shaft_torque(i, motor->command_shaft_torque);
     return true;
 }
 
 static void control_gripper(const HeavyArmInput *in, const HeavyArmOutput *out,
-                             unsigned fresh, float dt, uint32_t now)
+                            const ArmRcDmFeedback *feedback, bool can_start, float dt, uint32_t now)
 {
     ArmRcDmAxis *gripper = &dm.motor[ARM_RC_GRIPPER];
-    const bool valid = (fresh & calibrated_mask & (1u << ARM_RC_GRIPPER)) != 0;
     const bool manual = out->mode == HEAVY_ARM_HAND_GROUP_1 ||
                         out->mode == HEAVY_ARM_HAND_GROUP_2;
-    if (gripper_started && (!gripper->enable_requested || !valid ||
+    if (gripper_started && !gripper_running && (!gripper->enable_requested ||
         (!gripper->active && now-gripper_enable_ms > ENABLE_TIMEOUT_MS))) {
         arm_rc_dm_disable(&dm, ARM_RC_GRIPPER);
         gripper_fault = true;
     }
-    if (!valid || gripper_fault)
-        return;
-    if (!gripper->enable_requested && manual && arm_rc_dm_enable(&dm, ARM_RC_GRIPPER) == ARM_OK) {
+    if (gripper_fault) return;
+    if (!gripper_started && manual && can_start &&
+        arm_rc_dm_enable(&dm, ARM_RC_GRIPPER) == ARM_OK) {
         gripper_started = true;
         gripper_has_goal = false;
         gripper_enable_ms = now;
     }
-    if (!in->gripper_ready) return;
+    if (!in->gripper_ready) {
+        if (gripper_feedback.paused) {
+            gripper_has_goal = false;
+            gripper_holding = false;
+            send_gravity_only(ARM_RC_GRIPPER, 0.f);
+        }
+        return;
+    }
+    if (out->mode == HEAVY_ARM_WAIT_FEEDBACK || out->mode == HEAVY_ARM_WAIT_NEUTRAL) {
+        if ((!gripper_holding && arm_rc_dm_target(&dm, ARM_RC_GRIPPER, feedback->q)) ||
+            !update_torque(ARM_RC_GRIPPER, 0.f))
+            goto fail;
+        gripper_holding = true;
+        gripper_has_goal = false;
+        return;
+    }
+    gripper_holding = false;
     if (!gripper_has_goal) {
-        gripper_goal = gripper->ref.q;
+        gripper_goal = feedback->q;
         gripper_has_goal = true;
+        if (arm_rc_dm_target(&dm, ARM_RC_GRIPPER, gripper_goal)) goto fail;
     }
     if (out->gripper == HEAVY_ARM_GRIPPER_OPEN) gripper_goal = heavy_arm_gripper_open_rad;
     if (out->gripper == HEAVY_ARM_GRIPPER_CLOSE) gripper_goal = heavy_arm_gripper_close_rad;
     const float delta = gripper_goal-gripper->ref.q;
     const float limit = gripper->config.control.jog_v*dt;
     const float step = fmaxf(-limit, fminf(limit, delta));
-    if (arm_rc_dm_target(&dm, ARM_RC_GRIPPER, gripper->ref.q + step) ||
-        !update_torque(ARM_RC_GRIPPER, 0.f)) {
-        arm_rc_dm_disable(&dm, ARM_RC_GRIPPER);
-        gripper_fault = true;
-    }
+    if (!arm_rc_dm_target(&dm, ARM_RC_GRIPPER, gripper->ref.q + step) &&
+        update_torque(ARM_RC_GRIPPER, 0.f))
+        return;
+fail:
+    arm_rc_dm_disable(&dm, ARM_RC_GRIPPER);
+    gripper_fault = true;
 }
 
-static void control_cycle(float dt, uint32_t schedule_us)
+void CAN2_TX_IRQHandler(void)
+{
+    HAL_CAN_IRQHandler(&hcan2);
+}
+
+static void wake_gripper_sender(CAN_HandleTypeDef *bus)
+{
+    if (bus == &hcan2) osThreadFlagsSet(gimbal_thread, GRIPPER_TX_FLAG);
+}
+
+void HAL_CAN_TxMailbox0CompleteCallback(CAN_HandleTypeDef *bus)
+{
+    wake_gripper_sender(bus);
+}
+
+void HAL_CAN_TxMailbox1CompleteCallback(CAN_HandleTypeDef *bus)
+{
+    wake_gripper_sender(bus);
+}
+
+void HAL_CAN_TxMailbox2CompleteCallback(CAN_HandleTypeDef *bus)
+{
+    wake_gripper_sender(bus);
+}
+
+static void send_commands(uint32_t tick)
+{
+    const uint32_t schedule_us = tick * CONTROL_PERIOD_US;
+    arm_rc_dm_service_mask_at(&dm, schedule_us, ARM_AXIS_MASK);
+    if (!arm_rc_dm_service_mask_at(&dm, schedule_us, ARM_GRIPPER_MASK))
+        return;
+
+    /* The three joints get first use of the mailboxes. Wait at most until the
+     * next control tick for CAN2 to free a mailbox for the gripper. */
+    osThreadFlagsClear(GRIPPER_TX_FLAG);
+    hcan2.Instance->TSR = CAN_TSR_RQCP0 | CAN_TSR_RQCP1 | CAN_TSR_RQCP2;
+    __HAL_CAN_ENABLE_IT(&hcan2, CAN_IT_TX_MAILBOX_EMPTY);
+    if (osKernelGetTickCount() == tick &&
+        arm_rc_dm_service_mask_at(&dm, schedule_us, ARM_GRIPPER_MASK) &&
+        osThreadFlagsWait(GRIPPER_TX_FLAG, osFlagsWaitAny, 1u) == GRIPPER_TX_FLAG &&
+        osKernelGetTickCount() == tick)
+        arm_rc_dm_service_mask_at(&dm, schedule_us, ARM_GRIPPER_MASK);
+    __HAL_CAN_DISABLE_IT(&hcan2, CAN_IT_TX_MAILBOX_EMPTY);
+}
+
+static void control_cycle(float dt, uint32_t tick)
 {
     const uint32_t now = HAL_GetTick();
     HeavyArmInput in = {0};
     HeavyArmOutput out = {0};
+    ArmRcDmFeedback samples[ARM_RC_MOTOR_COUNT] = {0};
     heavy_arm_uart_poll();
     heavy_arm_uart_dr16(&in);
-    const unsigned fresh = read_feedback(&in);
+    unsigned fresh;
+    const unsigned ready = read_feedback(&in, samples, &fresh);
     const HeavyArmSelection selection = heavy_arm_cmd_selection(&in);
     const bool both_down = selection == HEAVY_ARM_RC_DISABLED;
     const bool lost = selection == HEAVY_ARM_RC_LOST;
@@ -264,16 +393,27 @@ static void control_cycle(float dt, uint32_t schedule_us)
     if (lost && armed_sequence) fault_latched = true;
     if (both_down || lost || fault_latched) goto disabled;
 
-    if (armed_sequence && (!in.joint_feedback_fresh ||
-        (!in.arm_ready && now-requested_enable_ms > ENABLE_TIMEOUT_MS))) {
+    if (armed_sequence && !arm_running && (ready & ARM_AXIS_MASK) == ARM_AXIS_MASK)
+        arm_running = true;
+    if (armed_sequence && !arm_running && now-requested_enable_ms > ENABLE_TIMEOUT_MS) {
         fault_latched = true;
         goto disabled;
     }
-    if (!armed_sequence && selection == HEAVY_ARM_RC_GROUP_1 &&
-        in.joint_feedback_fresh && heavy_arm_home_config_valid(&heavy_arm_home)) {
+    const bool arm_selected = selection == HEAVY_ARM_RC_GROUP_1 ||
+        selection == HEAVY_ARM_RC_GROUP_2 || selection == HEAVY_ARM_RC_HOLD;
+    if (!armed_sequence && arm_selected && in.joint_feedback_fresh &&
+        (!heavy_arm_home.require_home ||
+         (selection == HEAVY_ARM_RC_GROUP_1 && heavy_arm_home_config_valid(&heavy_arm_home)))) {
         enable_arm(now, &in);
         if (fault_latched) goto disabled;
     }
+    const bool was_paused = arm_feedback.paused;
+    if (arm_running) check_recovery(&arm_feedback, ARM_AXIS_MASK, ready, samples, now);
+    in.joint_feedback_paused = arm_feedback.paused;
+    if (gripper_started && (ready & ARM_GRIPPER_MASK)) gripper_running = true;
+    if (gripper_running)
+        check_recovery(&gripper_feedback, ARM_GRIPPER_MASK, ready, samples, now);
+    in.gripper_ready = in.gripper_ready && !gripper_feedback.paused;
     if (!heavy_arm_cmd_step(&mode, &heavy_arm_home, &in, dt, &out)) {
         fault_latched = true;
         goto disabled;
@@ -284,11 +424,23 @@ static void control_cycle(float dt, uint32_t schedule_us)
             fault_latched = true;
             goto disabled;
         }
-        for (unsigned i = 0; i < ARM_N; ++i) {
+        if (!arm_feedback.paused && (ready & ARM_AXIS_MASK) == ARM_AXIS_MASK)
+            memcpy(last_gravity, gravity, sizeof(last_gravity));
+        holding_mask &= ready;
+        for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_N; ++i) {
             ArmRcDmAxis *axis = &dm.motor[i];
             if (!axis->active) continue;
             ArmResult r;
-            if (out.home_reference_valid) {
+            const unsigned bit = 1u << i;
+            if (arm_feedback.paused && !(ready & bit)) {
+                send_gravity_only(i, last_gravity[i]);
+                continue;
+            }
+            if (arm_feedback.paused || was_paused) {
+                r = (!arm_feedback.paused || !(holding_mask & bit)) ?
+                    arm_rc_dm_target(&dm, i, in.q[i]) : ARM_OK;
+                holding_mask |= bit;
+            } else if (out.home_reference_valid) {
                 r = arm_rc_dm_reference(&dm, i, out.q_ref[i], out.qd_ref[i]);
             } else {
                 r = arm_rc_dm_jog(&dm, i, out.stick[i]*heavy_arm_stick_sign[i], dt);
@@ -298,7 +450,9 @@ static void control_cycle(float dt, uint32_t schedule_us)
                 goto disabled;
             }
         }
-        control_gripper(&in, &out, fresh, dt, now);
+        if (!arm_feedback.paused) holding_mask = 0;
+        control_gripper(&in, &out, &samples[ARM_RC_GRIPPER],
+                        (fresh & calibrated_mask & ARM_GRIPPER_MASK) != 0, dt, now);
     }
     goto send;
 
@@ -307,11 +461,13 @@ disabled:
     out.mode = HEAVY_ARM_DISABLED;
     out.home_done = false;
 send:
-    arm_rc_dm_service_at(&dm, schedule_us);
+    send_commands(tick);
     heavy_arm_debug.mode = out.mode;
     heavy_arm_debug.homed = out.home_done;
     heavy_arm_debug.fault_latched = fault_latched;
-    for (unsigned i = 0; i < ARM_RC_MOTOR_COUNT; ++i) {
+    heavy_arm_debug.feedback_paused_mask = (arm_feedback.paused ? ARM_AXIS_MASK : 0u) |
+                                          (gripper_feedback.paused ? ARM_GRIPPER_MASK : 0u);
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < ARM_RC_MOTOR_COUNT; ++i) {
         heavy_arm_debug.q_ref[i] = dm.motor[i].ref.q;
         heavy_arm_debug.shaft_nm[i] = dm.motor[i].command_shaft_torque;
         heavy_arm_debug.tx_result[i] = dm.motor[i].last_tx_result;
@@ -322,6 +478,11 @@ send:
 void _GimbalTask(void *argument)
 {
     (void)argument;
+    gimbal_thread = osThreadGetId();
+    if (dm.motor[ARM_RC_GRIPPER].can) {
+        HAL_NVIC_SetPriority(CAN2_TX_IRQn, 5, 0);
+        HAL_NVIC_EnableIRQ(CAN2_TX_IRQn);
+    }
     uint32_t deadline = osKernelGetTickCount();
     uint32_t last = now_us() - CONTROL_PERIOD_US;
     for (;;) {
@@ -330,7 +491,7 @@ void _GimbalTask(void *argument)
         /* Use one normal reference step after a long pause. */
         const uint32_t step_us = period > 0 && period <= MAX_REFERENCE_DT_US ?
             period : CONTROL_PERIOD_US;
-        control_cycle(step_us * 1e-6f, osKernelGetTickCount() * CONTROL_PERIOD_US);
+        control_cycle(step_us * 1e-6f, osKernelGetTickCount());
         const uint32_t execution = now_us()-started;
         ++heavy_arm_debug.cycles;
         heavy_arm_debug.period_us = period;
@@ -340,7 +501,9 @@ void _GimbalTask(void *argument)
         HAL_IWDG_Refresh(&hiwdg);
         ++deadline;
         const uint32_t tick = osKernelGetTickCount();
-        if ((int32_t)(deadline-tick) <= 0) deadline = tick+1;
-        osDelayUntil(deadline);
+        if ((int32_t)(deadline - tick) > 0)
+            osDelayUntil(deadline);
+        else
+            deadline = tick;
     }
 }

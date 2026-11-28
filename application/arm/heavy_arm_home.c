@@ -20,12 +20,13 @@ bool heavy_arm_home_feedback_valid(const float q[HEAVY_ARM_JOINTS],
 
 bool heavy_arm_home_config_valid(const HeavyArmHomeConfig *cfg)
 {
-    if (!cfg || !cfg->calibrated || !pose_valid(cfg->extended) || !pose_valid(cfg->home) ||
+    if (!cfg || !cfg->calibrated || !isfinite(cfg->fixed_j0_rad) ||
         !isfinite(cfg->position_tol_rad) || cfg->position_tol_rad <= 0.f ||
         !isfinite(cfg->speed_tol_rad_s) || cfg->speed_tol_rad_s <= 0.f)
         return false;
-    for (unsigned i = 0; i < HEAVY_ARM_JOINTS; ++i)
-        if (!isfinite(cfg->speed[i]) || cfg->speed[i] <= 0.f ||
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < HEAVY_ARM_JOINTS; ++i)
+        if (!isfinite(cfg->extended[i]) || !isfinite(cfg->home[i]) ||
+            !isfinite(cfg->speed[i]) || cfg->speed[i] <= 0.f ||
             !isfinite(cfg->accel[i]) || cfg->accel[i] <= 0.f)
             return false;
     return true;
@@ -36,7 +37,7 @@ static bool start_segment(HeavyArmHomeState *state, const HeavyArmHomeConfig *cf
 {
     /* Rest-to-rest quintic. Max s' = 1.875 and max |s''| = 10/sqrt(3). */
     float duration = 0.f;
-    for (unsigned i = 0; i < HEAVY_ARM_JOINTS; ++i) {
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < HEAVY_ARM_JOINTS; ++i) {
         const float delta = fabsf(to[i] - from[i]);
         const float speed_time = 1.875f * delta / cfg->speed[i];
         const float accel_time = sqrtf(5.773503f * delta / cfg->accel[i]);
@@ -44,6 +45,7 @@ static bool start_segment(HeavyArmHomeState *state, const HeavyArmHomeConfig *cf
     }
     if (!isfinite(duration)) return false;
     memcpy(state->start, from, sizeof(state->start));
+    state->start[0] = cfg->fixed_j0_rad;
     state->duration_s = duration;
     state->elapsed_s = 0.f;
     state->phase = phase;
@@ -56,13 +58,16 @@ static void sample_segment(const HeavyArmHomeState *state, const float *target,
     const float t = state->elapsed_s, T = state->duration_s;
     if (t >= T) {
         memcpy(q_ref, target, sizeof(state->start));
+        q_ref[0] = state->start[0];
         memset(qd_ref, 0, sizeof(state->start));
         return;
     }
     const float u = t / T, left = 1.f - u;
     const float s = u*u*u*(10.f + u*(-15.f + 6.f*u));
     const float sd = 30.f*u*u*left*left / T;
-    for (unsigned i = 0; i < HEAVY_ARM_JOINTS; ++i) {
+    q_ref[0] = state->start[0];
+    qd_ref[0] = 0.f;
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < HEAVY_ARM_JOINTS; ++i) {
         const float delta = target[i] - state->start[i];
         q_ref[i] = state->start[i] + s*delta;
         qd_ref[i] = sd*delta;
@@ -72,7 +77,7 @@ static void sample_segment(const HeavyArmHomeState *state, const float *target,
 static bool at_pose(const HeavyArmHomeConfig *cfg, const float *q, const float *qd,
                      const float *target)
 {
-    for (unsigned i = 0; i < HEAVY_ARM_JOINTS; ++i)
+    for (unsigned i = HEAVY_ARM_FIRST_LOCAL_JOINT; i < HEAVY_ARM_JOINTS; ++i)
         if (fabsf(q[i] - target[i]) > cfg->position_tol_rad ||
             fabsf(qd[i]) > cfg->speed_tol_rad_s)
             return false;

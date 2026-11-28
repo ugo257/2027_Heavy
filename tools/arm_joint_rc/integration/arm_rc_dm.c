@@ -2,6 +2,7 @@
 #include "bsp_dwt.h"
 #include "main.h"
 #include <math.h>
+#include <stdbool.h>
 #include <string.h>
 
 /* Exported by the paired Heavy CAN BSP: 0=error, 1=queued, 2=busy. */
@@ -118,7 +119,8 @@ ArmResult arm_rc_dm_enable(ArmRcDm *app, unsigned index)
     ArmRcDmFeedback fb;
     ArmResult r = arm_rc_dm_read(app, index, &fb);
     if (r) return r;
-    if ((fb.status_byte >> 4) > 1) return ARM_MOTOR_FAULT;
+    if (!axis->config.ignore_feedback_status && (fb.status_byte >> 4) > 1)
+        return ARM_MOTOR_FAULT;
     r = arm_rc_axis_reset(&axis->ref, fb.q);
     if (r) return r;
     axis->last_joint_torque = axis->command_shaft_torque = 0.f;
@@ -168,8 +170,10 @@ ArmResult arm_rc_dm_step(ArmRcDm *app, unsigned index, float gravity)
     ArmRcDmFeedback fb;
     ArmResult r = arm_rc_dm_read(app, index, &fb);
     if (r) return r;
-    if ((fb.status_byte >> 4) > 1) return ARM_MOTOR_FAULT;
-    if (!axis->active || (fb.status_byte >> 4) != 1)
+    const unsigned status = fb.status_byte >> 4;
+    const bool check_status = !axis->config.ignore_feedback_status;
+    if (check_status && status > 1) return ARM_MOTOR_FAULT;
+    if (!axis->active || (check_status && status != 1))
         return axis->enable_requested ? ARM_IN_PROGRESS : ARM_BUSY;
     float tau;
     r = arm_rc_axis_pd(&axis->config.control, &axis->ref, fb.q, fb.qd,
@@ -223,9 +227,16 @@ void arm_rc_dm_service(ArmRcDm *app)
 
 void arm_rc_dm_service_at(ArmRcDm *app, uint32_t now)
 {
-    if (!app) return;
+    arm_rc_dm_service_mask_at(app, now, UINT32_MAX);
+}
+
+uint32_t arm_rc_dm_service_mask_at(ArmRcDm *app, uint32_t now, uint32_t mask)
+{
+    if (!app) return 0;
+    uint32_t busy = 0;
     for (unsigned offset = 0; offset < ARM_RC_MOTOR_COUNT; ++offset) {
         const unsigned i = (app->send_cursor + offset) % ARM_RC_MOTOR_COUNT;
+        if (!(mask & (1u << i))) continue;
         ArmRcDmAxis *axis = &app->motor[i];
         if (!axis->can || (axis->tx_valid &&
             now - axis->last_tx_us < axis->config.send_period_us)) continue;
@@ -233,11 +244,13 @@ void arm_rc_dm_service_at(ArmRcDm *app, uint32_t now)
         ArmRcDmFeedback fb;
         snapshot(axis, &fb);
         const unsigned status = fb.status_byte >> 4;
-        if (axis->enable_requested && (status > 1 || (axis->active && status != 1)))
+        const bool check_status = !axis->config.ignore_feedback_status;
+        if (check_status && axis->enable_requested &&
+            (status > 1 || (axis->active && status != 1)))
             arm_rc_dm_disable(app, i);
         if (axis->enable_requested && !axis->active && axis->enable_sent &&
-            fb.frame_count != axis->enable_frame && status == 1) {
-            /* Synchronize the reference to the actual enable response. */
+            fb.frame_count != axis->enable_frame && (!check_status || status == 1)) {
+            /* Seed the reference from the new feedback after sending enable. */
             if (arm_rc_axis_reset(&axis->ref, fb.q) == ARM_OK)
                 axis->active = 1;
         }
@@ -250,6 +263,7 @@ void arm_rc_dm_service_at(ArmRcDm *app, uint32_t now)
             axis->can->tx_buff[7] = send_enable ? 0xfc : 0xfd;
         }
         axis->last_tx_result = CANTransmitTry(axis->can);
+        if (axis->last_tx_result == 2) busy |= 1u << i;
         if (axis->last_tx_result == 1) {
             axis->last_tx_us = now;
             axis->tx_valid = 1;
@@ -260,5 +274,6 @@ void arm_rc_dm_service_at(ArmRcDm *app, uint32_t now)
         }
     }
     app->send_cursor = (app->send_cursor + 1) % ARM_RC_MOTOR_COUNT;
+    return busy;
 }
 

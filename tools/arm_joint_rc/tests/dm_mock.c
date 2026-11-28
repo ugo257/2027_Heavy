@@ -90,6 +90,75 @@ static float check_mit(unsigned i)
     return (((b[6] & 15) << 8) | b[7]) * (52.f / 4095.f) - 26.f;
 }
 
+static void test_gimbal_send_schedule(void)
+{
+    memset(&app, 0, sizeof(app));
+    memset(queued, 0, sizeof(queued));
+    instance_count = 0;
+    const uint32_t joints = ((1u << ARM_N) - 1u) & ~1u;
+    const uint32_t gripper = 1u << ARM_RC_GRIPPER;
+    for (unsigned i = 1; i < ARM_RC_MOTOR_COUNT; ++i) {
+        ArmRcDmConfig cfg = config(i);
+        cfg.send_period_us = i == ARM_RC_GRIPPER ? 10000 : 1000;
+        assert(arm_rc_dm_register(&app, i, &cfg) == ARM_OK);
+    }
+    for (unsigned tick = 0; tick < 100; ++tick) {
+        now = tick * 1000u;
+        mailboxes[0] = mailboxes[1] = 3;
+        assert(arm_rc_dm_service_mask_at(&app, now, joints) == 0);
+        const uint32_t deferred = arm_rc_dm_service_mask_at(&app, now, gripper);
+        assert(deferred == (tick % 10 ? 0 : gripper));
+        if (deferred) {
+            ++mailboxes[1]; /* One CAN2 transmission completes inside the tick. */
+            assert(arm_rc_dm_service_mask_at(&app, now, deferred) == 0);
+        }
+    }
+    assert(queued[0] == 0 && queued[ARM_RC_GRIPPER] == 10);
+    for (unsigned i = 1; i < ARM_N; ++i) assert(queued[i] == 100);
+}
+
+static void test_status_for_diagnostics(void)
+{
+    memset(&app, 0, sizeof(app));
+    instance_count = 0;
+    for (unsigned i = 1; i <= 2; ++i) {
+        ArmRcDmConfig cfg = config(i);
+        cfg.ignore_feedback_status = 1;
+        assert(arm_rc_dm_register(&app, i, &cfg) == ARM_OK);
+        assert(arm_rc_dm_enable(&app, i) == ARM_FEEDBACK_LOST);
+        receive(i, 3, 32768);
+        assert(arm_rc_dm_enable(&app, i) == ARM_OK);
+    }
+    service(0);
+    service(2000);
+    assert(!app.motor[1].active && !app.motor[2].active);
+    assert(last_frame[1][7] == 0xfc && last_frame[2][7] == 0xfc);
+    receive(1, 3, 32768); /* Raw data[0] = 0x32. */
+    receive(2, 8, 32768);
+    service(2000);
+    assert(app.motor[1].active && app.motor[2].active);
+    assert(arm_rc_dm_target(&app, 1, .25f) == ARM_OK);
+    assert(arm_rc_dm_target(&app, 2, .25f) == ARM_OK);
+
+    static const unsigned states[] = {0, 3, 8, 15, 1};
+    for (unsigned k = 0; k < sizeof(states) / sizeof(states[0]); ++k) {
+        receive(1, states[k], 32768);
+        ArmRcDmFeedback fb;
+        assert(arm_rc_dm_read(&app, 1, &fb) == ARM_OK);
+        assert((fb.status_byte >> 4) == states[k]);
+        for (unsigned i = 1; i <= 2; ++i)
+            assert(arm_rc_dm_step(&app, i, 0.f) == ARM_OK);
+        service(2000);
+        for (unsigned i = 1; i <= 2; ++i) {
+            assert(app.motor[i].active && app.motor[i].enable_requested);
+            assert(fabsf(check_mit(i) - app.motor[i].command_shaft_torque) < .013f);
+        }
+    }
+    assert(arm_rc_dm_disable(&app, 1) == ARM_OK);
+    service(0);
+    assert(last_frame[1][7] == 0xfd && app.motor[2].active);
+}
+
 int main(void)
 {
     static ArmModel model;
@@ -196,6 +265,8 @@ int main(void)
     assert(arm_rc_dm_disable(&app, ARM_RC_GRIPPER) == ARM_OK);
     service_cycle();
     assert(queued[ARM_RC_GRIPPER] == prior + 1 && last_frame[ARM_RC_GRIPPER][7] == 0xfd);
-    puts("PASS: one motor alone, all eight slots, feedback, signed MIT torque, mailbox retry, independent disable and calibrated gravity");
+    test_gimbal_send_schedule();
+    test_status_for_diagnostics();
+    puts("PASS: feedback, MIT torque, independent disable, status diagnostics, gravity and mailbox scheduling");
     return 0;
 }

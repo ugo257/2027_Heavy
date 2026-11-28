@@ -107,7 +107,7 @@ void motorControlTask(void *argument)
         uint32_t enabled = dm_test_enable != 0;
         uint32_t now = HAL_GetTick();
         if (enabled != previous_enable ||
-            (now - last_mode_ms >= 100 && (!enabled || dm_test_state != 1 || now - dm_test_last_rx_ms > 100))) {
+            (now - last_mode_ms >= 100 && (!enabled || now - dm_test_last_rx_ms > 100))) {
             /* Discard pending commands when the operator changes enable. */
             if (enabled != previous_enable)
                 HAL_CAN_AbortTxRequest(TEST_CAN, CAN_TX_MAILBOX0 | CAN_TX_MAILBOX1 | CAN_TX_MAILBOX2);

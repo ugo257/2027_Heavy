@@ -51,16 +51,26 @@ static float stick(float value)
     return isfinite(value) ? fmaxf(-1.f, fminf(1.f, value)) : 0.f;
 }
 
+static bool sticks_centered(const HeavyArmInput *in)
+{
+    const float deadband = .05f;
+    return fabsf(in->left_x) <= deadband && fabsf(in->left_y) <= deadband &&
+           fabsf(in->right_x) <= deadband && fabsf(in->right_y) <= deadband;
+}
+
 static HeavyArmGripperEvent gripper_event(HeavyArmState *state, int16_t dial,
                                           bool allowed)
 {
     const int threshold = 330;
     const int center = 100;
+    if (!allowed) {
+        state->dial_released = false;
+        return HEAVY_ARM_GRIPPER_NONE;
+    }
     if (dial >= -center && dial <= center) state->dial_released = true;
     if (!state->dial_released || (dial > -threshold && dial < threshold))
         return HEAVY_ARM_GRIPPER_NONE;
     state->dial_released = false;
-    if (!allowed) return HEAVY_ARM_GRIPPER_NONE;
     return dial > 0 ? HEAVY_ARM_GRIPPER_OPEN : HEAVY_ARM_GRIPPER_CLOSE;
 }
 
@@ -79,6 +89,23 @@ bool heavy_arm_cmd_step(HeavyArmState *state, const HeavyArmHomeConfig *cfg,
         return true;
     }
     if (!isfinite(dt_s) || dt_s <= 0.f) return false;
+    out->home_done = state->home_done;
+    if (input->joint_feedback_paused) {
+        if (state->home.phase) state->home_retrigger = true;
+        state->home_trigger_released = false;
+        state->home = (HeavyArmHomeState){0};
+        state->dial_released = false;
+        state->wait_neutral = true;
+        out->mode = HEAVY_ARM_WAIT_FEEDBACK;
+        return true;
+    }
+    if (state->wait_neutral) {
+        if (input->rc_fresh && sticks_centered(input)) state->wait_neutral = false;
+        out->mode = HEAVY_ARM_WAIT_NEUTRAL;
+        return true;
+    }
+    if (state->home_retrigger && selection != HEAVY_ARM_RC_GROUP_1)
+        state->home_trigger_released = true;
     if (selection == HEAVY_ARM_RC_LOST || selection == HEAVY_ARM_RC_OUTSIDE) {
         state->home = (HeavyArmHomeState){0};
         state->dial_released = false;
@@ -86,17 +113,20 @@ bool heavy_arm_cmd_step(HeavyArmState *state, const HeavyArmHomeConfig *cfg,
         return true;
     }
 
-    out->mode = HEAVY_ARM_WAIT_HOME;
-    out->home_done = state->home_done;
+    out->mode = HEAVY_ARM_WAIT_READY;
     if (!input->arm_ready || !input->joint_feedback_fresh ||
-        !cfg->calibrated || !heavy_arm_home_feedback_valid(input->q, input->qd)) {
+        !heavy_arm_home_feedback_valid(input->q, input->qd)) {
         state->home = (HeavyArmHomeState){0};
         state->dial_released = false;
         return true;
     }
-    if (!state->home_done) {
+    if (cfg->require_home && !state->home_done) {
+        out->mode = HEAVY_ARM_WAIT_HOME;
+        if (!cfg->calibrated) return true;
         if (!heavy_arm_home_config_valid(cfg)) return false;
         if (!state->home.phase && selection != HEAVY_ARM_RC_GROUP_1) return true;
+        if (state->home_retrigger && !state->home_trigger_released) return true;
+        state->home_retrigger = false;
         if (!heavy_arm_home_step(&state->home, cfg, input->q, input->qd, dt_s,
                                  out->q_ref, out->qd_ref, &state->home_done))
             return false;
@@ -108,7 +138,6 @@ bool heavy_arm_cmd_step(HeavyArmState *state, const HeavyArmHomeConfig *cfg,
 
     if (selection == HEAVY_ARM_RC_GROUP_1) {
         out->mode = HEAVY_ARM_HAND_GROUP_1;
-        out->stick[0] = stick(input->left_x);
         out->stick[1] = stick(input->left_y);
         out->stick[2] = stick(input->right_y);
         out->stick[3] = stick(input->right_x);

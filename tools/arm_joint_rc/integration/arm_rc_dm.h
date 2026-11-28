@@ -13,6 +13,7 @@ typedef struct {
     float shaft_zero, shaft_wrap;
     uint8_t pose_calibrated; /* Used by arm_rc_dm_gravity only. */
     ArmRcAxisConfig control;
+    uint8_t ignore_feedback_status; /* Preserve status_byte for diagnostics only. */
 } ArmRcDmConfig;
 
 typedef struct {
@@ -55,6 +56,8 @@ ArmResult arm_rc_dm_gravity(const ArmRcDm *app, const ArmModel *model,
 void arm_rc_dm_service(ArmRcDm *app);
 /* For an RTOS with fixed send slots. Keep the same clock across calls. */
 void arm_rc_dm_service_at(ArmRcDm *app, uint32_t schedule_us);
+/* Service selected slots. Return the mask of sends deferred by full mailboxes. */
+uint32_t arm_rc_dm_service_mask_at(ArmRcDm *app, uint32_t schedule_us, uint32_t mask);
 
 #endif
 

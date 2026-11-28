@@ -4,8 +4,11 @@
 #include <stdbool.h>
 
 #define HEAVY_ARM_JOINTS 7
+#define HEAVY_ARM_FIRST_LOCAL_JOINT 1
 
 typedef struct {
+    float fixed_j0_rad;
+    /* Use model indices j1 through j6 for the two local waypoints and limits. */
     float extended[HEAVY_ARM_JOINTS];
     float home[HEAVY_ARM_JOINTS];
     float speed[HEAVY_ARM_JOINTS];
@@ -13,6 +16,7 @@ typedef struct {
     float position_tol_rad;
     float speed_tol_rad_s;
     bool calibrated;
+    bool require_home;
 } HeavyArmHomeConfig;
 
 typedef struct {
