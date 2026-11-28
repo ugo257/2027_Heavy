@@ -1,7 +1,7 @@
 #include "heavy_arm_config.h"
 #include "can.h"
 
-/* j1-j5 are transcribed from the DMTool screenshots in docs/motor.
+/* The CAN IDs and MIT ranges are transcribed from docs/motor.
  * Verify CAN IDs, feedback timing and MIT ranges on each actual motor.
  * joint_per_shaft, shaft_zero, shaft_wrap, pose_calibrated and torque limits
  * are filled after measurement. T_max is the MIT encoding range. */
@@ -16,8 +16,10 @@ const HeavyArmMotorConfig heavy_arm_motors[ARM_RC_MOTOR_COUNT] = {
                   .p_max=12.5f,.v_max=30,.t_max=7}},
     [5] = {.dm = {.bus=&hcan2,.control_id=0x02,.feedback_id=0x12,.send_period_us=1000,
                   .p_max=12.5f,.v_max=45,.t_max=10}},
-    [6] = {.dm = {.bus=&hcan2,.send_period_us=1000}},
-    [ARM_RC_GRIPPER] = {.dm = {.bus=&hcan2,.send_period_us=10000}}
+    [6] = {.dm = {.bus=&hcan2,.control_id=0x31,.feedback_id=0x41,.send_period_us=1000,
+                  .p_max=6.283f,.v_max=50,.t_max=1.5f}},
+    [ARM_RC_GRIPPER] = {.dm = {.bus=&hcan2,.control_id=0x38,.feedback_id=0x48,.send_period_us=10000,
+                              .p_max=12.5f,.v_max=50,.t_max=1.5f}}
 };
 
 /* Commission the joints by jogging before enabling the homing sequence. */

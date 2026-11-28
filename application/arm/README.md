@@ -36,9 +36,9 @@ cmake --build build/heavy_arm_gimbal --parallel 8
 
 ## 实物拿到后填这里
 
-集中编辑 `heavy_arm_config.c`。j1～j5 的 P/V/T 及控制/反馈 ID 已从 `docs/motor` 转录。CAN1 为 j1～j3，CAN2 为 j4～j6 和夹爪，六个关节目标频率各 1 kHz，夹爪 100 Hz。每轮先将关节帧排入 CAN 邮箱，夹爪可在 CAN2 释放邮箱后补发。在 1 Mbps 下，按每次命令对应一帧反馈、每帧保守估算 135 bit，CAN1 预算 81%，CAN2 预算 83.7%。
+集中编辑 `heavy_arm_config.c`。j1～j6 和夹爪的 P/V/T 及控制/反馈 ID 已从 `docs/motor` 转录。CAN1 为 j1～j3，CAN2 为 j4～j6 和夹爪，六个关节目标频率各 1 kHz，夹爪 100 Hz。每轮先将关节帧排入 CAN 邮箱，夹爪可在 CAN2 释放邮箱后补发。在 1 Mbps 下，按每次命令对应一帧反馈、每帧保守估算 135 bit，CAN1 预算 81%，CAN2 预算 83.7%。
 
-1. 现有五轴先以失能状态登记。用 `heavy_arm_debug.frames[]`、`feedback_age_us[]` 和 `shaft_position[]` 核对 CAN 通信。补齐 j6 和夹爪的地址与量程。逐台核对 CAN ID、反馈频率及 MIT 量程后填写 `protocol_verified`。
+1. 六轴和夹爪先以失能状态登记。用 `heavy_arm_debug.frames[]`、`feedback_age_us[]` 和 `shaft_position[]` 核对 CAN 通信。逐台核对 CAN ID、反馈频率及 MIT 量程后填写 `protocol_verified`。
 2. 填 `joint_per_shaft`、`shaft_zero`、`shaft_wrap`、`pose_calibrated` 和实际输出轴力矩上限 `shaft_torque_limit_nm`。角度反馈为 `q=a*(phi-phi0)`。模型零点对应 11.25 装配姿态。实测回零点可与模型零点不同。
 3. 先在失能状态验证 DR16 和 DM 反馈，再从有支撑的姿态逐轴低速点动确认方向，观察 `q_ref[]` 和 `q[]`。`heavy_arm_stick_sign[]` 调整操作者的摇杆方向，`joint_per_shaft` 定义实物相对模型的关节方向。`shaft_nm[]` 是下发前的限幅后力矩。另填夹爪开闭角、速度、增益及力矩上限。
 4. 以后接入自动回零时，再填索引 1～6 的 `extended[]`、`home[]`、回零速度和加速度，以及位置与停稳速度容差。确认两段回零路径后设置 `calibrated` 和 `require_home`。
