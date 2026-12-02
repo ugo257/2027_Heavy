@@ -25,6 +25,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#ifdef HEAVY_CHASSIS_MC02
+#include "heavy_chassis.h"
+#endif
 
 /* USER CODE END Includes */
 
@@ -136,7 +139,11 @@ void MX_FREERTOS_Init(void) {
 
   /* Create the thread(s) */
   /* definition and creation of defaultTask */
+#ifdef HEAVY_CHASSIS_MC02
+  osThreadDef(defaultTask, StartDefaultTask, osPriorityAboveNormal, 0, 1024);
+#else
   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
+#endif
   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
@@ -155,8 +162,13 @@ void MX_FREERTOS_Init(void) {
 void StartDefaultTask(void const * argument)
 {
   /* init code for USB_DEVICE */
+#ifndef HEAVY_CHASSIS_MC02
   MX_USB_DEVICE_Init();
+#endif
   /* USER CODE BEGIN StartDefaultTask */
+#ifdef HEAVY_CHASSIS_MC02
+  heavy_chassis_run();
+#endif
   /* Infinite loop */
   for(;;)
   {

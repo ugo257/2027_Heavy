@@ -1,4 +1,5 @@
 #include "heavy_arm_uart.h"
+#include "heavy_link_uart.h"
 
 enum { DR16_TIMEOUT_MS = 80 };
 
@@ -40,7 +41,10 @@ static void read_dr16(const uint8_t *b)
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *uart, uint16_t n)
 {
-    if (uart != remote_uart) return;
+    if (uart != remote_uart) {
+        heavy_link_uart_rx_event(uart, n);
+        return;
+    }
     if (n == HEAVY_ARM_DR16_SIZE) read_dr16(remote_bytes);
     start();
 }
@@ -48,6 +52,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *uart, uint16_t n)
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
 {
     if (uart == remote_uart) retry = true;
+    else heavy_link_uart_error(uart);
 }
 
 bool heavy_arm_uart_dr16(HeavyArmInput *in)

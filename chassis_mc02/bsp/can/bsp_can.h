@@ -113,4 +113,9 @@ void CANSetDLC(CANInstance *_instance, uint8_t length);
  */
 uint8_t CANTransmit(CANInstance *_instance,float timeout);
 
+#ifdef FDCAN
+/* 0: error, 1: queued, 2: full. Does not wait for the bus. */
+uint8_t CANTransmitTry(CANInstance *instance);
+#endif
+
 #endif

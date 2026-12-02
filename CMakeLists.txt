@@ -92,7 +92,10 @@ if(HEAVY_ARM_GIMBAL OR HEAVY_ARM_CHASSIS)
             application/cmd/heavy_arm_uart.c
             application/arm/heavy_arm_config.c
             application/arm/heavy_arm_board.c
+            shared/board_link/heavy_link.c
+            shared/board_link/heavy_link_uart.c
         )
+        target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE shared/board_link)
         target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE HEAVY_ARM_GIMBAL_BUILD)
     else()
         if(NOT HEAVY_ARM_CHASSIS_YAW_CAN MATCHES "^[12]$")

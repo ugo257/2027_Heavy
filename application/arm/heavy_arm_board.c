@@ -1,5 +1,6 @@
 #include "heavy_arm_config.h"
 #include "heavy_arm_uart.h"
+#include "heavy_link_uart.h"
 #include "bsp_dwt.h"
 #include "can.h"
 #include "cmsis_os2.h"
@@ -34,6 +35,51 @@ typedef struct {
 } HeavyArmDebug;
 
 volatile HeavyArmDebug heavy_arm_debug;
+
+volatile struct {
+    uint32_t transmitted;
+    bool fresh;
+    uint8_t sequence, flags, yaw_status, wheel_mask, dm_mask;
+    float yaw_shaft_rad;
+} heavy_chassis_link_debug;
+
+static uint32_t last_link_tx;
+static uint8_t link_sequence, last_link_flags;
+
+static void update_chassis_link(const HeavyArmInput *in, HeavyArmSelection selection, uint32_t now)
+{
+    heavy_link_uart_poll();
+    HeavyLinkMessage status;
+    heavy_chassis_link_debug.fresh = heavy_link_uart_receive(&status);
+    if (heavy_chassis_link_debug.fresh) {
+        heavy_chassis_link_debug.sequence = status.sequence;
+        heavy_chassis_link_debug.flags = status.flags;
+        heavy_chassis_link_debug.yaw_status = status.yaw_status;
+        heavy_chassis_link_debug.wheel_mask = (uint8_t)status.values[2];
+        heavy_chassis_link_debug.dm_mask = (uint8_t)status.values[3];
+        heavy_chassis_link_debug.yaw_shaft_rad = (float)heavy_link_yaw_angle(&status) * .001f;
+    }
+
+    HeavyLinkMessage command = {.type = HEAVY_LINK_COMMAND, .sequence = link_sequence};
+    if (selection != HEAVY_ARM_RC_DISABLED && selection != HEAVY_ARM_RC_LOST)
+        command.flags = HEAVY_LINK_ENABLE;
+    if (selection == HEAVY_ARM_RC_HOLD) {
+        command.flags |= HEAVY_LINK_DRIVE;
+        command.values[0] = (int16_t)(in->left_y * HEAVY_AXIS_FULL);
+        command.values[1] = (int16_t)(in->left_x * HEAVY_AXIS_FULL);
+        command.values[2] = (int16_t)(in->right_x * HEAVY_AXIS_FULL);
+    } else if (selection == HEAVY_ARM_RC_GROUP_1) {
+        command.flags |= HEAVY_LINK_YAW;
+        command.values[3] = (int16_t)(in->left_x * HEAVY_AXIS_FULL);
+    }
+    if ((now - last_link_tx >= HEAVY_LINK_PERIOD || command.flags != last_link_flags) &&
+        heavy_link_uart_send(&command)) {
+        last_link_tx = now;
+        last_link_flags = command.flags;
+        ++link_sequence;
+        ++heavy_chassis_link_debug.transmitted;
+    }
+}
 
 typedef struct {
     bool paused, checking;
@@ -130,6 +176,7 @@ void RobotInit(void)
     }
     heavy_arm_debug.calibrated_mask = calibrated_mask;
     heavy_arm_uart_init(heavy_arm_dr16_port);
+    heavy_link_uart_init(&huart1, HEAVY_LINK_STATUS);
     __HAL_DBGMCU_FREEZE_IWDG();
     HAL_IWDG_Refresh(&hiwdg);
     if (cold_start) {
@@ -387,6 +434,7 @@ static void control_cycle(float dt, uint32_t tick)
     unsigned fresh;
     const unsigned ready = read_feedback(&in, samples, &fresh);
     const HeavyArmSelection selection = heavy_arm_cmd_selection(&in);
+    update_chassis_link(&in, selection, now);
     const bool both_down = selection == HEAVY_ARM_RC_DISABLED;
     const bool lost = selection == HEAVY_ARM_RC_LOST;
     if (both_down) fault_latched = gripper_fault = false;

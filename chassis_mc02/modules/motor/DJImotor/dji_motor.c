@@ -157,6 +157,7 @@ static void DecodeDJIMotor(CANInstance *_instance)
 {
     // 这里对can instance的id进行了强制转换,从而获得电机的instance实例地址
     // _instance指针指向的id是对应电机instance的地址,通过强制转换为电机instance的指针,再通过->运算符访问电机的成员motor_measure,最后取地址获得指针
+    if (_instance->rx_len != 8) return;
     uint8_t *rxbuff = _instance->rx_buff;
     DJIMotorInstance *motor = (DJIMotorInstance *)_instance->id;
     DJI_Motor_Measure_s *measure = &motor->measure; // measure要多次使用,保存指针减小访存开销
@@ -180,6 +181,8 @@ static void DecodeDJIMotor(CANInstance *_instance)
     else if (measure->ecd - measure->last_ecd < -4096)
         measure->total_round++;
     measure->total_angle = measure->total_round * 360 + measure->angle_single_round;
+    motor->feedback_ms = HAL_GetTick();
+    motor->has_feedback = true;
 }
 
 static void DJIMotorLostCallback(void *motor_ptr)
@@ -346,7 +349,11 @@ void DJIMotorControl()
     {
         if (sender_enable_flag[i])
         {
+#ifdef HEAVY_CHASSIS_MC02
+            CANTransmitTry(&sender_assignment[i]);
+#else
             CANTransmit(&sender_assignment[i], 1);
+#endif
         }
     }
 }

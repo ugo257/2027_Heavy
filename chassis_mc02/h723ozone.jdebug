@@ -33,7 +33,7 @@ void OnProjectLoad (void) {
   // User settings
   //
   Project.SetOSPlugin ("C:\Program Files\SEGGER\Ozone\Plugins\OS\FreeRTOSPlugin_CM7.js");
-  File.Open ("$(ProjectDir)/build/Basic_Framework_MC02.elf");
+  File.Open ("$(ProjectDir)/build/heavy/Heavy_Chassis_MC02.elf");
 }
 
 /*********************************************************************

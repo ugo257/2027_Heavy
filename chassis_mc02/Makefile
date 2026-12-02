@@ -148,6 +148,20 @@ application/cmd/robot_cmd.c \
 application/robot.c \
 Core/Src/i2c.c
 
+# Build the Heavy chassis by default. The imported demo is still available.
+HEAVY_CHASSIS ?= 1
+ifeq ($(HEAVY_CHASSIS),1)
+TARGET = Heavy_Chassis_MC02
+BUILD_DIR = build/heavy
+C_SOURCES := $(filter-out application/% bsp/usart/bsp_usart.c,$(C_SOURCES))
+C_SOURCES += application/heavy/heavy_chassis.c \
+application/heavy/heavy_chassis_cal.c \
+../shared/board_link/heavy_link.c \
+../shared/board_link/heavy_link_uart.c \
+../tools/arm_joint_rc/integration/arm_rc_dm.c \
+../tools/arm_joint_rc/src/arm_rc.c
+endif
+
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32h723xx.s \
@@ -268,6 +282,10 @@ C_INCLUDES =  \
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
+ifeq ($(HEAVY_CHASSIS),1)
+CFLAGS += -DHEAVY_CHASSIS_MC02 -I../shared/board_link -I../tools/arm_joint_rc/include \
+          -I../tools/arm_joint_rc/integration -Iapplication/heavy
+endif
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
@@ -314,7 +332,7 @@ $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: %.S Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
 
-$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile
+$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile $(LDSCRIPT)
 	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
 	$(SZ) $@
 
@@ -325,7 +343,11 @@ $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf | $(BUILD_DIR)
 	$(BIN) $< $@	
 	
 $(BUILD_DIR):
-	mkdir $@		
+ifeq ($(OS),Windows_NT)
+	mkdir "$(subst /,\,$@)"
+else
+	mkdir -p "$@"
+endif
 
 #######################################
 # clean up

@@ -5,7 +5,11 @@
 #include "bsp_can.h"
 
 typedef struct {
+#ifdef FDCAN
+    FDCAN_HandleTypeDef *bus;
+#else
     CAN_HandleTypeDef *bus;
+#endif
     uint16_t control_id, feedback_id;
     uint32_t send_period_us;
     float p_max, v_max, t_max;

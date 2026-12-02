@@ -208,6 +208,15 @@ CANInstance *CANRegister(CAN_Init_Config_s *config)
 
 /* @todo 目前似乎封装过度,应该添加一个指向tx_buff的指针,tx_buff不应该由CAN instance保存 */
 /* 如果让CANinstance保存txbuff,会增加一次复制的开销 */
+#ifdef FDCAN
+uint8_t CANTransmitTry(CANInstance *instance)
+{
+    if (!HAL_FDCAN_GetTxFifoFreeLevel(instance->can_handle)) return 2;
+    return HAL_FDCAN_AddMessageToTxFifoQ(instance->can_handle, &instance->txconf,
+                                       instance->tx_buff) == HAL_OK ? 1 : 0;
+}
+#endif
+
 uint8_t CANTransmit(CANInstance *_instance, float timeout)
 {
     static uint32_t busy_count;
@@ -267,21 +276,14 @@ void CANSetDLC(CANInstance *_instance, uint8_t length)
  */
 static void FDCANFIFOxCallback(FDCAN_HandleTypeDef *_hfdcan, uint32_t fifox)
 {
-    static FDCAN_RxHeaderTypeDef rxconf; // 同上
-	static uint16_t DataLength = 0;
-    static uint8_t fdcan_rx_buff[8];
+    FDCAN_RxHeaderTypeDef rxconf;
+    uint8_t fdcan_rx_buff[64];
     while (HAL_FDCAN_GetRxFifoFillLevel(_hfdcan, fifox)) // FIFO不为空,有可能在其他中断时有多帧数据进入
     {
-        HAL_FDCAN_GetRxMessage(_hfdcan, fifox, &rxconf, fdcan_rx_buff); // 从FIFO中获取数据
-		//解析数据长度，@Todo 此处在用新版本重新生成后可能得修改，DataLength可能不需要右移，具体情况具体看	！
-		if(((rxconf.DataLength >> 16) & 0xF)>=0 && ((rxconf.DataLength >> 16) & 0xF)<=8)
-		{
-			DataLength=(rxconf.DataLength >> 16) & 0xF; // 保存接收到的数据长度
-		}
-		else
-		{
-			DataLength=0;
-		}
+        if (HAL_FDCAN_GetRxMessage(_hfdcan, fifox, &rxconf, fdcan_rx_buff) != HAL_OK)
+            break;
+        const uint32_t DataLength = rxconf.DataLength >> 16;
+        if (DataLength > 8u) continue;
         if(rxconf.RxFrameType==FDCAN_DATA_FRAME && rxconf.IdType==FDCAN_STANDARD_ID)
         {
         	for (size_t i = 0; i < idx; ++i)
@@ -295,7 +297,7 @@ static void FDCANFIFOxCallback(FDCAN_HandleTypeDef *_hfdcan, uint32_t fifox)
 						memcpy(can_instance[i]->rx_buff, fdcan_rx_buff, can_instance[i]->rx_len); // 消息拷贝到对应实例
 						can_instance[i]->can_module_callback(can_instance[i]);     // 触发回调进行数据解析和处理
 					}
-					return;
+					break;
 				}
 			}
         }

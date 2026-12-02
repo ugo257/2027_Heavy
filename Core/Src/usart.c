@@ -46,7 +46,11 @@ void MX_USART1_UART_Init(void)
 
   /* USER CODE END USART1_Init 1 */
   huart1.Instance = USART1;
+#ifdef HEAVY_ARM_GIMBAL_BUILD
+  huart1.Init.BaudRate = 921600;
+#else
   huart1.Init.BaudRate = 2000000;
+#endif
   huart1.Init.WordLength = UART_WORDLENGTH_8B;
   huart1.Init.StopBits = UART_STOPBITS_1;
   huart1.Init.Parity = UART_PARITY_NONE;

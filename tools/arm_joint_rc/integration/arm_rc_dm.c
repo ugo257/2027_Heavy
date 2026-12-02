@@ -21,11 +21,15 @@ static uint16_t encode(float value, float range, unsigned max_code)
 
 static uint32_t timestamp_us(void)
 {
+#ifdef FDCAN
+    return HAL_GetTick() * 1000u;
+#else
     uint32_t irq = __get_PRIMASK();
     __disable_irq();
     const uint32_t now = (uint32_t)DWT_GetTimeline_us();
     __set_PRIMASK(irq);
     return now;
+#endif
 }
 
 static void receive(CANInstance *instance)

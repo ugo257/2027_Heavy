@@ -20,6 +20,7 @@
 #include "motor_def.h"
 #include "stdint.h"
 #include "daemon.h"
+#include <stdbool.h>
 
 #define DJI_MOTOR_CNT 12
 
@@ -62,6 +63,8 @@ typedef struct
 
     DaemonInstance* daemon;
     uint32_t feed_cnt;
+    volatile uint32_t feedback_ms;
+    volatile bool has_feedback;
     float dt;
 } DJIMotorInstance;
 

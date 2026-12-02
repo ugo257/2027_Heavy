@@ -9,6 +9,8 @@ cmake --build build/heavy_arm_gimbal --parallel 8
 
 此目标支持云台板独立运行。DR16 接 USART3，机械臂使用本板 CAN1、CAN2。云台板控制 j1～j6 与独立夹爪。台架上机械固定 j0，在 `heavy_arm_home.fixed_j0_rad` 中填写它相对 11.25 装配零位的角度，单位 rad，初值为 0。模型仍使用七维坐标，重力计算取固定的 j0 角度。
 
+联机时 USART1 使用 921600 8N1，向 MC02 下发底盘和 j0 指令。可用 `heavy_chassis_link_debug` 查看 MC02 的反馈与 j0 输出轴角，云台本地控制不等待 MC02 回复。接线与底盘调试见 [MC02 底盘说明](../../chassis_mc02/HEAVY_CHASSIS.md)。
+
 `_GimbalTask` 每 1 ms 调度一次，计算关节参考和 `g(q)+PD`，再由关节遥控函数包更新各轴 CAN。用 `heavy_arm_debug.period_us` 和 `max_execution_us` 查看调度间隔与执行耗时。周期超过 20 ms 时按 1 ms 推进一次参考。调试器暂停内核时 IWDG 同步暂停。
 
 遥控代码在 [application/cmd](../cmd/)。`heavy_arm_uart.c` 接收 DR16，`heavy_arm_cmd.c` 解析拨杆、分配摇杆和处理拨轮。机械臂目录负责两段回零参考及电机控制。
@@ -19,10 +21,10 @@ cmake --build build/heavy_arm_gimbal --parallel 8
 
 | DR16 拨杆 | 动作 |
 |---|---|
-| 双下 | 本板所有已注册 DM 请求失能 |
-| 左中、右上 | 左纵 j1、右纵 j2、右横 j3，左横空置 |
+| 双下 | 本板所有已注册 DM 请求失能，并向 MC02 发失能命令 |
+| 左中、右上 | 左纵 j1、右纵 j2、右横 j3，左横经串口点动 j0 |
 | 左中、右中 | 左纵 j4、左横 j5、右横 j6 |
-| 左中、右下 | 六轴减速后保持目标角度 |
+| 左中、右下 | 六轴减速后保持目标角度，摇杆转为底盘行走控制 |
 
 切组时，未选中的关节减速保持。右上和右中可用拨轮控制夹爪，正向开、反向合，阈值 ±330，回中 ±100 内重新接受事件。夹爪未配齐时独立屏蔽。
 
@@ -45,7 +47,7 @@ j1～j3 满杆参考速度为 0.20 rad/s。j2 摇杆输入取反。j3 位置 PD 
 3. 先在失能状态验证 DR16 和 DM 反馈，再从有支撑的姿态逐轴低速点动确认方向，观察 `q_ref[]` 和 `q[]`。`heavy_arm_stick_sign[]` 调整操作者的摇杆方向，`joint_per_shaft` 定义实物相对模型的关节方向。`shaft_nm[]` 是下发前的限幅后力矩。另填夹爪开闭角、速度、增益及力矩上限。
 4. 以后接入自动回零时，再填索引 1～6 的 `extended[]`、`home[]`、回零速度和加速度，以及位置与停稳速度容差。确认两段回零路径后设置 `calibrated` 和 `require_home`。
 
-## 底盘板 j0
+## F407 测试目标
 
 底盘板的独立目标只注册 j0 的 DM4340，控制/反馈 ID 为 `0x33/0x43`。当前发送失能帧并接收反馈，调试变量为 `heavy_arm_yaw_debug`。确认 j0 插在底盘板的哪一路 CAN，然后在构建参数中选择 1 或 2。以下以 CAN1 为例。
 
@@ -54,7 +56,7 @@ cmake -S . -B build/heavy_arm_chassis -G Ninja -DHEAVY_ARM_CHASSIS=ON -DHEAVY_AR
 cmake --build build/heavy_arm_chassis --parallel 8
 ```
 
-整车启用 j0 时还需接入底盘板上的 yaw 控制、遥控指令和失能逻辑。
+整车的 j0 控制在 MC02 固件中。
 
 ## 验证
 
